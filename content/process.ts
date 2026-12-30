@@ -1,0 +1,58 @@
+export const processStages = [
+  {
+    id: "question",
+    keywords: ["Problem", "Hypothesis", "Metrics"],
+    title: "Frame the question",
+    summary: "Write down what we want to know and what would count as an answer.",
+    activities: [
+      "Define the problem and its users",
+      "State a testable hypothesis",
+      "Agree on success metrics",
+    ],
+    output: "A one-page research brief",
+  },
+  {
+    id: "literature",
+    keywords: ["Search", "Notes", "Gaps"],
+    title: "Review the literature",
+    summary: "Read what exists before building anything.",
+    activities: ["Search and screen papers", "Take structured notes", "Identify gaps and baselines"],
+    output: "A literature matrix",
+  },
+  {
+    id: "data",
+    keywords: ["Consent", "Privacy", "Bias"],
+    title: "Data and ethics",
+    summary: "Confirm we may use the data, then understand it.",
+    activities: [
+      "Check licences and consent",
+      "Remove identifying information",
+      "Explore bias and missing values",
+    ],
+    output: "A data card",
+  },
+  {
+    id: "modelling",
+    keywords: ["Baselines", "Runs", "Seeds"],
+    title: "Model and experiment",
+    summary: "Start simple, change one thing at a time, record everything.",
+    activities: ["Build baselines", "Run tracked experiments", "Fix seeds and configurations"],
+    output: "An experiment log",
+  },
+  {
+    id: "evaluation",
+    keywords: ["Held-out test", "Errors", "Review"],
+    title: "Evaluate and challenge",
+    summary: "Try to break our own result.",
+    activities: ["Test on held-out data", "Analyse errors and subgroups", "Peer review inside the team"],
+    output: "An evaluation report",
+  },
+  {
+    id: "publish",
+    keywords: ["Paper", "Code", "Limits"],
+    title: "Write and release",
+    summary: "Share the finding with what is needed to check it.",
+    activities: ["Write the paper", "Release code where licences allow", "State limitations plainly"],
+    output: "Paper, code and notes",
+  },
+] as const;

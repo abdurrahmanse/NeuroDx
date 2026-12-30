@@ -1,0 +1,32 @@
+---
+title: Five ways a good score can mislead
+summary: Checks to run before believing a model's accuracy.
+date: 2026-12-30
+tags: [evaluation, machine-learning]
+---
+
+A high number is the start of the questions, not the end.
+
+## Leakage
+
+Information from the test set reaches training, often through preprocessing fitted on all the data.
+
+## The wrong split
+
+Records from one person appear on both sides. Split by person, site or time instead.
+
+## Imbalance
+
+If $95\%$ of cases are negative, always answering "negative" scores $95\%$. Report recall and precision:
+
+$$
+\text{recall} = \frac{TP}{TP + FN}, \qquad \text{precision} = \frac{TP}{TP + FP}
+$$
+
+## A weak baseline
+
+Compare with a tuned simple model, not an untouched one.
+
+## One seed
+
+Repeat the run and report the spread.

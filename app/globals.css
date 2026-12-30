@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-rotate-slow: spin 22s linear infinite;
+
+  --animate-orbit: spin 90s linear infinite;
+  --animate-kenburns: kenburns 14s ease-out both;
+  --animate-progress: progress linear both;
+  --animate-scan: scan 3s ease-in-out infinite alternate;
+  --animate-blink: blink 1.1s steps(2) infinite;
+
+  @keyframes kenburns {
+    from {
+      transform: scale(1.18);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes scan {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(5.5rem);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@import "../shared/styles/tokens.css";
+@import "../shared/styles/base.css";
+@import "../shared/styles/prose.css";

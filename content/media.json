@@ -1,0 +1,162 @@
+{
+  "hero1": {
+    "src": "/media/hero1.jpg",
+    "alt": "City lights seen from space at night",
+    "title": "City Lights of the United States 2012.jpg",
+    "author": "NASA Earth Observatory",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:City_Lights_of_the_United_States_2012.jpg"
+  },
+  "hero2": {
+    "src": "/media/hero2.jpg",
+    "alt": "An eye looking into a microscope",
+    "title": "U S Department of Agriculture (USDA) Secretary Brooke Rollins host a standing press conference from the newly opened Knipling-Bushland U S Livestock Insects Research Laboratory, in Kerrville, Texas to provide updates o (55325774361).jpg",
+    "author": "USDAgov",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:U_S_Department_of_Agriculture_(USDA)_Secretary_Brooke_Rollins_host_a_standing_press_conference_from_the_newly_opened_Knipling-Bushland_U_S_Livestock_Insects_Research_Laboratory,_in_Kerrville,_Texas_to_provide_updates_o_(55325774361).jpg"
+  },
+  "hero3": {
+    "src": "/media/hero3.jpg",
+    "alt": "Rows of server hardware",
+    "title": "SUN storage server (1).jpg",
+    "author": "Wolfgang Stief",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:SUN_storage_server_(1).jpg"
+  },
+  "healthcare": {
+    "src": "/media/healthcare.jpg",
+    "alt": "A doctor listening with a stethoscope",
+    "title": "Stethoscope A.jpg",
+    "author": "US Air Force",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Stethoscope_A.jpg"
+  },
+  "imaging": {
+    "src": "/media/imaging.jpg",
+    "alt": "Two researchers examining film on a light box",
+    "title": "DNA sequencing.jpg",
+    "author": "Linda Bartlett (Photographer)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:DNA_sequencing.jpg"
+  },
+  "bioinformatics": {
+    "src": "/media/bioinformatics.jpg",
+    "alt": "Researchers preparing samples in a laboratory",
+    "title": "Armed Forces DNA Identification Laboratory analysts 2018.jpg",
+    "author": "Air Force Staff Sgt. Nicole Leidholm, photographer",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Armed_Forces_DNA_Identification_Laboratory_analysts_2018.jpg"
+  },
+  "agriculture": {
+    "src": "/media/agriculture.jpg",
+    "alt": "Green rice fields under a cloudy sky",
+    "title": "Cikampek Rice field in west Java, Indonesia",
+    "author": "Njc012",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=146205139"
+  },
+  "climate": {
+    "src": "/media/climate.jpg",
+    "alt": "Storm clouds gathering",
+    "title": "Storm Clouds",
+    "author": "Free Nature Stock",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/storm-clouds-KRZSQKJRCT"
+  },
+  "disaster": {
+    "src": "/media/disaster.jpg",
+    "alt": "Coastline lights photographed from orbit at night",
+    "title": "Lights of Java.jpg",
+    "author": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lights_of_Java.jpg"
+  },
+  "language": {
+    "src": "/media/language.jpg",
+    "alt": "Stacked old books",
+    "title": "Old Books",
+    "author": "Jan Mellström",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/old-books-14QY2T9UPC"
+  },
+  "education": {
+    "src": "/media/education.jpg",
+    "alt": "Students working together at a table",
+    "title": "People Girls",
+    "author": "Brodie Vissers",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/people-girls-Y2AHVPYB51"
+  },
+  "vision": {
+    "src": "/media/vision.jpg",
+    "alt": "A camera lens close up",
+    "title": "Camera Lens",
+    "author": "Dustin Lee",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/camera-lens-8LC5H9IZIU"
+  },
+  "security": {
+    "src": "/media/security.jpg",
+    "alt": "Source code on a dark screen",
+    "title": "Programming Code",
+    "author": "One Idea LLC",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/programming-code-1STVFMTBJY"
+  },
+  "manufacturing": {
+    "src": "/media/manufacturing.jpg",
+    "alt": "An industrial site seen from above",
+    "title": "Aerial Industrial",
+    "author": "Matthew Henry",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/aerial-industrial-1RNGUH53J0"
+  },
+  "cities": {
+    "src": "/media/cities.jpg",
+    "alt": "Light trails on a city road at dusk",
+    "title": "Cityscape Skyline",
+    "author": "Verne Ho",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/cityscape-skyline-KDOIQSH4ZW"
+  },
+  "energy": {
+    "src": "/media/energy.jpg",
+    "alt": "Solar panels in evening light",
+    "title": "Solar Panels",
+    "author": "Matt Bango",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/solar-panels-EFYB8VJXNT"
+  },
+  "finance": {
+    "src": "/media/finance.jpg",
+    "alt": "Market boards in an investor centre",
+    "title": "ScotiaPlaza.JPG",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:ScotiaPlaza.JPG"
+  },
+  "commerce": {
+    "src": "/media/commerce.jpg",
+    "alt": "A warehouse building",
+    "title": "Warehouse in Hokkaido.jpg",
+    "author": "Syced",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Warehouse_in_Hokkaido.jpg"
+  },
+  "policy": {
+    "src": "/media/policy.jpg",
+    "alt": "A crowd walking along a city street",
+    "title": "Crowd crossing the street, Hungary 2011.jpg",
+    "author": "Keymeulen",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Crowd_crossing_the_street,_Hungary_2011.jpg"
+  },
+  "research": {
+    "src": "/media/research.jpg",
+    "alt": "An old book tied with twine",
+    "title": "Old Book",
+    "author": "Vintage RS",
+    "license": "CC0",
+    "source": "https://stocksnap.io/photo/old-book-1V3E7LCOHA"
+  }
+}
