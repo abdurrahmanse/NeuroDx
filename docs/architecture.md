@@ -30,4 +30,4 @@ Dependencies point one way: `app → modules → shared / content`. ESLint enfor
 
 ## Research models
 
-`modules/systems` draws the connected diagrams (cycle, map, funnel, loop, stack) from `content/`.
+`modules/systems` draws the connected diagrams (map, funnel, loop, stack) from `content/`.
