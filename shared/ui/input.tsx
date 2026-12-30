@@ -2,10 +2,10 @@ import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/cn";
 
 const field =
-  "w-full border bg-background px-4 text-sm placeholder:text-muted-foreground aria-invalid:border-destructive focus:bg-card";
+  "w-full rounded-lg bg-muted px-3.5 text-sm transition-shadow placeholder:text-muted-foreground focus:ring-2 focus:ring-ring aria-invalid:ring-2 aria-invalid:ring-destructive";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(field, "h-12", className)} {...props} />;
+  return <input className={cn(field, "h-11", className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {

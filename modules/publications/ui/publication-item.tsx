@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Copy } from "lucide-react";
+import { FaArrowUpRightFromSquare as ArrowUpRight, FaCopy as Copy } from "react-icons/fa6";
 import { toast } from "sonner";
 import { Button } from "@/shared/ui/button";
 import { TagList } from "@/shared/ui/tag-list";
@@ -14,12 +14,12 @@ export function PublicationItem({ publication }: { publication: Publication }) {
       () => toast.error("Could not copy"),
     );
   return (
-    <article className="grid gap-4 border-b py-8 md:grid-cols-[6rem_1fr_auto]">
+    <article className="grid gap-4 py-8 md:grid-cols-[6rem_1fr_auto]">
       <p className="font-mono text-sm text-muted-foreground">{year ?? "n.d."}</p>
       <div className="space-y-2">
         <h2 className="text-lg font-medium">{title}</h2>
         <p className="text-sm text-muted-foreground">{authors.join(", ")}</p>
-        {venue && <p className="text-sm italic">{venue}</p>}
+        {venue && <p className="text-sm">{venue}</p>}
         <TagList tags={topics} />
       </div>
       <div className="flex items-start gap-2">

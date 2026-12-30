@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { FaBars as Menu, FaXmark as X } from "react-icons/fa6";
 import Link from "next/link";
 import { Dialog } from "radix-ui";
 import { useState } from "react";

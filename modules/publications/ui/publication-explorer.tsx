@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { EmptyState } from "@/shared/ui/empty-state";
 import type { Publication } from "../domain/publication.schema";
 import { PublicationFilters } from "./publication-filters";
@@ -14,7 +15,15 @@ export function PublicationExplorer({ initialData }: { initialData: Publication[
   if (state.all.length === 0) {
     return (
       <EmptyState title="No publications listed yet">
-        Our papers will appear here as they are released.
+        Our papers will appear here as they are released. Meanwhile, see{" "}
+        <Link href="/notes" className="text-accent underline">
+          our working notes
+        </Link>{" "}
+        or{" "}
+        <Link href="/process" className="text-accent underline">
+          how we work
+        </Link>
+        .
       </EmptyState>
     );
   }
@@ -28,7 +37,7 @@ export function PublicationExplorer({ initialData }: { initialData: Publication[
       {state.results.length === 0 ? (
         <EmptyState title="Nothing matches these filters" />
       ) : (
-        <ul className="border-t">
+        <ul className="">
           {state.results.map((p) => (
             <li key={p.id}>
               <PublicationItem publication={p} />

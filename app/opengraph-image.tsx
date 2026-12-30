@@ -15,12 +15,12 @@ export default function OpenGraphImage() {
         flexDirection: "column",
         justifyContent: "center",
         padding: 96,
-        background: "#0b0e14",
-        color: "#f4f3ee",
+        background: "#fdfbf9",
+        color: "#171110",
       }}
     >
       <div style={{ fontSize: 112 }}>{siteConfig.name}</div>
-      <div style={{ fontSize: 40, color: "#5eead4" }}>{siteConfig.tagline}</div>
+      <div style={{ fontSize: 40, color: "#c8102e" }}>{siteConfig.tagline}</div>
     </div>,
     size,
   );

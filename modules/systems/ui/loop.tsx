@@ -1,4 +1,4 @@
-import { RotateCcw } from "lucide-react";
+import { FaRotate as RotateCcw } from "react-icons/fa6";
 import { Reveal } from "@/shared/ui/motion/reveal";
 import type { Step } from "../domain/types";
 
@@ -12,13 +12,13 @@ export function Loop({ steps }: { steps: readonly Step[] }) {
             <Reveal delay={index * 0.1}>
               <span aria-hidden className="absolute top-1.5 left-4 hidden h-px w-full bg-border md:block" />
               <span aria-hidden className="relative block size-3 rounded-full bg-accent" />
-              <p className="mt-4 display text-2xl">{step.title}</p>
+              <p className="mt-4 text-2xl display">{step.title}</p>
               <p className="mt-2 text-sm text-muted-foreground">{step.note}</p>
             </Reveal>
           </li>
         ))}
       </ol>
-      <p className="mt-10 flex items-center justify-center gap-3 rounded-b-3xl border border-t-0 py-4 label text-muted-foreground">
+      <p className="mt-10 flex items-center justify-center gap-3 rounded-b-3xl py-4 label text-muted-foreground">
         <RotateCcw className="size-4" /> Back to the hypothesis until the evidence holds
       </p>
     </div>

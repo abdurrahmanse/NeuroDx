@@ -5,7 +5,7 @@ import type { usePublications } from "../hooks/use-publications";
 
 type Props = Pick<ReturnType<typeof usePublications>, "filters" | "setFilters" | "topics" | "years">;
 
-const select = "h-11 border bg-card px-3 text-sm";
+const select = "h-11 rounded-lg bg-muted px-3 text-sm";
 
 export function PublicationFilters({ filters, setFilters, topics, years }: Props) {
   return (

@@ -2,11 +2,9 @@ import type { ReactNode } from "react";
 
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="border border-dashed dot-grid px-6 py-20 text-center">
-      <p className="display text-2xl">{title}</p>
-      {children && (
-        <p className="mx-auto mt-3 max-w-md font-serif text-lg text-muted-foreground italic">{children}</p>
-      )}
+    <div className="rounded-2xl bg-muted/50 px-6 py-16 text-center">
+      <p className="text-xl display">{title}</p>
+      {children && <div className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">{children}</div>}
     </div>
   );
 }

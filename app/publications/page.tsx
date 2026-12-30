@@ -2,9 +2,10 @@ import { Suspense } from "react";
 import { pages } from "@/content/pages";
 import { PublicationExplorer } from "@/modules/publications";
 import { getPublications } from "@/modules/publications/server";
-import { PageHeader } from "@/shared/layout/page-header";
 import { pageMetadata } from "@/shared/lib/seo";
-import { Section } from "@/shared/ui/section";
+import { FactList } from "@/shared/ui/sections/fact-list";
+import { PageHero } from "@/shared/ui/sections/page-hero";
+import { Section } from "@/shared/ui/sections/section";
 
 export const metadata = pageMetadata("Publications", pages.publications.description, "/publications");
 
@@ -12,10 +13,20 @@ export default async function PublicationsPage() {
   const publications = await getPublications();
   return (
     <>
-      <PageHeader {...pages.publications} />
+      <PageHero
+        {...pages.publications}
+        aside={
+          <FactList
+            facts={[
+              { icon: "literature", label: "Listed publications", value: String(publications.length) },
+              { icon: "export", label: "Export format", value: "BibTeX" },
+            ]}
+          />
+        }
+      />
       <Section eyebrow="Library" title="Browse the work">
         {/* Filters live in the URL, so this subtree reads search params. */}
-        <Suspense fallback={<div className="h-64 animate-pulse bg-muted" />}>
+        <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted" />}>
           <PublicationExplorer initialData={publications} />
         </Suspense>
       </Section>

@@ -1,15 +1,19 @@
-# Design system: minimal journal
+# Design system
 
-Research is the subject; the interface stays out of its way.
+One system built from four styles, used everywhere. Do not add a second way to show the same thing.
 
-- **Colour:** paper, ink, hairlines and one accent. Tokens are in `shared/styles/tokens.css`.
-- **Type:** `display` (light serif) for headings, sans for reading, `label` (mono) for metadata.
-- **Shape:** square panels with 1px rules. Circles only for buttons and graph nodes.
-- **Classical details:** roman numerals and italic accents, used sparingly.
-- **Motion explains:** the cycle shows order, links light up to show connection, scroll turns chapters.
-  Every animation has a reduced-motion fallback.
+| Style         | Where it shows                                                                               |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| Minimalism    | One hero and one section pattern, generous space, short pages                                |
+| Brutalism     | `surface` utilities: 2px ink edges, hard offset shadows, pressable buttons, sticker eyebrows |
+| Glassmorphism | Translucent `--card`, `glass` header and bands, blurred colour behind                        |
+| Maximalism    | Oversized upper-case headings, gradient words, section hues, stripes, footer wordmark        |
 
-## Research models
-
-`modules/systems` holds the diagrams: cycle, map, funnel, loop and stack. Their wording is in
-`content/systems.ts` and `content/process.ts`.
+- **Type:** Rajdhani, weights 600 (text) and 700 (headings, labels).
+- **Colours:** white, ink black, signal red, a little amber (`shared/styles/tokens.css`). `data-tone` = `blush`, `ink` or `red` makes a colour block. No outlines: depth comes from soft shadows.
+- **Utilities:** `surface`, `surface-lift`, `surface-sm`, `glass`, `display`, `label`, `gradient-text`.
+- **Sections:** `PageHero`, `Section`, `FactList`, `CtaBand`.
+- **Sliders:** coverflow, tab, deck, expand (`shared/ui/sliders`) and `Stepper`.
+- **Creative:** `Orbit`, `Tilt`, `PathTimeline`, `Pager`.
+- **Icons:** Font Awesome via `shared/ui/icon.tsx`.
+- **Motion** respects reduced-motion.

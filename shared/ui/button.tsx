@@ -4,15 +4,16 @@ import type { ComponentProps } from "react";
 import { cn } from "@/shared/lib/cn";
 
 const buttonVariants = cva(
-  "label inline-flex items-center justify-center gap-2 rounded-full border whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4",
+  "inline-flex items-center justify-center gap-2 rounded-lg text-sm font-bold tracking-wider whitespace-nowrap uppercase transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:transition-transform",
   {
     variants: {
       variant: {
-        primary: "border-primary bg-primary text-primary-foreground hover:border-accent hover:bg-accent",
-        outline: "hover:border-foreground",
-        ghost: "border-transparent hover:bg-muted",
+        primary:
+          "bg-accent text-accent-foreground surface-sm hover:-translate-y-0.5 hover:surface-lift active:translate-y-0",
+        outline: "bg-primary text-primary-foreground hover:-translate-y-0.5 hover:surface-lift",
+        ghost: "hover:bg-accent-soft",
       },
-      size: { sm: "h-9 px-4", md: "h-12 px-7", icon: "size-9" },
+      size: { sm: "h-9 px-3.5", md: "h-11 px-5", icon: "size-9" },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },

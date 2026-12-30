@@ -2,9 +2,24 @@
   * {
     border-color: var(--border);
   }
+  html {
+    font-size: 106.25%;
+  }
   body {
     background: var(--background);
     color: var(--foreground);
+    font-weight: 600;
+  }
+  /* A faint wash of colour for the glass surfaces to blur. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+    pointer-events: none;
+    background:
+      radial-gradient(40rem circle at 6% 12%, oklch(0.65 0.2 27 / 0.08), transparent 70%),
+      radial-gradient(36rem circle at 96% 70%, oklch(0.82 0.15 75 / 0.12), transparent 70%);
   }
   h1,
   h2,
@@ -16,30 +31,72 @@
   }
   :focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
   ::selection {
-    background: var(--accent);
-    color: var(--background);
+    background: var(--accent-soft);
   }
 }
 
-/* Headlines: large, light serif. */
+/* Headings: tall, tight, upper case. */
 @utility display {
-  font-family: var(--font-instrument-serif), serif;
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
   line-height: 1.02;
 }
 
+/* Small metadata. */
 @utility label {
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-@utility dot-grid {
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Surfaces are lifted by soft depth, never outlined. */
+@utility surface {
+  box-shadow:
+    0 1px 2px var(--shade),
+    0 14px 36px -18px var(--shade);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+@utility surface-lift {
+  box-shadow:
+    0 2px 6px var(--shade),
+    0 30px 60px -22px color-mix(in oklab, var(--accent) 38%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+@utility surface-sm {
+  box-shadow: 0 1px 3px var(--shade);
+}
+@utility glass {
+  background: color-mix(in oklab, var(--background) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+
+@utility fine-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black, transparent);
+}
+
+/* Flowing colour for the words that matter. */
+@utility gradient-text {
+  background-image: linear-gradient(90deg, oklch(0.55 0.215 27), oklch(0.66 0.19 45), oklch(0.55 0.215 27));
+  background-size: 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: flow 9s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes flow {
+  to {
+    background-position: 300% 0;
+  }
 }

@@ -19,8 +19,8 @@ export function ChoiceGroup({ legend, choices, value, onChange }: Props) {
               aria-pressed={selected}
               onClick={() => onChange(selected ? "" : choice.value)}
               className={cn(
-                "rounded-full border px-4 py-1.5 text-sm transition-colors hover:border-accent",
-                selected && "border-accent bg-accent text-background",
+                "rounded-full bg-muted px-4 py-1.5 text-sm transition-colors hover:bg-accent-soft",
+                selected && "bg-accent text-accent-foreground hover:bg-accent",
               )}
             >
               {choice.label}

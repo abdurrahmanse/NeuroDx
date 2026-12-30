@@ -11,7 +11,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function Header({ commandEntries }: { commandEntries: CommandEntry[] }) {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
+    <header className="sticky top-0 z-40 glass">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Main" className="hidden md:block">

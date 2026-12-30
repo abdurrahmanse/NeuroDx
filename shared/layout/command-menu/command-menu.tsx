@@ -1,7 +1,7 @@
 "use client";
 
 import { Command } from "cmdk";
-import { Search } from "lucide-react";
+import { FaMagnifyingGlass as Search } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { contactLink, navigation } from "@/content/navigation";
@@ -49,11 +49,11 @@ export function CommandMenu({ entries }: { entries: CommandEntry[] }) {
         onOpenChange={setOpen}
         label="Search the site"
         overlayClassName="fixed inset-0 z-50 bg-background/70 backdrop-blur-sm"
-        contentClassName="fixed top-[15vh] left-1/2 z-50 w-[min(92vw,34rem)] -translate-x-1/2 overflow-hidden border bg-card shadow-2xl"
+        contentClassName="fixed top-[15vh] left-1/2 z-50 w-[min(92vw,34rem)] -translate-x-1/2 overflow-hidden bg-card shadow-2xl"
       >
         <Command.Input
           placeholder="Search pages, people, research…"
-          className="w-full border-b bg-transparent px-5 py-4 text-sm outline-none"
+          className="w-full bg-transparent px-5 py-4 text-sm outline-none"
         />
         <Command.List data-lenis-prevent className="max-h-80 overflow-y-auto p-2">
           <Command.Empty className="p-4 text-sm text-muted-foreground">No results.</Command.Empty>

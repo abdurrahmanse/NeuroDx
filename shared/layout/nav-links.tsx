@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { navigation } from "@/content/navigation";
 import { cn } from "@/shared/lib/cn";
+import { Icon } from "@/shared/ui/icon";
 
 type Props = { className?: string; onNavigate?: () => void };
 
 function Links({ className, onNavigate, pathname }: Props & { pathname: string }) {
   return (
     <ul className={className}>
-      {navigation.map(({ href, label }) => {
+      {navigation.map(({ href, label, icon }) => {
         const active = pathname.startsWith(href);
         return (
           <li key={href}>
@@ -20,10 +21,11 @@ function Links({ className, onNavigate, pathname }: Props & { pathname: string }
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "block px-3 py-2 label hover:bg-muted",
-                active && "bg-primary text-primary-foreground",
+                "block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                active && "bg-muted text-foreground",
               )}
             >
+              <Icon name={icon} className="mr-2 inline size-3.5 text-accent" />
               {label}
             </Link>
           </li>

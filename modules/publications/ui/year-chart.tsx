@@ -22,7 +22,7 @@ export default function YearChart({ publications }: { publications: Publication[
           />
           <Tooltip
             cursor={{ fill: "var(--muted)" }}
-            contentStyle={{ background: "var(--card)", border: "1px solid var(--border)" }}
+            contentStyle={{ background: "var(--card)", border: "none" }}
           />
           <Bar
             dataKey="count"

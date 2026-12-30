@@ -1,20 +1,12 @@
 export const homeContent = {
-  eyebrow: "An independent student research team",
-  headline: "Research is a system.",
-  headlineAccent: "We show ours.",
+  badge: "Data science and AI research team",
+  title: "Research you can",
+  highlight: "check, run and trust.",
   intro:
-    "Five computer science students working from question to publication, with every step written down so that it can be checked.",
-  primaryCta: { href: "/process", label: "How we research" },
-  secondaryCta: { href: "/publications", label: "Publications" },
-  stats: [
-    { value: 5, label: "Researchers" },
-    { value: 6, label: "Research stages" },
-    { value: 4, label: "Application areas" },
-  ],
-  closing: {
-    title: "Have a question worth studying?",
-    description: "We are glad to hear from collaborators, mentors and data owners.",
-  },
+    "We help turn a real-world question into evidence: literature, data, models and a report that says what was found and what was not.",
+  primaryCta: { href: "/contact", label: "Start a project" },
+  secondaryCta: { href: "/research", label: "Explore research areas" },
+  assurances: ["Written scope first", "Reproducible code", "Limitations stated"],
 } as const;
 
 export const aboutContent = {
@@ -28,12 +20,11 @@ export const aboutContent = {
     },
     {
       title: "Data with care",
-      text: "Sensitive data needs permission, de-identification and a clear purpose before modelling starts.",
+      text: "Sensitive data needs permission, de-identification and a clear purpose.",
     },
     {
       title: "Reproducible by default",
       text: "Code, configuration and seeds are kept with every experiment.",
     },
   ],
-  disclaimer: "Our work is academic research. It is not medical advice and is not a clinical product.",
 } as const;

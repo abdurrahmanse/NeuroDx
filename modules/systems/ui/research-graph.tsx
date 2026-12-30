@@ -32,7 +32,7 @@ export function ResearchGraph({ teamName, branches, members }: Props) {
     );
 
   return (
-    <figure className="border bg-card">
+    <figure className="overflow-hidden rounded-2xl bg-card surface">
       <div className="overflow-x-auto" data-lenis-prevent-horizontal>
         <svg
           viewBox={`0 0 ${GRAPH_SIZE.width} ${GRAPH_SIZE.height}`}
@@ -87,7 +87,7 @@ export function ResearchGraph({ teamName, branches, members }: Props) {
           ))}
         </svg>
       </div>
-      <figcaption className="border-t px-5 py-3 label text-muted-foreground">
+      <figcaption className="px-5 py-3 label text-muted-foreground">
         Team · members · stages · practices. Hover to trace a connection.
       </figcaption>
     </figure>

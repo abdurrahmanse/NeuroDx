@@ -3,6 +3,8 @@ import { contactLink, navigation } from "@/content/navigation";
 import { getNotes } from "@/modules/notes/server";
 import { getAreas } from "@/modules/research/server";
 import { getMembers } from "@/modules/team/server";
+import { getStages } from "@/modules/process/server";
+import { getServices } from "@/modules/services/server";
 import { env } from "@/shared/config/env";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -10,6 +12,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     ...navigation.map((n) => n.href),
     contactLink.href,
+    "/notes",
+    "/about",
+    "/privacy",
+    ...(await getServices()).map((s) => `/services/${s.id}`),
+    ...(await getStages()).map((s) => `/process/${s.id}`),
     ...(await getAreas()).map((a) => `/research/${a.slug}`),
     ...(await getMembers()).map((m) => `/team/${m.slug}`),
     ...(await getNotes()).map((n) => `/notes/${n.slug}`),

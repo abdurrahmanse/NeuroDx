@@ -2,6 +2,7 @@
 
 import { Tabs } from "radix-ui";
 import type { ReactNode } from "react";
+import { Icon } from "@/shared/ui/icon";
 
 export type SystemView = { id: string; label: string; content: ReactNode };
 
@@ -9,19 +10,20 @@ export type SystemView = { id: string; label: string; content: ReactNode };
 export function SystemTabs({ views }: { views: SystemView[] }) {
   return (
     <Tabs.Root defaultValue={views[0]?.id}>
-      <Tabs.List className="flex flex-wrap gap-x-8 border-b" aria-label="Research models">
+      <Tabs.List className="inline-flex flex-wrap gap-1 rounded-xl bg-card p-1" aria-label="Research models">
         {views.map((view) => (
           <Tabs.Trigger
             key={view.id}
             value={view.id}
-            className="-mb-px border-b border-transparent py-4 label text-muted-foreground data-[state=active]:border-accent data-[state=active]:text-foreground"
+            className="rounded-lg px-4 py-2 label text-muted-foreground hover:text-foreground data-[state=active]:bg-accent data-[state=active]:text-accent-foreground"
           >
+            <Icon name={view.id} className="mr-2 inline size-3.5" />
             {view.label}
           </Tabs.Trigger>
         ))}
       </Tabs.List>
       {views.map((view) => (
-        <Tabs.Content key={view.id} value={view.id} className="animate-in pt-12 duration-500 fade-in">
+        <Tabs.Content key={view.id} value={view.id} className="animate-in pt-6 duration-500 fade-in">
           {view.content}
         </Tabs.Content>
       ))}

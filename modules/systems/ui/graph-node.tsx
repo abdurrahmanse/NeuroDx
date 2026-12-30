@@ -26,13 +26,7 @@ export function GraphNodeShape({ node }: { node: GraphNode }) {
     return (
       <>
         <circle r="50" fill="var(--primary)" />
-        <text
-          textAnchor="middle"
-          dy="7"
-          fontSize="22"
-          fill="var(--primary-foreground)"
-          className="font-serif italic"
-        >
+        <text textAnchor="middle" dy="7" fontSize="22" fill="var(--primary-foreground)">
           {node.label}
         </text>
       </>
@@ -42,7 +36,7 @@ export function GraphNodeShape({ node }: { node: GraphNode }) {
     return (
       <>
         <circle r="6" fill="var(--accent)" />
-        <text textAnchor="middle" dy="-16" fontSize="19" fill="var(--foreground)" className="font-serif">
+        <text textAnchor="middle" dy="-16" fontSize="15" fontWeight="600" fill="var(--foreground)">
           {node.label}
         </text>
       </>

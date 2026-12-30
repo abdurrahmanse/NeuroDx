@@ -15,9 +15,9 @@ export function ResearchSystems(props: Props) {
     <SystemTabs
       views={[
         { id: "map", label: "Research map", content: <ResearchGraph {...props} /> },
-        { id: "reading", label: "Reading funnel", content: <Funnel steps={readingFunnel} /> },
-        { id: "experiment", label: "Experiment loop", content: <Loop steps={experimentLoop} /> },
-        { id: "reproduce", label: "Reproducibility stack", content: <Stack layers={reproducibilityStack} /> },
+        { id: "filter", label: "Reading funnel", content: <Funnel steps={readingFunnel} /> },
+        { id: "repeat", label: "Experiment loop", content: <Loop steps={experimentLoop} /> },
+        { id: "layers", label: "Reproducibility stack", content: <Stack layers={reproducibilityStack} /> },
       ]}
     />
   );

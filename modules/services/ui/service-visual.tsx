@@ -6,8 +6,8 @@ const still = "motion-reduce:animate-none";
 /** A small living picture for each service. Decorative. */
 const visuals: Record<Service["visual"], ReactNode> = {
   compass: (
-    <div className="relative size-28 rounded-full border">
-      <span className={`absolute inset-3 animate-rotate-slow rounded-full border border-dashed ${still}`} />
+    <div className="relative size-28 rounded-full bg-accent-soft">
+      <span className={`absolute inset-3 rounded-full bg-background/80 ${still}`} />
       <span
         className={`absolute top-1/2 left-1/2 h-px w-12 origin-left animate-orbit bg-accent [animation-duration:5s] ${still}`}
       />
@@ -19,7 +19,7 @@ const visuals: Record<Service["visual"], ReactNode> = {
       {[0, 1, 2].map((i) => (
         <span
           key={i}
-          className="absolute top-2 left-6 flex h-24 w-20 flex-col gap-1.5 border bg-background p-2 transition-transform duration-500 group-hover:translate-x-[var(--dx)] group-hover:rotate-[var(--r)]"
+          className="absolute top-2 left-6 flex h-24 w-20 flex-col gap-1.5 rounded-md bg-background p-2 surface-sm transition-transform duration-500 group-hover:translate-x-[var(--dx)] group-hover:rotate-[var(--r)]"
           style={{ ["--dx" as string]: `${(i - 1) * 2.2}rem`, ["--r" as string]: `${(i - 1) * 9}deg` }}
         >
           {[1, 0.8, 0.9, 0.6].map((w, n) => (
@@ -63,7 +63,7 @@ const visuals: Record<Service["visual"], ReactNode> = {
     </svg>
   ),
   checks: (
-    <div className="relative w-40 space-y-2.5 overflow-hidden border bg-background p-4">
+    <div className="relative w-40 space-y-2.5 overflow-hidden rounded-lg bg-background p-4 surface-sm">
       {[0.9, 0.7, 0.8, 0.6].map((w, i) => (
         <span key={i} className="flex items-center gap-2 text-xs text-accent">
           ✓ <span className="h-1.5 bg-border" style={{ width: `${w * 100}%` }} />
@@ -73,7 +73,7 @@ const visuals: Record<Service["visual"], ReactNode> = {
     </div>
   ),
   cursor: (
-    <div className="w-44 border bg-background p-4 font-mono text-xs leading-6">
+    <div className="w-44 rounded-lg bg-background p-4 font-mono text-xs leading-6 surface-sm">
       <p className="text-muted-foreground">§ Results</p>
       <p>Across five seeds…</p>
       <p>
@@ -86,7 +86,7 @@ const visuals: Record<Service["visual"], ReactNode> = {
 
 export function ServiceVisual({ name }: { name: Service["visual"] }) {
   return (
-    <div aria-hidden className="flex h-44 items-center justify-center dot-grid">
+    <div aria-hidden className="flex h-40 items-center justify-center bg-muted/60">
       {visuals[name]}
     </div>
   );

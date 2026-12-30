@@ -1,73 +1,72 @@
 import { aboutContent } from "@/content/home";
-import { pages } from "@/content/pages";
 import media from "@/content/media.json";
-import { ClosingCta } from "@/modules/home";
-import { PageHeader } from "@/shared/layout/page-header";
+import { pages } from "@/content/pages";
+import { getMedia } from "@/shared/lib/media";
 import { pageMetadata } from "@/shared/lib/seo";
-import { ParallaxImage } from "@/shared/ui/media/parallax-image";
-import { Reveal } from "@/shared/ui/motion/reveal";
-import { ScrollText } from "@/shared/ui/motion/scroll-text";
-import { Section } from "@/shared/ui/section";
-import { IndexLabel } from "@/shared/ui/index-label";
+import { Container } from "@/shared/ui/container";
+import { Icon } from "@/shared/ui/icon";
+import { DeckSlider } from "@/shared/ui/sliders/deck-slider";
+import { CtaBand } from "@/shared/ui/sections/cta-band";
+import { PageHero } from "@/shared/ui/sections/page-hero";
+import { Section } from "@/shared/ui/sections/section";
+import Image from "next/image";
+
+const marks = ["question", "scale", "lock", "repeat"];
 
 export const metadata = pageMetadata("About", pages.about.description, "/about");
 
-const collage = [
-  { image: "research", span: "col-span-2 row-span-2" },
-  { image: "bioinformatics", span: "" },
-  { image: "agriculture", span: "" },
-  { image: "climate", span: "col-span-2" },
-];
-
 export default function AboutPage() {
+  const image = getMedia("education");
   return (
     <>
-      <PageHeader {...pages.about} />
-      <Section eyebrow="Mission" title="What we are here to do">
-        <ScrollText
-          text={aboutContent.mission}
-          className="max-w-5xl display text-4xl leading-snug sm:text-6xl"
-        />
+      <PageHero
+        {...pages.about}
+        aside={
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl surface-lift">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              preload
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        }
+      />
+      <Section eyebrow="Mission" title="What we hold ourselves to" description={aboutContent.mission}>
+        <div className="mx-auto max-w-2xl">
+          <DeckSlider
+            cards={aboutContent.principles.map((principle, index) => ({
+              id: principle.title,
+              content: (
+                <div className="flex min-h-72 flex-col justify-between gap-8 p-8 sm:p-10">
+                  <Icon name={marks[index % marks.length]} className="size-12 text-accent" />
+                  <div className="space-y-3">
+                    <h3 className="text-3xl display">{principle.title}</h3>
+                    <p className="text-lg text-muted-foreground">{principle.text}</p>
+                  </div>
+                </div>
+              ),
+            }))}
+          />
+        </div>
       </Section>
-      <div className="grid auto-rows-[12rem] grid-cols-2 gap-1 border-b sm:auto-rows-[16rem] md:grid-cols-4">
-        {collage.map((tile) => (
-          <ParallaxImage key={tile.image} image={tile.image} sizes="50vw" className={tile.span} />
-        ))}
-      </div>
-      <Section eyebrow="Principles" title="What we hold ourselves to">
-        <ol className="border-t">
-          {aboutContent.principles.map((p, index) => (
-            <li key={p.title} className="group border-b transition-colors hover:bg-card">
-              <Reveal className="grid items-baseline gap-4 py-10 md:grid-cols-[5rem_1fr_1fr] md:px-4">
-                <IndexLabel index={index} />
-                <h3 className="display text-4xl transition-transform duration-500 group-hover:translate-x-3">
-                  {p.title}
-                </h3>
-                <p className="text-muted-foreground">{p.text}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-10 text-sm text-muted-foreground">{aboutContent.disclaimer}</p>
-      </Section>
-      <Section eyebrow="Credits" title="Photographs">
-        <p className="text-muted-foreground">Public domain and CC0 images from Wikimedia Commons.</p>
-        <ul className="mt-6 columns-1 gap-8 text-sm md:columns-2">
-          {Object.entries(media).map(([key, item]) => (
-            <li key={key} className="mb-2 break-inside-avoid">
-              <a
-                href={item.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-accent"
-              >
-                {item.title} · {item.license}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Section>
-      <ClosingCta />
+      <CtaBand />
+      <Container className="pb-10">
+        <details className="text-sm text-muted-foreground">
+          <summary className="cursor-pointer font-medium">Photo credits (public domain and CC0)</summary>
+          <ul className="mt-4 columns-1 gap-8 md:columns-2">
+            {Object.entries(media).map(([key, item]) => (
+              <li key={key} className="mb-2 break-inside-avoid">
+                <a href={item.source} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                  {item.title} · {item.license}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </Container>
     </>
   );
 }

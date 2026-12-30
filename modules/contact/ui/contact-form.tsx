@@ -2,7 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Check, Send } from "lucide-react";
+import {
+  FaArrowLeft as ArrowLeft,
+  FaArrowRight as ArrowRight,
+  FaCheck as Check,
+  FaPaperPlane as Send,
+} from "react-icons/fa6";
 import { AnimatePresence, motion } from "motion/react";
 import { useQueryState } from "nuqs";
 import { useState, type FormEvent } from "react";

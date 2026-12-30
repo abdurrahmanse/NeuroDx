@@ -1,8 +1,10 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Rajdhani } from "next/font/google";
 import { siteConfig } from "@/content/site";
+import { getStages } from "@/modules/process/server";
+import { getServices } from "@/modules/services/server";
 import { getAreas } from "@/modules/research/server";
 import { getMembers } from "@/modules/team/server";
 import { env } from "@/shared/config/env";
@@ -12,13 +14,10 @@ import { JsonLd } from "@/shared/lib/json-ld";
 import { AppProviders } from "@/shared/providers/app-providers";
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const serif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const rajdhani = Rajdhani({
+  variable: "--font-rajdhani",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -31,23 +30,21 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f7f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0e0d" },
+    { media: "(prefers-color-scheme: light)", color: "#fdfbf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#120d0c" },
   ],
 };
 
 const getCommandEntries = async () => [
+  ...(await getServices()).map((s) => ({ href: `/services/${s.id}`, label: s.title, group: "Services" })),
+  ...(await getStages()).map((s) => ({ href: `/process/${s.id}`, label: s.title, group: "Stages" })),
   ...(await getAreas()).map((a) => ({ href: `/research/${a.slug}`, label: a.title, group: "Research" })),
   ...(await getMembers()).map((m) => ({ href: `/team/${m.slug}`, label: m.name, group: "Team" })),
 ];
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${serif.variable} antialiased`}
-    >
+    <html lang="en" suppressHydrationWarning className={rajdhani.variable}>
       <body className="flex min-h-dvh flex-col font-sans">
         <JsonLd
           data={{

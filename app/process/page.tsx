@@ -1,30 +1,56 @@
 import { pages } from "@/content/pages";
-import { ClosingCta } from "@/modules/home";
-import { ProcessDeck, ProcessFlow, StageAccordion } from "@/modules/process";
+import { siteConfig } from "@/content/site";
 import { getStages } from "@/modules/process/server";
-import { PageHeader } from "@/shared/layout/page-header";
+import { ResearchSystems } from "@/modules/systems";
+import { getMembers } from "@/modules/team/server";
 import { pageMetadata } from "@/shared/lib/seo";
-import { Section } from "@/shared/ui/section";
+import { FactList } from "@/shared/ui/sections/fact-list";
+import { PageHero } from "@/shared/ui/sections/page-hero";
+import { Section } from "@/shared/ui/sections/section";
+import { Stepper } from "@/shared/ui/stepper";
 
 export const metadata = pageMetadata("Process", pages.process.description, "/process");
 
 export default async function ProcessPage() {
-  const stages = await getStages();
+  const [stages, members] = await Promise.all([getStages(), getMembers()]);
   return (
     <>
-      <PageHeader {...pages.process} />
-      <Section eyebrow="The path" title="One stage leads to the next">
-        <div className="hidden md:block">
-          <ProcessFlow stages={stages} />
-        </div>
-        <div className="md:mt-16">
-          <StageAccordion stages={stages} />
-        </div>
+      <PageHero
+        {...pages.process}
+        aside={
+          <FactList
+            facts={[
+              { icon: "layers", label: "Stages", value: String(stages.length) },
+              { icon: "question", label: "Starts with", value: "A question" },
+              { icon: "publish", label: "Ends with", value: "Paper and code" },
+            ]}
+          />
+        }
+      />
+      <Section eyebrow="Stages" title="One step leads to the next">
+        <Stepper
+          steps={stages.map((s) => ({
+            id: s.id,
+            href: `/process/${s.id}`,
+            title: s.title,
+            text: s.summary,
+            points: s.activities,
+            outcome: s.output,
+          }))}
+        />
       </Section>
-      <Section eyebrow="Stage by stage" title="The deck">
-        <ProcessDeck stages={stages} />
+      <Section tone="blush" eyebrow="Models" title="The systems behind the work">
+        <ResearchSystems
+          teamName={siteConfig.name}
+          members={members}
+          branches={stages.map((s) => ({
+            id: s.id,
+            href: `/process/${s.id}`,
+            title: s.title,
+            leaves: s.keywords,
+          }))}
+        />
       </Section>
-      <ClosingCta />
     </>
   );
 }

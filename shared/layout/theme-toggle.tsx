@@ -1,6 +1,6 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
+import { FaDesktop as Monitor, FaMoon as Moon, FaSun as Sun } from "react-icons/fa6";
 import { useTheme } from "next-themes";
 import { DropdownMenu } from "radix-ui";
 import { Button } from "@/shared/ui/button";
@@ -22,7 +22,7 @@ export function ThemeToggle() {
         </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content align="end" sideOffset={8} className="z-50 min-w-36 border bg-card p-1">
+        <DropdownMenu.Content align="end" sideOffset={8} className="z-50 min-w-36 bg-card p-1">
           {options.map(({ value, label, icon: Icon }) => (
             <DropdownMenu.Item
               key={value}
