@@ -31,3 +31,5 @@
 @import "../shared/styles/tokens.css";
 @import "../shared/styles/base.css";
 @import "../shared/styles/prose.css";
+@import "../shared/styles/chrome.css";
+@import "../shared/styles/transitions.css";

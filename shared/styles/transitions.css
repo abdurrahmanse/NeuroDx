@@ -1,0 +1,67 @@
+/* Page changes: the old page slides away, the new one wipes in on a slant. */
+::view-transition-old(.page) {
+  animation: page-out 0.3s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(.page) {
+  animation: page-in 0.65s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-group(.page) {
+  animation-duration: 0s;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateX(-14%) scale(0.96);
+    filter: blur(6px);
+  }
+}
+@keyframes page-in {
+  from {
+    transform: translateX(16%);
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  }
+  to {
+    transform: translateX(0);
+    clip-path: polygon(-30% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* The header stays put while pages move under it. */
+html:not(.theme-switch) .site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  z-index: 10;
+  animation: none;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Theme change: the new colours open as a circle from the button. */
+html.theme-switch::view-transition-old(root) {
+  animation: none;
+}
+html.theme-switch::view-transition-new(root) {
+  animation: theme-reveal 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 100%) var(--reveal-y, 0));
+  }
+  to {
+    clip-path: circle(150% at var(--reveal-x, 100%) var(--reveal-y, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

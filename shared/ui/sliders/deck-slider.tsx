@@ -14,7 +14,7 @@ export function DeckSlider({ cards }: { cards: Card[] }) {
   const count = cards.length;
   const move = (step: number) => setActive((active + step + count) % count);
   return (
-    <div ref={ref} {...hold} className="space-y-10">
+    <div ref={ref} {...hold} className="space-y-10 pr-14">
       <ul className="grid">
         {cards.map((card, index) => {
           const depth = (index - active + count) % count;

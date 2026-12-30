@@ -1,0 +1,47 @@
+/* The browser's own furniture: scrollbar and pointer. */
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--muted);
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--accent), oklch(0.75 0.16 65));
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+}
+
+/* Browsers without the pseudo-elements above. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--accent) var(--muted);
+  }
+}
+
+@media (pointer: fine) {
+  html {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M3 2l19 9-8 2.5L11 22z' fill='%23c8102e' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")
+        3 2,
+      auto;
+  }
+  a,
+  button,
+  summary,
+  [role="tab"],
+  [role="menuitem"] {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='11' fill='%23c8102e' fill-opacity='.22' stroke='%23c8102e' stroke-width='2'/%3E%3Ccircle cx='15' cy='15' r='4' fill='%23c8102e' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E")
+        15 15,
+      pointer;
+  }
+  input,
+  textarea {
+    cursor: text;
+  }
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { contactLink } from "@/content/navigation";
 import { Button } from "@/shared/ui/button";
+import { Icon } from "@/shared/ui/icon";
 import { Container } from "@/shared/ui/container";
 import { ScrollProgress } from "@/shared/ui/motion/scroll-progress";
 import { CommandMenu, type CommandEntry } from "./command-menu/command-menu";
@@ -11,17 +12,19 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function Header({ commandEntries }: { commandEntries: CommandEntry[] }) {
   return (
-    <header className="sticky top-0 z-40 glass">
+    <header className="site-header sticky top-0 z-40 glass">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Logo />
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <NavLinks className="flex items-center gap-1 text-sm" />
         </nav>
         <div className="flex items-center gap-1">
           <CommandMenu entries={commandEntries} />
           <ThemeToggle />
-          <Button asChild size="sm" className="ml-2 hidden md:inline-flex">
-            <Link href={contactLink.href}>{contactLink.label}</Link>
+          <Button asChild size="sm" className="ml-2 hidden sm:inline-flex">
+            <Link href={contactLink.href}>
+              <Icon name={contactLink.icon} /> {contactLink.label}
+            </Link>
           </Button>
           <MobileNav />
         </div>

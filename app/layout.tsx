@@ -10,9 +10,11 @@ import { getMembers } from "@/modules/team/server";
 import { env } from "@/shared/config/env";
 import { Footer } from "@/shared/layout/footer";
 import { Header } from "@/shared/layout/header";
+import { CursorTrail } from "@/shared/ui/creative/cursor-trail";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { AppProviders } from "@/shared/providers/app-providers";
 import "./globals.css";
+import { ViewTransition } from "react";
 
 const rajdhani = Rajdhani({
   variable: "--font-rajdhani",
@@ -66,8 +68,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <Header commandEntries={await getCommandEntries()} />
-          <main id="main">{children}</main>
+          <main id="main">
+            <ViewTransition default="page">
+              <div>{children}</div>
+            </ViewTransition>
+          </main>
           <Footer />
+          <CursorTrail />
         </AppProviders>
         {process.env.VERCEL && (
           <>

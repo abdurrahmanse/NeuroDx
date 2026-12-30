@@ -17,3 +17,6 @@ One system built from four styles, used everywhere. Do not add a second way to s
 - **Creative:** `Orbit`, `Tilt`, `PathTimeline`, `Pager`.
 - **Icons:** Font Awesome via `shared/ui/icon.tsx`.
 - **Motion** respects reduced-motion.
+- **Transitions:** pages slide and wipe (`ViewTransition`), themes open from the toggle (`shared/styles/transitions.css`).
+- **Screens:** checked at 360, 430, 768, 1024, 1440 and 1920px wide.
+- **Extras:** custom scrollbar and pointer (`chrome.css`, `CursorTrail`), illustrated 404 and error pages.

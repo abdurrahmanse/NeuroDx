@@ -6,6 +6,7 @@ import { Dialog } from "radix-ui";
 import { useState } from "react";
 import { contactLink } from "@/content/navigation";
 import { Button } from "@/shared/ui/button";
+import { Icon } from "@/shared/ui/icon";
 import { NavLinks } from "./nav-links";
 
 export function MobileNav() {
@@ -14,7 +15,7 @@ export function MobileNav() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
           <Menu />
         </Button>
       </Dialog.Trigger>
@@ -34,6 +35,7 @@ export function MobileNav() {
           <NavLinks className="mt-8 space-y-2 text-2xl" onNavigate={close} />
           <Button asChild className="mt-8 w-full">
             <Link href={contactLink.href} onClick={close}>
+              <Icon name={contactLink.icon} className="size-4" />
               {contactLink.label}
             </Link>
           </Button>
