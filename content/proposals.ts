@@ -7,7 +7,7 @@ export const proposals = [
     id: "skin",
     stage,
     icon: "medical-ai",
-    title: "Trustworthy AI for skin cancer diagnosis",
+    title: "Mitigating Shortcut Learning in Skin Cancer Diagnosis: A Neuro-Symbolic Approach",
     summary:
       "Can a model that reads skin images and patient details reach the right answer for the right reason?",
     tags: ["Medical imaging", "Neuro-symbolic AI"],
@@ -16,7 +16,7 @@ export const proposals = [
     id: "appendicitis",
     stage,
     icon: "medical-imaging",
-    title: "Decision support for appendicitis in children",
+    title: "Interpretable Machine Learning for Decision Support in Paediatric Appendicitis",
     summary:
       "How could AI support a clinician weighing a child's case, while staying open about its reasons?",
     tags: ["Paediatrics", "Decision support"],
@@ -25,7 +25,7 @@ export const proposals = [
     id: "osteoporosis",
     stage,
     icon: "target",
-    title: "Osteoporosis screening from spine X-rays",
+    title: "Opportunistic Osteoporosis Screening from Lumbar Spine Radiographs Using Deep Learning",
     summary:
       "Could ordinary lumbar spine X-rays and patient data help find people who should be checked earlier?",
     tags: ["Screening", "Neuro-symbolic AI"],

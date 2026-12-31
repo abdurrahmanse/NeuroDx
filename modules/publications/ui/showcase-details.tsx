@@ -28,7 +28,7 @@ export function ShowcaseDetails({ study, stages }: { study: Proposal; stages: st
               </li>
             ))}
           </ul>,
-          <h3 key="title" className="text-3xl display sm:text-5xl">
+          <h3 key="title" className="text-2xl display sm:text-3xl">
             {study.title}
           </h3>,
           <p key="summary" className="text-lg text-muted-foreground">

@@ -58,7 +58,7 @@ export function StudyHero({ icon, title, summary, tags, image, stages, stage: cu
                 </li>
               ))}
             </ul>
-            <h1 className="text-3xl display sm:text-5xl">{title}</h1>
+            <h1 className="text-2xl display sm:text-4xl">{title}</h1>
             <p className="text-lg">{summary}</p>
             <div className="flex flex-wrap gap-3">
               <Button asChild>
