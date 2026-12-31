@@ -15,13 +15,13 @@ export function PublicationFilters({ filters, setFilters, topics, years }: Props
         aria-label="Search publications"
         placeholder="Search title, author, venue…"
         value={filters.q}
-        onChange={(e) => setFilters({ q: e.target.value || null })}
+        onChange={(e) => void setFilters({ q: e.target.value || null })}
       />
       <select
         aria-label="Topic"
         className={select}
         value={filters.topic}
-        onChange={(e) => setFilters({ topic: e.target.value || null })}
+        onChange={(e) => void setFilters({ topic: e.target.value || null })}
       >
         <option value="">All topics</option>
         {topics.map((t) => (
@@ -34,7 +34,7 @@ export function PublicationFilters({ filters, setFilters, topics, years }: Props
         aria-label="Year"
         className={select}
         value={filters.year ?? ""}
-        onChange={(e) => setFilters({ year: Number(e.target.value) || null })}
+        onChange={(e) => void setFilters({ year: Number(e.target.value) || null })}
       >
         <option value="">All years</option>
         {years.map((y) => (

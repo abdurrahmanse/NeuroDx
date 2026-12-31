@@ -21,6 +21,18 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   prettier,
+  // Checks that need type information: unhandled promises and outdated APIs.
+  {
+    files: ["**/*.{ts,tsx}"],
+    languageOptions: { parserOptions: { projectService: true } },
+    rules: {
+      "@typescript-eslint/await-thenable": "error",
+      "@typescript-eslint/no-deprecated": "error",
+      "@typescript-eslint/no-floating-promises": "error",
+      "@typescript-eslint/no-misused-promises": "error",
+      "@typescript-eslint/no-unnecessary-type-assertion": "error",
+    },
+  },
   { files: ["app/**/*.{ts,tsx}", "modules/**/*.{ts,tsx}"], rules: restrict(boundary) },
   { files: ["app/**/*.{ts,tsx}", "modules/*/ui/**/*.{ts,tsx}"], rules: restrict(boundary, content) },
   {

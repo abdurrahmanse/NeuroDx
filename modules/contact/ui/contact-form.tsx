@@ -16,7 +16,7 @@ export function ContactForm({ services, domains }: Props) {
   const { form, step, isLast, isSending, submit, back } = useContactForm(services, domains);
 
   return (
-    <form noValidate onSubmit={submit} className="space-y-8">
+    <form noValidate onSubmit={(event) => void submit(event)} className="space-y-8">
       <StepIndicator step={step} />
       <AnimatePresence mode="wait" initial={false}>
         <motion.div

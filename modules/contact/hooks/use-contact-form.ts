@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryState } from "nuqs";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 import { useForm } from "react-hook-form";
 import { contactSchema, type ContactInput } from "../domain/contact.schema";
 import type { Choice } from "../ui/choice-group";
@@ -43,7 +43,7 @@ export function useContactForm(services: Choice[], domains: Choice[]) {
   const step = contactSteps[savedStep] ? savedStep : 0;
   const isLast = step === contactSteps.length - 1;
 
-  const submit = async (event: FormEvent) => {
+  const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!isLast) {
       if (await form.trigger([...contactSteps[step]!.fields])) setStep(step + 1);

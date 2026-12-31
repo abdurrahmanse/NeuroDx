@@ -7,7 +7,7 @@ export function revealTheme(apply: () => void, origin: { x: number; y: number })
   root.style.setProperty("--reveal-x", `${origin.x}px`);
   root.style.setProperty("--reveal-y", `${origin.y}px`);
   root.classList.add("theme-switch");
-  document
+  void document
     .startViewTransition(() => flushSync(apply))
     .finished.finally(() => {
       root.classList.remove("theme-switch");

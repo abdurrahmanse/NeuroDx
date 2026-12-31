@@ -53,7 +53,7 @@ export function StudyRadar({ names, values }: { names: string[]; values: (number
       })}
       {measured ? (
         <motion.polygon
-          points={values.map((v, i) => at(i, count, (v! / 100) * 75).join(",")).join(" ")}
+          points={values.map((v, i) => at(i, count, (v / 100) * 75).join(",")).join(" ")}
           fill="var(--accent-soft)"
           stroke="var(--accent)"
           strokeWidth="2"

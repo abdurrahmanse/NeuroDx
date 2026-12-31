@@ -7,7 +7,8 @@ export const listMedia = () => Object.entries(media).map(([key, item]) => ({ key
 
 /** Looks up a licensed site image by key. */
 export function getMedia(key: string) {
-  const item = media[key as MediaKey];
+  // The key comes from content, so it may not exist.
+  const item = (media as Partial<typeof media>)[key as MediaKey];
   if (!item) throw new Error(`Unknown media key: ${key}`);
   return item;
 }

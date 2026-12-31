@@ -10,6 +10,7 @@ import { queryKeys } from "@/shared/api/query-keys";
  */
 export async function prefetchList<T>(name: ResourceName, load: () => Promise<T[]>) {
   const client = createQueryClient();
-  await client.prefetchQuery({ queryKey: queryKeys.list(name), queryFn: load });
+  // A failed load is not fatal here: the browser asks again.
+  await client.query({ queryKey: queryKeys.list(name), queryFn: load }).catch(() => {});
   return dehydrate(client);
 }

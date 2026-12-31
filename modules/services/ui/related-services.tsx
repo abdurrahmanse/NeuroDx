@@ -10,7 +10,7 @@ export function RelatedServices({ services }: { services: Service[] }) {
         icon: service.id,
         title: service.title,
         text: service.summary,
-        image: getMedia(service.image as Parameters<typeof getMedia>[0]).src,
+        image: getMedia(service.image).src,
         href: `/services/${service.id}`,
       }))}
     />

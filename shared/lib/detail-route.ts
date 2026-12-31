@@ -26,7 +26,7 @@ export function createDetailRoute<T>({ all, base, slug, title, description, icon
     const wanted = (await params).slug;
     const items = await all();
     const index = items.findIndex((item) => slug(item) === wanted);
-    return { items, index, item: items[index] as T | undefined };
+    return { items, index, item: items[index] };
   };
   const link = (item: T) => ({ href: `${base}/${slug(item)}`, title: title(item), icon: icon(item) });
 

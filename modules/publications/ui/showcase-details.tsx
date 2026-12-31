@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, stagger } from "motion/react";
 import Link from "next/link";
 import { cn } from "@/shared/lib/cn";
 import { ArrowRight } from "@/shared/ui/arrows";
@@ -23,7 +23,7 @@ export function ShowcaseDetails({ study, stages }: { study: Proposal; stages: st
         initial="out"
         animate="in"
         exit="out"
-        variants={{ in: { transition: { staggerChildren: 0.08 } }, out: {} }}
+        variants={{ in: { transition: { delayChildren: stagger(0.08) } }, out: {} }}
       >
         {[
           <ul key="tags" className="flex flex-wrap gap-2">

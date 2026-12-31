@@ -27,7 +27,7 @@ export function PublicationItem({ publication }: { publication: Publication }) {
         <TagList tags={topics} />
       </div>
       <div className="flex items-start gap-2">
-        <Button variant="outline" size="sm" onClick={copy}>
+        <Button variant="outline" size="sm" onClick={() => void copy()}>
           <Copy /> BibTeX
         </Button>
         {url && (
