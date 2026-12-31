@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
 import { createDetailRoute } from "@/shared/lib/detail-route";
 import { FaArrowRight as ArrowRight } from "react-icons/fa6";
 import Image from "next/image";
@@ -32,6 +33,7 @@ export default async function ResearchAreaPage(props: PageProps<"/research/[slug
   return (
     <>
       <PageHero
+        trail={<Breadcrumbs trail={[{ label: "Research", href: "/research" }]} current={area.title} />}
         eyebrow={area.category}
         title={area.title}
         description={area.description}

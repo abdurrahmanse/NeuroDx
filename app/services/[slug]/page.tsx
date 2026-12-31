@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
 import { createDetailRoute } from "@/shared/lib/detail-route";
 import Link from "next/link";
 import { toSteps } from "@/modules/process";
@@ -28,6 +29,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
   return (
     <>
       <PageHero
+        trail={<Breadcrumbs trail={[{ label: "Services", href: "/services" }]} current={service.title} />}
         eyebrow="Service"
         title={service.title}
         description={service.summary}

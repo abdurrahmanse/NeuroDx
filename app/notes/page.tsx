@@ -1,5 +1,5 @@
 import { pages } from "@/content/pages";
-import { NoteList } from "@/modules/notes";
+import { NoteShelf } from "@/modules/notes";
 import { getNotes } from "@/modules/notes/server";
 import { pageMetadata } from "@/shared/lib/seo";
 import { PageHero } from "@/shared/ui/sections/page-hero";
@@ -12,7 +12,7 @@ export default async function NotesPage() {
     <>
       <PageHero {...pages.notes} />
       <Section eyebrow="Reading" title="From our notebook">
-        <NoteList notes={await getNotes()} />
+        <NoteShelf notes={await getNotes()} />
       </Section>
     </>
   );

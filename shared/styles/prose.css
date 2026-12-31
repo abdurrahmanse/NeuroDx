@@ -32,3 +32,30 @@
   overflow-y: hidden;
   padding-block: 0.25rem;
 }
+
+/* A note's parts are numbered, like stops along the way. */
+.prose-steps {
+  counter-reset: part;
+}
+
+.prose-steps h2 {
+  counter-increment: part;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  scroll-margin-top: 6rem;
+}
+
+.prose-steps h2::before {
+  content: counter(part);
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.1rem;
+}

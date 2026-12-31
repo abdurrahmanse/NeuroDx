@@ -14,7 +14,7 @@ One system built from four styles, used everywhere. Do not add a second way to s
 - **Utilities:** `surface`, `surface-lift`, `surface-sm`, `glass`, `display`, `label`, `gradient-text`.
 - **Sections:** `PageHero`, `Section`, `FactList`, `CtaBand`.
 - **Sliders:** coverflow, tab, deck, expand (`shared/ui/sliders`) and `Stepper`.
-- **Creative:** `Orbit`, `Tilt`, `PathTimeline`, `Pager`.
+- **Creative:** `Orbit`, `Tilt`, `StepRail`, `Pager`.
 - **Icons:** Font Awesome via `shared/ui/icon.tsx`.
 - **Motion** respects reduced-motion.
 - **Transitions:** pages slide and wipe (`ViewTransition`), themes open from the toggle (`shared/styles/transitions.css`).

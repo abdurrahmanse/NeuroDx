@@ -13,7 +13,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     ...navigation.map((n) => n.href),
     contactLink.href,
-    "/notes",
     "/privacy",
     ...proposals.map((p) => `/publications/${p.id}`),
     ...(await getServices()).map((s) => `/services/${s.id}`),

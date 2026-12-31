@@ -1,3 +1,4 @@
+import { siteConfig } from "@/content/site";
 import { notFound } from "next/navigation";
 import { neighbours } from "./neighbours";
 import { pageMetadata } from "./seo";
@@ -14,6 +15,10 @@ type Options<T> = {
   icon: (item: T) => string;
 };
 
+/** A one-line summary is too short for a search result, so say whose page it is. */
+const describe = (text: string) =>
+  text.length < 70 ? `${text} Part of the work of the ${siteConfig.name} research team.` : text;
+
 /** What every `[slug]` page needs: static params, metadata, the item and its neighbours. */
 export function createDetailRoute<T>({ all, base, slug, title, description, icon }: Options<T>) {
   const find = async ({ params }: Props) => {
@@ -28,7 +33,7 @@ export function createDetailRoute<T>({ all, base, slug, title, description, icon
     generateStaticParams: async () => (await all()).map((item) => ({ slug: slug(item) })),
     generateMetadata: async (props: Props) => {
       const { item } = await find(props);
-      return item ? pageMetadata(title(item), description(item), `${base}/${slug(item)}`) : {};
+      return item ? pageMetadata(title(item), describe(description(item)), `${base}/${slug(item)}`) : {};
     },
     load: async (props: Props) => {
       const { item, items, index } = await find(props);

@@ -21,11 +21,11 @@ function Links({ className, onNavigate, pathname }: Props & { pathname: string }
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "block rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                "block rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:max-xl:px-2",
                 active && "bg-muted text-foreground",
               )}
             >
-              <Icon name={icon} className="mr-2 inline size-3.5 text-accent" />
+              <Icon name={icon} className="mr-2 inline size-3.5 text-accent lg:max-xl:hidden" />
               {label}
             </Link>
           </li>

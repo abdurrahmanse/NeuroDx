@@ -1,7 +1,9 @@
 import { createDetailRoute } from "@/shared/lib/detail-route";
 import "katex/dist/katex.min.css";
+import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
+import { Container } from "@/shared/ui/container";
 import { Pager } from "@/shared/ui/creative/pager";
-import { NoteHeader } from "@/modules/notes";
+import { NoteHero, NoteToc } from "@/modules/notes";
 import { getNotes } from "@/modules/notes/server";
 
 const route = createDetailRoute({
@@ -10,7 +12,7 @@ const route = createDetailRoute({
   slug: (note) => note.slug,
   title: (note) => note.title,
   description: (note) => note.summary,
-  icon: () => "note",
+  icon: (note) => note.icon,
 });
 
 export const { generateStaticParams, generateMetadata } = route;
@@ -20,12 +22,21 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
   const { default: Content } = await import(`@/content/notes/${note.slug}.mdx`);
   return (
     <>
-      <article className="mx-auto w-full max-w-2xl px-5 py-16 sm:py-24">
-        <NoteHeader note={note} />
-        <div className="prose max-w-none rounded-2xl bg-card p-6 surface sm:p-10">
+      <NoteHero
+        note={note}
+        trail={<Breadcrumbs trail={[{ label: "Notes", href: "/notes" }]} current={note.title} />}
+      />
+      <Container className="grid grid-cols-1 items-start gap-8 py-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <aside className="lg:sticky lg:top-24">
+          <NoteToc target="note-body" />
+        </aside>
+        <article
+          id="note-body"
+          className="prose-steps prose max-w-none rounded-3xl bg-card p-6 surface sm:p-10"
+        >
           <Content />
-        </div>
-      </article>
+        </article>
+      </Container>
       <Pager previous={previous} next={next} />
     </>
   );

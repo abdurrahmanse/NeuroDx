@@ -6,13 +6,9 @@ export const navigation = [
   { href: "/research", icon: "map", label: "Research" },
   { href: "/process", icon: "repeat", label: "Process" },
   { href: "/publications", icon: "literature", label: "Publications" },
+  { href: "/notes", icon: "note", label: "Notes" },
 ] as const;
 
 export const contactLink = { href: "/contact", icon: "mail", label: "Contact" } as const;
 
-export const footerLinks = [
-  ...navigation,
-  { href: "/notes", icon: "note", label: "Notes" },
-  { href: "/privacy", icon: "lock", label: "Privacy" },
-  contactLink,
-];
+export const footerLinks = [...navigation, { href: "/privacy", icon: "lock", label: "Privacy" }, contactLink];
