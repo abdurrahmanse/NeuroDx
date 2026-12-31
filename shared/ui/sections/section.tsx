@@ -20,7 +20,7 @@ export function Section({ eyebrow, title, description, action, tone = "plain", c
       <Container>
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <p className="flex items-center gap-2.5 label text-accent">
+            <p className="flex items-center gap-2.5 label font-bold text-accent">
               <span className="flex size-8 items-center justify-center rounded-lg bg-accent-soft">
                 <Icon name={eyebrowIcon(eyebrow)} className="size-4" />
               </span>

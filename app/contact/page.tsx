@@ -53,7 +53,7 @@ export default async function ContactPage() {
                   <Icon name={icon} className="size-5" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold">{title}</h3>
+                  <h3 className="text-sm font-bold">{title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{text}</p>
                 </div>
               </Panel>

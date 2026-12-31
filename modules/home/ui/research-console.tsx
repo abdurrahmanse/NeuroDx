@@ -21,7 +21,7 @@ export function ResearchConsole({ stages }: { stages: Stage[] }) {
   return (
     <figure className="overflow-hidden rounded-2xl bg-card surface-lift">
       <figcaption className="flex items-center justify-between bg-muted/60 px-5 py-3">
-        <span className="text-sm font-semibold">How a project moves</span>
+        <span className="text-sm font-bold">How a project moves</span>
         <span className="text-xs text-muted-foreground">
           {current} of {stages.length} complete
         </span>

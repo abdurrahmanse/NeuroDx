@@ -1,6 +1,27 @@
 /** What someone can ask the team to do. */
 export const services = [
   {
+    id: "project",
+    overview:
+      "Bring a question, an idea or a proposal. Our team plans the study, reviews the literature, works with the data, builds and tests what is needed and reports the results.",
+    goodFor: [
+      "An organisation or company with a question to investigate",
+      "A researcher or lab that needs a team to carry out a study",
+      "An idea that has to become a proposal and then results",
+    ],
+    bring: [
+      "The question or idea, in your own words",
+      "What you will use the results for",
+      "Your deadline, budget range and any data you hold",
+    ],
+    image: "research",
+    stages: ["question", "literature", "data", "modelling", "evaluation", "publish"],
+    title: "Complete research project",
+    summary: "The whole study done by our team, from the first question to a written report.",
+    deliverables: ["Research proposal", "Code and results", "Final report"],
+    visual: "compass",
+  },
+  {
     id: "design",
     overview:
       "You have an idea but not yet a study. We turn it into a question that can be answered, choose how to measure it and write down the plan before any work starts.",
@@ -118,6 +139,26 @@ export const services = [
     deliverables: ["Shared plan", "Figures and tables", "Draft review"],
     visual: "cursor",
   },
+] as const;
+
+/** What happens between the first message and the handover. */
+export const engagementSteps = [
+  {
+    icon: "message",
+    title: "You tell us",
+    text: "Send the question, idea or proposal and what you need from it.",
+  },
+  {
+    icon: "file",
+    title: "We propose",
+    text: "A written scope: method, deliverables, time, cost, roles and ownership.",
+  },
+  {
+    icon: "research",
+    title: "We research",
+    text: "The team does the work and shares progress at agreed points.",
+  },
+  { icon: "gift", title: "We hand over", text: "Report, code and data notes, with the limits stated." },
 ] as const;
 
 export const faqs = [

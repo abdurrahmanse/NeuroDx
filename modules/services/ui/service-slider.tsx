@@ -19,7 +19,7 @@ export function ServiceSlider({ services }: { services: Service[] }) {
             </div>
             <div className="space-y-5 p-8">
               <h3 className="text-2xl display">
-                <Link href={`/services/${service.id}`} className="hover:underline">
+                <Link href={`/services/${service.id}`} className="fx-link">
                   {service.title}
                 </Link>
               </h3>

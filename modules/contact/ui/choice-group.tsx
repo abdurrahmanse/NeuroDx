@@ -20,8 +20,8 @@ export function ChoiceGroup({ legend, choices, value, onChange }: Props) {
               aria-pressed={selected}
               onClick={() => onChange(selected ? "" : choice.value)}
               className={cn(
-                "rounded-full bg-muted px-4 py-1.5 text-sm transition-colors hover:bg-accent-soft",
-                selected && "bg-accent-fill text-accent-foreground hover:bg-accent-fill",
+                "fx-bloom rounded-full bg-muted px-4 py-1.5 text-sm transition hover:-translate-y-0.5",
+                selected && "bg-accent-fill text-accent-foreground",
               )}
             >
               <Icon name={choice.value} className="mr-2 inline size-3.5" />

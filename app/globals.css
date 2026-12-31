@@ -42,4 +42,5 @@
 @import "../shared/styles/base.css";
 @import "../shared/styles/prose.css";
 @import "../shared/styles/chrome.css";
+@import "../shared/styles/effects.css";
 @import "../shared/styles/transitions.css";

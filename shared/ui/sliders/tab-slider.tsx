@@ -15,7 +15,7 @@ export function TabSlider({ slides }: { slides: Slide[] }) {
   const slide = slides[active];
   return (
     <div ref={ref} {...hold} className="space-y-5">
-      <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="grid gap-2 sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
         {slides.map((item, index) => (
           <button
             key={item.id}
@@ -23,7 +23,7 @@ export function TabSlider({ slides }: { slides: Slide[] }) {
             aria-pressed={index === active}
             onClick={() => setActive(index)}
             className={cn(
-              "relative isolate flex items-center gap-3 overflow-hidden rounded-xl bg-card p-4 text-left text-sm font-medium transition lg:flex-col lg:text-center",
+              "fx-bloom flex items-center gap-3 rounded-xl bg-card p-4 text-left text-sm font-medium transition lg:flex-col lg:text-center",
               index === active ? "surface-lift" : "text-muted-foreground hover:-translate-y-0.5",
             )}
           >

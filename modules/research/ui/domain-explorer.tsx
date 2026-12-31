@@ -38,7 +38,7 @@ export function DomainExplorer({ areas }: { areas: ResearchArea[] }) {
               aria-pressed={name === category}
               onClick={() => setCategory(name)}
               className={cn(
-                "relative isolate rounded-lg px-3 py-2 text-sm font-medium",
+                "fx-bloom rounded-lg px-3 py-2 text-sm font-medium",
                 name !== category && "text-muted-foreground hover:text-foreground",
               )}
             >

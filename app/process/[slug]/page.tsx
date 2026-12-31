@@ -72,7 +72,7 @@ export default async function StagePage({ params }: PageProps<"/process/[slug]">
                       <Icon name={s.id} className="size-5" />
                     </span>
                     <span>
-                      <span className="block font-semibold">{s.title}</span>
+                      <span className="block font-bold">{s.title}</span>
                       <span className="text-sm text-muted-foreground">{s.summary}</span>
                     </span>
                   </Link>

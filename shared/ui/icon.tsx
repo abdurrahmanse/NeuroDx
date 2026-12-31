@@ -46,6 +46,8 @@ const icons = {
   computer: fa.FaLaptopCode,
   code: fa.FaFileCode,
   file: fa.FaFileLines,
+  research: fa.FaFlask,
+  project: fa.FaRocket,
   lock: fa.FaLock,
   clock: fa.FaClock,
   shield: fa.FaShieldHalved,

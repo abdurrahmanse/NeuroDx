@@ -14,7 +14,7 @@ export function Pager({ previous, next }: { previous: Entry; next: Entry }) {
           <Link
             key={entry.href}
             href={entry.href}
-            className="group flex items-center gap-4 rounded-2xl bg-card p-6 surface transition hover:-translate-y-1"
+            className="group fx-sheen relative flex items-center gap-4 overflow-hidden rounded-2xl bg-card p-6 surface transition hover:-translate-y-1"
           >
             <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
               <Icon name={entry.icon} className="size-5" />

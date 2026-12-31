@@ -13,7 +13,7 @@ export function Faq() {
       {faqs.map((item, index) => (
         <Accordion.Item key={item.q} value={item.q} className="rounded-xl bg-card surface-sm">
           <Accordion.Header>
-            <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 p-5 text-left text-sm font-semibold">
+            <Accordion.Trigger className="group fx-bloom flex w-full items-center justify-between gap-4 p-5 text-left text-sm font-bold">
               <span className="flex items-center gap-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                   <Icon name={marks[index % marks.length]} className="size-4" />

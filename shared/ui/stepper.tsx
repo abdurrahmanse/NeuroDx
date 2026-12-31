@@ -1,9 +1,9 @@
 "use client";
 
+import { ArrowPill } from "@/shared/ui/arrow-pill";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { cn } from "@/shared/lib/cn";
-import { ArrowRight } from "./arrows";
 import { Icon } from "./icon";
 import { Panel } from "./panel";
 import { useRotation } from "./sliders/use-rotation";
@@ -70,11 +70,8 @@ export function Stepper({ steps }: { steps: Step[] }) {
               <Icon name={step.id} className="size-12 text-accent" />
               <h3 className="text-2xl display sm:text-3xl">{step.title}</h3>
               <p className="text-lg text-muted-foreground">{step.text}</p>
-              <Link
-                href={step.href}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-accent"
-              >
-                Open this stage <ArrowRight />
+              <Link href={step.href} className="group inline-block rounded-full">
+                <ArrowPill>Open this stage</ArrowPill>
               </Link>
             </div>
             <div className="space-y-3">

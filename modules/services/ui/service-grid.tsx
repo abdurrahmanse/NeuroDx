@@ -15,7 +15,8 @@ const layouts = [
   { span: "lg:col-span-2", row: false, visual: true, solid: false },
   { span: "lg:col-span-2", row: false, visual: true, solid: false },
   { span: "lg:col-span-2", row: false, visual: false, solid: false },
-  { span: "lg:col-span-6", row: true, visual: true, solid: false },
+  { span: "lg:col-span-3", row: true, visual: true, solid: false },
+  { span: "md:col-span-2 lg:col-span-3", row: true, visual: true, solid: false },
 ];
 
 export function ServiceGrid({ services }: { services: Service[] }) {
@@ -48,7 +49,7 @@ export function ServiceGrid({ services }: { services: Service[] }) {
                     )}
                   />
                   <h3 className="text-xl display">
-                    <Link href={`/services/${service.id}`} className="hover:underline">
+                    <Link href={`/services/${service.id}`} className="fx-link">
                       {service.title}
                     </Link>
                   </h3>
@@ -75,7 +76,7 @@ export function ServiceGrid({ services }: { services: Service[] }) {
                     </Button>
                     <Link
                       href={`/contact?service=${service.id}`}
-                      className={cn("text-sm font-semibold hover:underline", !solid && "text-accent")}
+                      className={cn("fx-link text-sm font-semibold", !solid && "text-accent")}
                     >
                       Request this
                     </Link>

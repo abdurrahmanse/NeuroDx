@@ -6,3 +6,4 @@ export { useServices, useService } from "./hooks/use-services";
 export { RelatedServices } from "./ui/related-services";
 export { ServiceDeliverables } from "./ui/service-deliverables";
 export { ServiceFit } from "./ui/service-fit";
+export { EngagementSteps } from "./ui/engagement-steps";

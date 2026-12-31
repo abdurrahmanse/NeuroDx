@@ -5,7 +5,7 @@ type Props = { index: number; count: number; previous: () => void; next: () => v
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const arrow =
-  "flex size-10 items-center justify-center rounded-full transition hover:bg-accent-fill hover:text-accent-foreground";
+  "fx-bloom flex size-10 items-center justify-center rounded-full transition hover:scale-110 hover:text-accent";
 
 /** One floating control bar for every slider: arrows, position and progress. */
 export function SliderControls({ index, count, previous, next }: Props) {

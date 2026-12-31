@@ -14,7 +14,7 @@ export function Panel({ className, children, ...props }: ComponentProps<"div">) 
     <div
       onPointerMove={track}
       className={cn(
-        "group/panel relative isolate overflow-hidden rounded-xl bg-card surface transition-shadow",
+        "group/panel fx-sheen relative isolate overflow-hidden rounded-xl bg-card surface transition-shadow",
         className,
       )}
       {...props}

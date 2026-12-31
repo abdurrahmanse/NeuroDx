@@ -1,11 +1,11 @@
 "use client";
 
+import { ArrowPill } from "@/shared/ui/arrow-pill";
 import { Icon } from "@/shared/ui/icon";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/shared/lib/cn";
-import { ArrowRight } from "@/shared/ui/arrows";
 import { useRotation } from "@/shared/ui/sliders/use-rotation";
 import type { Member } from "../domain/member.schema";
 
@@ -48,11 +48,8 @@ export function PeopleStage({ members }: { members: Member[] }) {
             <Icon name={member.isLead ? "lead" : "computer"} className="size-4 text-accent" />
             {member.role}
           </p>
-          <Link
-            href={`/team/${member.slug}`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-accent"
-          >
-            View profile <ArrowRight />
+          <Link href={`/team/${member.slug}`} className="group inline-block rounded-full">
+            <ArrowPill>View profile</ArrowPill>
           </Link>
         </motion.div>
       </AnimatePresence>

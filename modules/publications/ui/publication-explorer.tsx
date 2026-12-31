@@ -16,11 +16,11 @@ export function PublicationExplorer({ initialData }: { initialData: Publication[
     return (
       <EmptyState title="No publications listed yet">
         Our papers will appear here as they are released. Meanwhile, see{" "}
-        <Link href="/notes" className="text-accent underline">
+        <Link href="/notes" className="fx-link text-accent">
           our working notes
         </Link>{" "}
         or{" "}
-        <Link href="/process" className="text-accent underline">
+        <Link href="/process" className="fx-link text-accent">
           how we work
         </Link>
         .

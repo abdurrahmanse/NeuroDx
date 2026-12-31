@@ -27,7 +27,7 @@ export async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent"
+                    className="inline-flex items-center gap-2 fx-link text-sm text-muted-foreground hover:text-accent"
                   >
                     <Icon name={link.icon} className="size-3.5 text-accent" />
                     {link.label}

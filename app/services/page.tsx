@@ -1,7 +1,7 @@
 import { FaArrowRight as ArrowRight } from "react-icons/fa6";
 import Link from "next/link";
 import { pages } from "@/content/pages";
-import { Faq, ServiceGrid } from "@/modules/services";
+import { EngagementSteps, Faq, ServiceGrid } from "@/modules/services";
 import { getServices } from "@/modules/services/server";
 import { pageMetadata } from "@/shared/lib/seo";
 import { Button } from "@/shared/ui/button";
@@ -30,6 +30,9 @@ export default async function ServicesPage() {
       />
       <Section eyebrow="What we offer" title="Pick what you need">
         <ServiceGrid services={services} />
+      </Section>
+      <Section tone="sand" eyebrow="Working with us" title="From your idea to our report">
+        <EngagementSteps />
       </Section>
       <Section
         tone="blush"

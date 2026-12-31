@@ -15,7 +15,7 @@ export function SystemTabs({ views }: { views: SystemView[] }) {
           <Tabs.Trigger
             key={view.id}
             value={view.id}
-            className="rounded-lg px-4 py-2 label text-muted-foreground hover:text-foreground data-[state=active]:bg-accent-fill data-[state=active]:text-accent-foreground"
+            className="fx-bloom rounded-lg px-4 py-2 label text-muted-foreground hover:text-foreground data-[state=active]:bg-accent-fill data-[state=active]:text-accent-foreground"
           >
             <Icon name={view.id} className="mr-2 inline size-3.5" />
             {view.label}

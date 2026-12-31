@@ -1,14 +1,14 @@
 export const pages = {
   research: {
     eyebrow: "Research",
-    title: "Data science across many fields",
+    title: "Technology research across many fields",
     description: "Choose a field to see the questions we would ask, the methods and the data involved.",
   },
   services: {
     eyebrow: "Services",
-    title: "Research with our team",
+    title: "Research done by our team",
     description:
-      "From a first question to checked results, with the scope agreed in writing before work starts.",
+      "Hand us a whole study or one part of it. Scope, roles and ownership are agreed in writing first.",
   },
   process: {
     eyebrow: "Process",
@@ -23,7 +23,8 @@ export const pages = {
   team: {
     eyebrow: "Team",
     title: "The people behind the work",
-    description: "Five computer science students who research together.",
+    description:
+      "Five computer science students who research technology together, for our own ideas and for others.",
   },
   notes: {
     eyebrow: "Notes",
@@ -32,7 +33,7 @@ export const pages = {
   },
   about: {
     eyebrow: "About",
-    title: "A small team that shows its work",
+    title: "A research team that shows its work",
     description: "Why NeuroDx exists and what we hold ourselves to.",
   },
   contact: {

@@ -21,7 +21,7 @@ export function SocialLinks({ links }: { links: Partial<Record<keyof typeof icon
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="text-muted-foreground hover:text-foreground"
+              className="fx-link text-muted-foreground"
             >
               <Icon className="size-5" />
             </a>

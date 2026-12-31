@@ -40,7 +40,7 @@ export default async function HomePage() {
       <Section
         tone="sand"
         eyebrow="Services"
-        title="Ways to work with us"
+        title="Research services you can request"
         action={more("/services", "All services")}
       >
         <ServiceSlider services={services} />

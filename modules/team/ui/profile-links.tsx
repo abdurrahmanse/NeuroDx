@@ -36,7 +36,7 @@ export function ProfileLinks({ links }: { links: Member["links"] }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/link flex items-center gap-4 rounded-2xl bg-card p-4 surface transition hover:-translate-y-1"
+                className="group/link fx-sheen relative flex items-center gap-4 overflow-hidden rounded-2xl bg-card p-4 surface transition hover:-translate-y-1"
               >
                 {body}
                 <ArrowUpRight className="size-4 text-muted-foreground group-hover/link:text-accent" />
