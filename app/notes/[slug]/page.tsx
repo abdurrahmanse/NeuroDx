@@ -16,9 +16,10 @@ const route = createDetailRoute({
 });
 
 export const { generateStaticParams, generateMetadata } = route;
+// Prerendered in full; see `route.page`.
+export const instant = false;
 
-export default async function NotePage(props: PageProps<"/notes/[slug]">) {
-  const { item: note, previous, next } = await route.load(props);
+export default route.page(async ({ item: note, previous, next }) => {
   const { default: Content } = await import(`@/content/notes/${note.slug}.mdx`);
   return (
     <>
@@ -40,4 +41,4 @@ export default async function NotePage(props: PageProps<"/notes/[slug]">) {
       <Pager previous={previous} next={next} />
     </>
   );
-}
+});

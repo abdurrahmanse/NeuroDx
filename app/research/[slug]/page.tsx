@@ -21,9 +21,10 @@ const route = createDetailRoute({
 });
 
 export const { generateStaticParams, generateMetadata } = route;
+// Prerendered in full; see `route.page`.
+export const instant = false;
 
-export default async function ResearchAreaPage(props: PageProps<"/research/[slug]">) {
-  const { item: area, items, previous, next } = await route.load(props);
+export default route.page(async ({ item: area, items, previous, next }) => {
   const others = items.filter((a) => a.slug !== area.slug);
   const related = [
     ...others.filter((a) => a.category === area.category),
@@ -66,4 +67,4 @@ export default async function ResearchAreaPage(props: PageProps<"/research/[slug
       <Pager previous={previous} next={next} />
     </>
   );
-}
+});

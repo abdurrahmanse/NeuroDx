@@ -19,9 +19,10 @@ const route = createDetailRoute({
 });
 
 export const { generateStaticParams, generateMetadata } = route;
+// Prerendered in full; see `route.page`.
+export const instant = false;
 
-export default async function StagePage(props: PageProps<"/process/[slug]">) {
-  const { item: stage, items: stages, index, previous, next } = await route.load(props);
+export default route.page(async ({ item: stage, items: stages, index, previous, next }) => {
   const services = await getServices();
   return (
     <>
@@ -47,4 +48,4 @@ export default async function StagePage(props: PageProps<"/process/[slug]">) {
       <Pager previous={previous} next={next} />
     </>
   );
-}
+});

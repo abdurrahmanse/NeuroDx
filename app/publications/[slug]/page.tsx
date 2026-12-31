@@ -25,9 +25,10 @@ const route = createDetailRoute({
 });
 
 export const { generateStaticParams, generateMetadata } = route;
+// Prerendered in full; see `route.page`.
+export const instant = false;
 
-export default async function ProposalPage(props: PageProps<"/publications/[slug]">) {
-  const { item: proposal, previous, next } = await route.load(props);
+export default route.page(async ({ item: proposal, previous, next }) => {
   const { study, visual } = proposal;
   const { stages, splits } = await getContent("study");
   return (
@@ -85,4 +86,4 @@ export default async function ProposalPage(props: PageProps<"/publications/[slug
       <Pager previous={previous} next={next} />
     </>
   );
-}
+});

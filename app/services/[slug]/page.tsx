@@ -21,9 +21,10 @@ const route = createDetailRoute({
 });
 
 export const { generateStaticParams, generateMetadata } = route;
+// Prerendered in full; see `route.page`.
+export const instant = false;
 
-export default async function ServicePage(props: PageProps<"/services/[slug]">) {
-  const { item: service, items: services } = await route.load(props);
+export default route.page(async ({ item: service, items: services }) => {
   const stages = await getStages();
   return (
     <>
@@ -55,4 +56,4 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       </Section>
     </>
   );
-}
+});

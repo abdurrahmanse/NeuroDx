@@ -18,9 +18,10 @@ const route = createDetailRoute({
 });
 
 export const { generateStaticParams, generateMetadata } = route;
+// Prerendered in full; see `route.page`.
+export const instant = false;
 
-export default async function MemberPage(props: PageProps<"/team/[slug]">) {
-  const { item: member, previous, next } = await route.load(props);
+export default route.page(async ({ item: member, previous, next }) => {
   const papers = byAuthor(await getPublications(), member.name);
   return (
     <>
@@ -51,4 +52,4 @@ export default async function MemberPage(props: PageProps<"/team/[slug]">) {
       <Pager previous={previous} next={next} />
     </>
   );
-}
+});
