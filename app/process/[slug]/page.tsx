@@ -1,3 +1,4 @@
+import { neighbours } from "@/shared/lib/neighbours";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStages } from "@/modules/process/server";
@@ -28,10 +29,11 @@ export default async function StagePage({ params }: PageProps<"/process/[slug]">
   const index = stages.findIndex((s) => s.id === slug);
   if (index < 0) notFound();
   const stage = stages[index];
-  const neighbour = (step: number) => {
-    const s = stages[(index + step + stages.length) % stages.length];
-    return { href: `/process/${s.id}`, title: s.title, icon: s.id };
-  };
+  const [previous, next] = neighbours(stages, index).map((item) => ({
+    href: `/process/${item.id}`,
+    title: item.title,
+    icon: item.id,
+  }));
 
   return (
     <>
@@ -79,7 +81,7 @@ export default async function StagePage({ params }: PageProps<"/process/[slug]">
           </ul>
         </div>
       </Section>
-      <Pager previous={neighbour(-1)} next={neighbour(1)} />
+      <Pager previous={previous} next={next} />
     </>
   );
 }

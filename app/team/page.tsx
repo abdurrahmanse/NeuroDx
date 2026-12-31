@@ -1,5 +1,5 @@
 import { pages } from "@/content/pages";
-import { MemberShowcase } from "@/modules/team";
+import { TeamTree } from "@/modules/team";
 import { getMembers } from "@/modules/team/server";
 import { pageMetadata } from "@/shared/lib/seo";
 import { CtaBand } from "@/shared/ui/sections/cta-band";
@@ -25,8 +25,8 @@ export default async function TeamPage() {
           />
         }
       />
-      <Section eyebrow="Members" title="Meet the team">
-        <MemberShowcase members={members} />
+      <Section eyebrow="Members" title="One lead, one connected team">
+        <TeamTree members={members} />
       </Section>
       <CtaBand />
     </>

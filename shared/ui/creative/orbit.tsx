@@ -9,7 +9,7 @@ export function Orbit({ icon, labels }: { icon: string; labels: readonly string[
         aria-hidden
         className="absolute inset-[30%] rounded-full bg-accent-soft motion-safe:animate-pulse"
       />
-      <span className="absolute inset-[37%] flex items-center justify-center rounded-full bg-accent text-accent-foreground surface-lift">
+      <span className="absolute inset-[37%] flex items-center justify-center rounded-full bg-accent-fill text-accent-foreground surface-lift">
         <Icon name={icon} className="size-10" />
       </span>
       <ul className="absolute inset-0 motion-safe:animate-[spin_40s_linear_infinite]">

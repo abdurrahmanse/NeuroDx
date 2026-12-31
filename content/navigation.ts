@@ -10,8 +10,8 @@ export const contactLink = { href: "/contact", icon: "mail", label: "Contact" } 
 
 export const footerLinks = [
   ...navigation,
-  { href: "/notes", label: "Notes" },
-  { href: "/about", label: "About" },
-  { href: "/privacy", label: "Privacy" },
+  { href: "/notes", icon: "note", label: "Notes" },
+  { href: "/about", icon: "info", label: "About" },
+  { href: "/privacy", icon: "lock", label: "Privacy" },
   contactLink,
 ];

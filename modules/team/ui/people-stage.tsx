@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/shared/ui/icon";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -43,7 +44,10 @@ export function PeopleStage({ members }: { members: Member[] }) {
           className="space-y-2"
         >
           <p className="text-3xl display">{member.name}</p>
-          <p className="text-muted-foreground">{member.role}</p>
+          <p className="flex items-center justify-center gap-2 text-muted-foreground">
+            <Icon name={member.isLead ? "lead" : "computer"} className="size-4 text-accent" />
+            {member.role}
+          </p>
           <Link
             href={`/team/${member.slug}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-accent"

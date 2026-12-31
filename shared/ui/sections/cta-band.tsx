@@ -18,7 +18,7 @@ export function CtaBand() {
           className="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-2xl bg-card p-8 surface-lift sm:p-12 md:flex-row md:items-center"
         >
           <Glow />
-          <span className="flex size-16 shrink-0 -rotate-6 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+          <span className="flex size-16 shrink-0 -rotate-6 items-center justify-center rounded-2xl bg-accent-fill text-accent-foreground">
             <Icon name="lightbulb" className="size-7" />
           </span>
           <div className="max-w-xl flex-1 space-y-3">

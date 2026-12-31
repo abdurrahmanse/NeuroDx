@@ -1,14 +1,12 @@
 import "server-only";
 import { teamMembers } from "@/content/team";
-import { memberSchema, type Member } from "../domain/member.schema";
+import { createRepository } from "@/shared/api/repository";
+import { env } from "@/shared/config/env";
+import { memberApi } from "../api/member.api";
+import { memberSchema } from "../domain/member.schema";
 
-/** Data-source contract. To use a backend, write another implementation and export it below. */
-export interface MemberRepository {
-  findAll(): Promise<Member[]>;
-}
-
-const staticRepository: MemberRepository = {
-  findAll: async () => memberSchema.array().parse(teamMembers),
-};
-
-export const memberRepository: MemberRepository = staticRepository;
+export const memberRepository = createRepository({
+  source: env.NEXT_PUBLIC_DATA_SOURCE,
+  local: async () => memberSchema.array().parse(teamMembers),
+  api: memberApi,
+});

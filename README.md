@@ -39,8 +39,8 @@ data science, artificial intelligence, machine learning and deep learning.
 - **Light and dark themes** that open from the toggle in a circular reveal.
 - **Motion with purpose.** Page transitions, coverflow, deck, tab and expanding-panel sliders. Reduced-motion settings are respected.
 - **Responsive.** Checked at 360, 430, 768, 1024, 1440 and 1920 pixels wide.
-- **Crafted details.** Custom pointer and scrollbar, command menu, illustrated 404 and error pages.
-- **Ready to grow.** A modular monolith with repository interfaces and a versioned `/api/v1`.
+- **Crafted details.** Custom pointer and scrollbar, illustrated 404 and error pages.
+- **Ready to grow.** A modular monolith with an API client, repositories and hooks prepared for a backend.
 
 ## Quick start
 
@@ -65,13 +65,14 @@ npm run dev          # http://localhost:3000
 
 Copy `.env.example` to `.env.local`.
 
-| Variable               | Used for                                     |
-| ---------------------- | -------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Public address, for metadata and the sitemap |
-| `NEXT_PUBLIC_API_URL`  | API base address; defaults to `/api/v1`      |
-| `RESEND_API_KEY`       | Sending contact messages through Resend      |
-| `CONTACT_TO_EMAIL`     | Where messages arrive                        |
-| `CONTACT_FROM_EMAIL`   | The sender address                           |
+| Variable                  | Used for                                     |
+| ------------------------- | -------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`    | Public address, for metadata and the sitemap |
+| `NEXT_PUBLIC_API_URL`     | API base address; defaults to `/api/v1`      |
+| `NEXT_PUBLIC_DATA_SOURCE` | `local` (default) or `api`                   |
+| `RESEND_API_KEY`          | Sending contact messages through Resend      |
+| `CONTACT_TO_EMAIL`        | Where messages arrive                        |
+| `CONTACT_FROM_EMAIL`      | The sender address                           |
 
 The contact form needs all three of the last variables. Without them it reports that it is not set up.
 

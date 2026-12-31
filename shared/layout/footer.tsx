@@ -1,3 +1,4 @@
+import { Icon } from "@/shared/ui/icon";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { footerLinks } from "@/content/navigation";
@@ -24,7 +25,11 @@ export async function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-accent">
+                  <Link
+                    href={link.href}
+                    className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent"
+                  >
+                    <Icon name={link.icon} className="size-3.5 text-accent" />
                     {link.label}
                   </Link>
                 </li>

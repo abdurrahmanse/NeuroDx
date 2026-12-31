@@ -1,9 +1,9 @@
 "use client";
 
 import { Input } from "@/shared/ui/input";
-import type { usePublications } from "../hooks/use-publications";
+import type { usePublicationFilters } from "../hooks/use-publication-filters";
 
-type Props = Pick<ReturnType<typeof usePublications>, "filters" | "setFilters" | "topics" | "years">;
+type Props = Pick<ReturnType<typeof usePublicationFilters>, "filters" | "setFilters" | "topics" | "years">;
 
 const select = "h-11 rounded-lg bg-muted px-3 text-sm";
 

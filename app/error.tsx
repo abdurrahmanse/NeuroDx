@@ -16,7 +16,7 @@ export default function ErrorPage({ error, retry }: Props) {
   ];
   return (
     <Container className="max-w-2xl space-y-8 py-16 text-center sm:py-24">
-      <span className="mx-auto flex size-24 -rotate-12 items-center justify-center rounded-3xl bg-accent text-accent-foreground surface-lift motion-safe:animate-bounce">
+      <span className="mx-auto flex size-24 -rotate-12 items-center justify-center rounded-3xl bg-accent-fill text-accent-foreground surface-lift motion-safe:animate-bounce">
         <Icon name="flask" className="size-11" />
       </span>
       <h1 className="text-4xl display sm:text-6xl">

@@ -44,7 +44,7 @@ export function Stepper({ steps }: { steps: Step[] }) {
                 <span
                   className={cn(
                     "flex size-14 items-center justify-center rounded-full bg-card transition group-hover:-translate-y-1",
-                    index <= active && "bg-accent text-accent-foreground",
+                    index <= active && "bg-accent-fill text-accent-foreground",
                     index === active && "ring-4 ring-accent/20",
                   )}
                 >

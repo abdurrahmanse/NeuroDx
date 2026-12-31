@@ -6,12 +6,12 @@ import { EmptyState } from "@/shared/ui/empty-state";
 import type { Publication } from "../domain/publication.schema";
 import { PublicationFilters } from "./publication-filters";
 import { PublicationItem } from "./publication-item";
-import { usePublications } from "../hooks/use-publications";
+import { usePublicationFilters } from "../hooks/use-publication-filters";
 
 const YearChart = dynamic(() => import("./year-chart"), { ssr: false });
 
 export function PublicationExplorer({ initialData }: { initialData: Publication[] }) {
-  const state = usePublications(initialData);
+  const state = usePublicationFilters(initialData);
   if (state.all.length === 0) {
     return (
       <EmptyState title="No publications listed yet">

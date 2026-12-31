@@ -1,8 +1,8 @@
 import { contactSchema } from "@/modules/contact";
 import { submitContactMessage } from "@/modules/contact/server";
-import { AppError } from "@/shared/http/errors";
-import { ok } from "@/shared/http/response";
-import { routeHandler } from "@/shared/http/route-handler";
+import { AppError } from "@/shared/server/errors";
+import { ok } from "@/shared/server/response";
+import { routeHandler } from "@/shared/server/route-handler";
 
 export const POST = routeHandler(async (request) => {
   const parsed = contactSchema.safeParse(await request.json().catch(() => null));

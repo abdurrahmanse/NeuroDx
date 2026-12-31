@@ -1,3 +1,4 @@
+import { neighbours } from "@/shared/lib/neighbours";
 import "katex/dist/katex.min.css";
 import { notFound } from "next/navigation";
 import { Pager } from "@/shared/ui/creative/pager";
@@ -19,10 +20,11 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
   if (!note) notFound();
   const notes = await getNotes();
   const index = notes.findIndex((n) => n.slug === note.slug);
-  const neighbour = (step: number) => {
-    const other = notes[(index + step + notes.length) % notes.length];
-    return { href: `/notes/${other.slug}`, title: other.title, icon: "note" };
-  };
+  const [previous, next] = neighbours(notes, index).map((item) => ({
+    href: `/notes/${item.slug}`,
+    title: item.title,
+    icon: "note",
+  }));
   const { default: Content } = await import(`@/content/notes/${note.slug}.mdx`);
   return (
     <>
@@ -32,7 +34,7 @@ export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
           <Content />
         </div>
       </article>
-      <Pager previous={neighbour(-1)} next={neighbour(1)} />
+      <Pager previous={previous} next={next} />
     </>
   );
 }

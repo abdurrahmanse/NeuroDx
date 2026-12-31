@@ -30,7 +30,7 @@ export function TabSlider({ slides }: { slides: Slide[] }) {
             <span
               className={cn(
                 "flex size-11 shrink-0 items-center justify-center rounded-full transition-colors",
-                index === active ? "bg-accent text-accent-foreground" : "bg-accent-soft text-accent",
+                index === active ? "bg-accent-fill text-accent-foreground" : "bg-accent-soft text-accent",
               )}
             >
               <Icon name={item.id} className="size-5" />

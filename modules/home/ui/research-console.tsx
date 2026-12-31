@@ -49,7 +49,7 @@ export function ResearchConsole({ stages }: { stages: Stage[] }) {
               <span
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full text-xs",
-                  done && "bg-accent text-accent-foreground",
+                  done && "bg-accent-fill text-accent-foreground",
                   active && "text-accent",
                 )}
               >

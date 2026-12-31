@@ -1,3 +1,4 @@
+import { neighbours } from "@/shared/lib/neighbours";
 import { FaArrowRight as ArrowRight } from "react-icons/fa6";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,10 +32,11 @@ export default async function ResearchAreaPage({ params }: PageProps<"/research/
   const image = getMedia(area.image);
   const all = await getAreas();
   const index = all.findIndex((a) => a.slug === area.slug);
-  const neighbour = (step: number) => {
-    const other = all[(index + step + all.length) % all.length];
-    return { href: `/research/${other.slug}`, title: other.title, icon: other.slug };
-  };
+  const [previous, next] = neighbours(all, index).map((item) => ({
+    href: `/research/${item.slug}`,
+    title: item.title,
+    icon: item.slug,
+  }));
 
   return (
     <>
@@ -68,7 +70,7 @@ export default async function ResearchAreaPage({ params }: PageProps<"/research/
       <Section tone="blush" eyebrow="Keep exploring" title="Related fields">
         <RelatedDomains areas={related.slice(0, 5)} />
       </Section>
-      <Pager previous={neighbour(-1)} next={neighbour(1)} />
+      <Pager previous={previous} next={next} />
     </>
   );
 }

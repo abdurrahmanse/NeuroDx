@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Icon } from "@/shared/ui/icon";
+import { eyebrowIcon } from "./eyebrow-icons";
 import { Container } from "@/shared/ui/container";
 import { Reveal } from "@/shared/ui/motion/reveal";
 
@@ -19,7 +21,9 @@ export function Section({ eyebrow, title, description, action, tone = "plain", c
         <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <p className="flex items-center gap-2.5 label text-accent">
-              <span aria-hidden className="h-3 w-3 rotate-45 bg-highlight" />
+              <span className="flex size-8 items-center justify-center rounded-lg bg-accent-soft">
+                <Icon name={eyebrowIcon(eyebrow)} className="size-4" />
+              </span>
               {eyebrow}
             </p>
             <h2 className="text-3xl display sm:text-4xl">{title}</h2>

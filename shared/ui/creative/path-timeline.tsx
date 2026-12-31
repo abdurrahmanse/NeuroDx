@@ -29,7 +29,7 @@ export function PathTimeline({ items }: { items: readonly string[] }) {
         >
           <span
             className={cn(
-              "absolute top-1/2 left-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground",
+              "absolute top-1/2 left-1 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-accent-fill text-sm font-bold text-accent-foreground",
               index % 2 ? "md:-left-[1.375rem]" : "md:-right-[1.375rem] md:left-auto",
             )}
           >

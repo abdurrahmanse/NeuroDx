@@ -1,14 +1,12 @@
 import "server-only";
 import { processStages } from "@/content/process";
-import { stageSchema, type Stage } from "../domain/stage.schema";
+import { createRepository } from "@/shared/api/repository";
+import { env } from "@/shared/config/env";
+import { stageApi } from "../api/stage.api";
+import { stageSchema } from "../domain/stage.schema";
 
-/** Data-source contract. To use a backend, write another implementation and export it below. */
-export interface StageRepository {
-  findAll(): Promise<Stage[]>;
-}
-
-const staticRepository: StageRepository = {
-  findAll: async () => stageSchema.array().parse(processStages),
-};
-
-export const stageRepository: StageRepository = staticRepository;
+export const stageRepository = createRepository({
+  source: env.NEXT_PUBLIC_DATA_SOURCE,
+  local: async () => stageSchema.array().parse(processStages),
+  api: stageApi,
+});

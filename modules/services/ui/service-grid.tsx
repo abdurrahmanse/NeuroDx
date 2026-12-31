@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/shared/lib/cn";
 import { ArrowRight } from "@/shared/ui/arrows";
+import { Button } from "@/shared/ui/button";
 import { Icon } from "@/shared/ui/icon";
 import { Reveal } from "@/shared/ui/motion/reveal";
 import { Panel } from "@/shared/ui/panel";
@@ -29,7 +30,7 @@ export function ServiceGrid({ services }: { services: Service[] }) {
                 className={cn(
                   "group flex h-full flex-col",
                   row && "md:flex-row",
-                  solid && "bg-accent text-accent-foreground",
+                  solid && "bg-accent-fill text-accent-foreground",
                 )}
               >
                 {visual && (
@@ -66,16 +67,19 @@ export function ServiceGrid({ services }: { services: Service[] }) {
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    href={`/contact?service=${service.id}`}
-                    className={cn(
-                      "inline-flex items-center gap-2 text-sm font-semibold",
-                      !solid && "text-accent",
-                    )}
-                  >
-                    Request this{" "}
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button asChild size="sm" variant="outline">
+                      <Link href={`/services/${service.id}`}>
+                        View details <ArrowRight />
+                      </Link>
+                    </Button>
+                    <Link
+                      href={`/contact?service=${service.id}`}
+                      className={cn("text-sm font-semibold hover:underline", !solid && "text-accent")}
+                    >
+                      Request this
+                    </Link>
+                  </div>
                 </div>
               </Panel>
             </Reveal>

@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-accent text-accent-foreground surface-sm hover:-translate-y-0.5 hover:surface-lift active:translate-y-0",
+          "bg-accent-fill text-accent-foreground surface-sm hover:-translate-y-0.5 hover:surface-lift active:translate-y-0",
         outline: "bg-primary text-primary-foreground hover:-translate-y-0.5 hover:surface-lift",
         ghost: "hover:bg-accent-soft",
       },

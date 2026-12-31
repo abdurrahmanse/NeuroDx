@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Container } from "@/shared/ui/container";
 import { Reveal } from "@/shared/ui/motion/reveal";
+import { Icon } from "@/shared/ui/icon";
+import { eyebrowIcon } from "./eyebrow-icons";
 import { Glow } from "./glow";
 
 type Props = {
@@ -19,7 +21,7 @@ export function PageHero({ eyebrow, title, description, actions, aside }: Props)
       <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
         <Reveal className="space-y-5">
           <p className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-sm font-medium surface-sm">
-            <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+            <Icon name={eyebrowIcon(eyebrow)} className="size-3.5 text-accent" />
             {eyebrow}
           </p>
           <h1 className="text-4xl display sm:text-5xl lg:text-6xl">{title}</h1>

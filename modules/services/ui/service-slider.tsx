@@ -32,11 +32,16 @@ export function ServiceSlider({ services }: { services: Service[] }) {
                   </li>
                 ))}
               </ul>
-              <Button asChild>
-                <Link href={`/contact?service=${service.id}`}>
-                  Request this <ArrowRight />
-                </Link>
-              </Button>
+              <div className="flex flex-wrap gap-3">
+                <Button asChild>
+                  <Link href={`/services/${service.id}`}>
+                    View details <ArrowRight />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link href={`/contact?service=${service.id}`}>Request this</Link>
+                </Button>
+              </div>
             </div>
           </div>
         ),

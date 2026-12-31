@@ -22,7 +22,7 @@ export function DomainCard({ area, variant = "cover" }: Props) {
     />
   );
   const badge = (
-    <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-accent-foreground surface transition group-hover:rotate-6">
+    <span className="flex size-11 items-center justify-center rounded-xl bg-accent-fill text-accent-foreground surface transition group-hover:rotate-6">
       <Icon name={area.slug} className="size-5" />
     </span>
   );

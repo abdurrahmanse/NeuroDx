@@ -1,5 +1,5 @@
 import "server-only";
-import { AppError } from "@/shared/http/errors";
+import { AppError } from "@/shared/server/errors";
 import { createMailer } from "../data/mailer";
 import type { ContactInput } from "../domain/contact.schema";
 import { isRateLimited } from "./rate-limit";

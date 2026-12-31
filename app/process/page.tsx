@@ -1,3 +1,4 @@
+import { toSteps } from "@/modules/process";
 import { pages } from "@/content/pages";
 import { siteConfig } from "@/content/site";
 import { getStages } from "@/modules/process/server";
@@ -28,16 +29,7 @@ export default async function ProcessPage() {
         }
       />
       <Section eyebrow="Stages" title="One step leads to the next">
-        <Stepper
-          steps={stages.map((s) => ({
-            id: s.id,
-            href: `/process/${s.id}`,
-            title: s.title,
-            text: s.summary,
-            points: s.activities,
-            outcome: s.output,
-          }))}
-        />
+        <Stepper steps={toSteps(stages)} />
       </Section>
       <Section tone="blush" eyebrow="Models" title="The systems behind the work">
         <ResearchSystems

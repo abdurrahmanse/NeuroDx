@@ -9,10 +9,13 @@ export const env = createEnv({
   },
   client: {
     NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
+    /** `local` reads the files in content/; `api` reads from the backend at NEXT_PUBLIC_API_URL. */
+    NEXT_PUBLIC_DATA_SOURCE: z.enum(["local", "api"]).default("local"),
     NEXT_PUBLIC_API_URL: z.string().default("/api/v1"),
   },
   experimental__runtimeEnv: {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    NEXT_PUBLIC_DATA_SOURCE: process.env.NEXT_PUBLIC_DATA_SOURCE,
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },
   emptyStringAsUndefined: true,

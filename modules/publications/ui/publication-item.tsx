@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@/shared/ui/icon";
 import { FaArrowUpRightFromSquare as ArrowUpRight, FaCopy as Copy } from "react-icons/fa6";
 import { toast } from "sonner";
 import { Button } from "@/shared/ui/button";
@@ -18,7 +19,10 @@ export function PublicationItem({ publication }: { publication: Publication }) {
       <p className="font-mono text-sm text-muted-foreground">{year ?? "n.d."}</p>
       <div className="space-y-2">
         <h2 className="text-lg font-medium">{title}</h2>
-        <p className="text-sm text-muted-foreground">{authors.join(", ")}</p>
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Icon name="users" className="size-3.5 text-accent" />
+          {authors.join(", ")}
+        </p>
         {venue && <p className="text-sm">{venue}</p>}
         <TagList tags={topics} />
       </div>

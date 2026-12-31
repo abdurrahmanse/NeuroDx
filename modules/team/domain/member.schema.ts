@@ -8,9 +8,26 @@ export const memberSchema = z.object({
   role: z.string().min(1),
   isLead: z.boolean(),
   photo: z.string().startsWith("/"),
+  headline: z.string(),
   bio: z.string(),
+  background: z.array(
+    z.object({
+      kind: z.enum(["education", "venture", "research"]),
+      title: z.string(),
+      place: z.string(),
+      note: z.string(),
+    }),
+  ),
   interests: z.array(z.string()),
-  links: z.object({ github: optionalUrl, scholar: optionalUrl, linkedin: optionalUrl }),
+  location: z.string(),
+  links: z.object({
+    scholar: optionalUrl,
+    orcid: optionalUrl,
+    researchgate: optionalUrl,
+    github: optionalUrl,
+    linkedin: optionalUrl,
+    website: optionalUrl,
+  }),
 });
 
 export type Member = z.infer<typeof memberSchema>;
