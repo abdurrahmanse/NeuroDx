@@ -1,5 +1,6 @@
 "use client";
 
+import { Watermark } from "@/shared/ui/watermark";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/shared/lib/cn";
 import { Icon } from "@/shared/ui/icon";
@@ -50,9 +51,10 @@ export function StudyMethod({ steps }: { steps: Step[] }) {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="flex min-h-64 flex-col items-center justify-center gap-4 p-8 text-center"
           >
-            <span aria-hidden className="absolute top-2 left-6 text-9xl display text-accent/10">
-              0{active + 1}
-            </span>
+            <Watermark
+              mark={`0${active + 1}`}
+              className="absolute top-2 left-6 text-9xl display text-accent/10"
+            />
             <Icon name={step.icon} className="size-20 text-accent" />
             <h3 className="text-4xl display">{step.title}</h3>
             <p className="max-w-md text-muted-foreground">{step.text}</p>

@@ -43,7 +43,7 @@ export function NoteShelf({ notes }: { notes: Note[] }) {
             >
               <button
                 type="button"
-                aria-label={item.title}
+                aria-label={`${item.outline.join(" ")} — ${item.title}`}
                 aria-pressed={drawn}
                 onClick={() => setActive(index)}
                 className="block w-full text-left"

@@ -1,5 +1,6 @@
 "use client";
 
+import { Watermark } from "@/shared/ui/watermark";
 import { Progress } from "@/shared/ui/sliders/progress";
 
 import { AnimatePresence, motion } from "motion/react";
@@ -50,9 +51,7 @@ export function PurposeSlider({ items }: { items: Content<"about">["purpose"] })
             <span aria-hidden className="absolute -right-8 -bottom-10 -z-10 rotate-12 opacity-15">
               <Icon name={item.icon} className="size-72" />
             </span>
-            <span aria-hidden className="text-7xl display opacity-40">
-              0{active + 1}
-            </span>
+            <Watermark mark={`0${active + 1}`} className="text-7xl display opacity-40" />
             <p className="max-w-xl text-2xl sm:text-3xl">{item.text}</p>
             <Link href={item.href} className="group self-start rounded-full bg-card">
               <ArrowPill>{item.action}</ArrowPill>

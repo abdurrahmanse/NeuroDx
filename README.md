@@ -88,7 +88,8 @@ docs/       architecture and design system
 ```
 
 Dependencies point one way: `app → modules → shared / content`.
-Read more in [Architecture](docs/architecture.md) and [Design system](docs/design-system.md).
+Read more in [Architecture](docs/architecture.md), [Design system](docs/design-system.md) and
+[Setup: links, email and deployment](docs/setup.md).
 
 ## Editing content
 

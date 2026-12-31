@@ -1,3 +1,4 @@
+import { Watermark } from "@/shared/ui/watermark";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { getMedia } from "@/shared/lib/media";
@@ -30,9 +31,10 @@ export function ShowcaseArt({ study, number }: { study: Proposal; number: number
         </motion.div>
       </AnimatePresence>
       <span className="absolute top-5 left-5 rounded-full px-4 py-2 label glass">Not yet published</span>
-      <span aria-hidden className="absolute bottom-2 left-6 text-[9rem] display leading-none text-white/90">
-        0{number}
-      </span>
+      <Watermark
+        mark={`0${number}`}
+        className="absolute bottom-2 left-6 text-[9rem] display leading-none text-white/90"
+      />
     </div>
   );
 }

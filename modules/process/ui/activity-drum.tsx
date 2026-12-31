@@ -1,5 +1,6 @@
 "use client";
 
+import { Watermark } from "@/shared/ui/watermark";
 import { motion } from "motion/react";
 import { cn } from "@/shared/lib/cn";
 import { Icon } from "@/shared/ui/icon";
@@ -47,9 +48,7 @@ export function ActivityDrum({ activities, icon }: Props) {
                   front ? "bg-accent-fill text-accent-foreground surface-lift" : "bg-card surface",
                 )}
               >
-                <span aria-hidden className="text-5xl display opacity-50">
-                  0{index + 1}
-                </span>
+                <Watermark mark={`0${index + 1}`} className="text-5xl display opacity-50" />
                 <span className="flex-1 text-xl display sm:text-2xl">{activity}</span>
                 <Icon name={icon} className="size-9 shrink-0 max-sm:hidden" />
               </button>

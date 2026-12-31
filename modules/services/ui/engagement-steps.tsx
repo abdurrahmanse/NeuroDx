@@ -1,3 +1,4 @@
+import { Watermark } from "@/shared/ui/watermark";
 import { IconBadge } from "@/shared/ui/icon-badge";
 import type { EngagementStep } from "../domain/engagement-step.schema";
 import { Icon } from "@/shared/ui/icon";
@@ -13,9 +14,7 @@ export function EngagementSteps({ steps }: { steps: EngagementStep[] }) {
               <IconBadge className="size-12">
                 <Icon name={step.icon} className="size-5" />
               </IconBadge>
-              <span aria-hidden className="text-5xl display text-accent/20">
-                {index + 1}
-              </span>
+              <Watermark mark={index + 1} className="text-5xl display text-accent/20" />
             </span>
             <h3 className="text-xl display">{step.title}</h3>
             <p className="text-muted-foreground">{step.text}</p>

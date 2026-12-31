@@ -1,3 +1,5 @@
+import { teamLinks } from "./links";
+
 export const siteConfig = {
   name: "NeuroDx",
   tagline: "A technology research team",
@@ -5,12 +7,8 @@ export const siteConfig = {
     "NeuroDx is a five-member team that researches technology, develops its own ideas and proposals, and carries out research for others.",
   disclaimer: "Our work is academic research. It is not medical, financial or legal advice.",
   locale: "en_US",
-  /** Public links. Leave a value empty to hide it. */
-  links: {
-    github: "",
-    linkedin: "",
-    email: "",
-  },
+  /** Set these in `content/links.ts`. */
+  links: teamLinks,
 } as const;
 
 export const closingContent = {

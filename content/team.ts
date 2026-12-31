@@ -1,4 +1,5 @@
-import { demoLinks } from "../modules/team/domain/demo-links";
+import { withDemoLinks } from "../modules/team/domain/demo-links";
+import { memberLinks } from "./links";
 
 /**
  * Team members and their short CVs. Only add facts a member has confirmed.
@@ -16,11 +17,8 @@ const research = (title = "Researcher"): Entry => ({
   note: "Research and publication work with the team",
 });
 
-// Demo links stand in until real ones exist. Replace them per person, for example
-// `links: { ...demoLinks, github: "https://github.com/name" }`.
-
 const member = (
-  slug: string,
+  slug: keyof typeof memberLinks,
   name: string,
   profile: {
     headline: string;
@@ -29,7 +27,6 @@ const member = (
     location?: string;
     role?: string;
     isLead?: boolean;
-    links?: Partial<typeof demoLinks>;
   },
 ) => ({
   slug,
@@ -40,7 +37,7 @@ const member = (
   interests,
   location: "",
   ...profile,
-  links: { ...demoLinks, ...profile.links },
+  links: withDemoLinks(memberLinks[slug]),
 });
 
 export const teamMembers = [

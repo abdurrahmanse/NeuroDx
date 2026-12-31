@@ -1,3 +1,4 @@
+import { Watermark } from "@/shared/ui/watermark";
 import Link from "next/link";
 import { ArrowPill } from "@/shared/ui/arrow-pill";
 import { Icon } from "@/shared/ui/icon";
@@ -11,9 +12,7 @@ export function JourneyCard({ step, number }: { step: Step; number: number }) {
         <IconBadge className="size-16 rounded-2xl">
           <Icon name={step.id} className="size-7" />
         </IconBadge>
-        <span aria-hidden className="text-7xl display text-accent/20">
-          0{number}
-        </span>
+        <Watermark mark={`0${number}`} className="text-7xl display text-accent/20" />
       </div>
       <h3 className="text-2xl display">{step.title}</h3>
       <p className="text-muted-foreground">{step.text}</p>
