@@ -1,5 +1,9 @@
 "use client";
 
+import { IconBadge } from "@/shared/ui/icon-badge";
+
+import { enter } from "@/shared/ui/motion/enter";
+
 import { motion } from "motion/react";
 import { goals } from "@/content/home";
 import { cn } from "@/shared/lib/cn";
@@ -28,14 +32,11 @@ export function GoalRoad() {
               index === 1 && "lg:pb-16",
               index === 2 && "lg:pb-32",
             )}
-            initial={{ opacity: 0, y: 60 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.25, duration: 0.6 }}
+            {...enter({ y: 60 }, { delay: index * 0.25, duration: 0.6 })}
           >
-            <span className="relative flex size-16 shrink-0 items-center justify-center rounded-full bg-accent-fill text-accent-foreground ring-8 ring-background">
+            <IconBadge className="relative size-16 ring-8 ring-background">
               <Icon name={goal.icon} className="size-7" />
-            </span>
+            </IconBadge>
             <Panel className="flex-1 space-y-3 p-6">
               <p className="gradient-text text-4xl display">{goal.when}</p>
               <h3 className="text-xl display">{goal.title}</h3>

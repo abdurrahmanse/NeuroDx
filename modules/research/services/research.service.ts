@@ -7,7 +7,3 @@ export async function getAreas() {
   cacheLife("hours");
   return areaRepository.findAll();
 }
-
-export async function getArea(slug: string) {
-  return (await getAreas()).find((area) => area.slug === slug);
-}

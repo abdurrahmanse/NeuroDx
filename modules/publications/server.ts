@@ -1,1 +1,1 @@
-export { getPublications } from "./services/publications.service";
+export { getPublications, getPublicationsState } from "./services/publications.service";

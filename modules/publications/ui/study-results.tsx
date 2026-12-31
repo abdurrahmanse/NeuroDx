@@ -1,5 +1,7 @@
 "use client";
 
+import { enter } from "@/shared/ui/motion/enter";
+
 import { motion } from "motion/react";
 import type { Result } from "@/content/proposals";
 import { StudyRadar } from "./study-radar";
@@ -45,10 +47,7 @@ export function StudyResults({ results, metrics, comparisons }: Props) {
               <motion.p
                 key={cell}
                 className={`flex aspect-[4/3] items-center justify-center rounded-2xl p-3 ${hatched}`}
-                initial={{ opacity: 0, rotateY: 90 }}
-                whileInView={{ opacity: 1, rotateY: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15 }}
+                {...enter({ rotateY: 90 }, { delay: index * 0.15 })}
               >
                 {cell}
               </motion.p>

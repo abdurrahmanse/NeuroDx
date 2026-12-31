@@ -2,10 +2,12 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryState } from "nuqs";
-import { useState, type FormEvent } from "react";
+import type { FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { contactSchema, type ContactInput } from "../domain/contact.schema";
 import type { Choice } from "../ui/choice-group";
+import { useContactDraft } from "../store/draft.store";
+import { useDraftSync } from "./use-draft-sync";
 import { useSendMessage } from "./use-send-message";
 
 export const contactSteps = [
@@ -16,7 +18,8 @@ export const contactSteps = [
 
 /** Step, validation and sending. `?service=` and `?domain=` preselect choices. */
 export function useContactForm(services: Choice[], domains: Choice[]) {
-  const [step, setStep] = useState(0);
+  const step = useContactDraft((draft) => draft.step);
+  const setStep = useContactDraft((draft) => draft.setStep);
   const [serviceParam] = useQueryState("service");
   const [domainParam] = useQueryState("domain");
   const form = useForm<ContactInput>({
@@ -31,9 +34,10 @@ export function useContactForm(services: Choice[], domains: Choice[]) {
       domain: domains.find((d) => d.value === domainParam)?.value ?? "",
     },
   });
+  useDraftSync(form);
   const send = useSendMessage(() => {
     form.reset();
-    setStep(0);
+    useContactDraft.getState().clear();
   });
   const isLast = step === contactSteps.length - 1;
 

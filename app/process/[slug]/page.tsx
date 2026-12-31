@@ -1,9 +1,8 @@
-import { neighbours } from "@/shared/lib/neighbours";
+import { IconBadge } from "@/shared/ui/icon-badge";
+import { createDetailRoute } from "@/shared/lib/detail-route";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { getStages } from "@/modules/process/server";
 import { getServices } from "@/modules/services/server";
-import { pageMetadata } from "@/shared/lib/seo";
 import { Orbit } from "@/shared/ui/creative/orbit";
 import { Pager } from "@/shared/ui/creative/pager";
 import { PathTimeline } from "@/shared/ui/creative/path-timeline";
@@ -13,28 +12,20 @@ import { Panel } from "@/shared/ui/panel";
 import { PageHero } from "@/shared/ui/sections/page-hero";
 import { Section } from "@/shared/ui/sections/section";
 
-export async function generateStaticParams() {
-  return (await getStages()).map((s) => ({ slug: s.id }));
-}
+const route = createDetailRoute({
+  all: getStages,
+  base: "/process",
+  slug: (stage) => stage.id,
+  title: (stage) => stage.title,
+  description: (stage) => stage.summary,
+  icon: (stage) => stage.id,
+});
 
-export async function generateMetadata({ params }: PageProps<"/process/[slug]">) {
-  const { slug } = await params;
-  const stage = (await getStages()).find((s) => s.id === slug);
-  return stage ? pageMetadata(stage.title, stage.summary, `/process/${stage.id}`) : {};
-}
+export const { generateStaticParams, generateMetadata } = route;
 
-export default async function StagePage({ params }: PageProps<"/process/[slug]">) {
-  const { slug } = await params;
-  const [stages, services] = await Promise.all([getStages(), getServices()]);
-  const index = stages.findIndex((s) => s.id === slug);
-  if (index < 0) notFound();
-  const stage = stages[index];
-  const [previous, next] = neighbours(stages, index).map((item) => ({
-    href: `/process/${item.id}`,
-    title: item.title,
-    icon: item.id,
-  }));
-
+export default async function StagePage(props: PageProps<"/process/[slug]">) {
+  const { item: stage, items: stages, index, previous, next } = await route.load(props);
+  const services = await getServices();
   return (
     <>
       <PageHero
@@ -68,9 +59,9 @@ export default async function StagePage({ params }: PageProps<"/process/[slug]">
                     href={`/services/${s.id}`}
                     className="group flex items-center gap-4 rounded-2xl bg-card p-5 surface transition-all hover:translate-x-2"
                   >
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent transition group-hover:rotate-12">
+                    <IconBadge tone="soft" className="size-12 rounded-xl transition group-hover:rotate-12">
                       <Icon name={s.id} className="size-5" />
-                    </span>
+                    </IconBadge>
                     <span>
                       <span className="block font-bold">{s.title}</span>
                       <span className="text-sm text-muted-foreground">{s.summary}</span>

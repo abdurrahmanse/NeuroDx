@@ -1,10 +1,9 @@
+import { createDetailRoute } from "@/shared/lib/detail-route";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { toSteps } from "@/modules/process";
 import { getStages } from "@/modules/process/server";
 import { RelatedServices, ServiceDeliverables, ServiceFit } from "@/modules/services";
 import { getServices } from "@/modules/services/server";
-import { pageMetadata } from "@/shared/lib/seo";
 import { ArrowRight } from "@/shared/ui/arrows";
 import { Button } from "@/shared/ui/button";
 import { Orbit } from "@/shared/ui/creative/orbit";
@@ -12,24 +11,20 @@ import { PageHero } from "@/shared/ui/sections/page-hero";
 import { Section } from "@/shared/ui/sections/section";
 import { Stepper } from "@/shared/ui/stepper";
 
-export async function generateStaticParams() {
-  return (await getServices()).map((s) => ({ slug: s.id }));
-}
+const route = createDetailRoute({
+  all: getServices,
+  base: "/services",
+  slug: (service) => service.id,
+  title: (service) => service.title,
+  description: (service) => service.summary,
+  icon: (service) => service.id,
+});
 
-async function find(slug: string) {
-  return (await getServices()).find((s) => s.id === slug);
-}
+export const { generateStaticParams, generateMetadata } = route;
 
-export async function generateMetadata({ params }: PageProps<"/services/[slug]">) {
-  const service = await find((await params).slug);
-  return service ? pageMetadata(service.title, service.summary, `/services/${service.id}`) : {};
-}
-
-export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
-  const service = await find((await params).slug);
-  if (!service) notFound();
-  const [services, stages] = await Promise.all([getServices(), getStages()]);
-
+export default async function ServicePage(props: PageProps<"/services/[slug]">) {
+  const { item: service, items: services } = await route.load(props);
+  const stages = await getStages();
   return (
     <>
       <PageHero

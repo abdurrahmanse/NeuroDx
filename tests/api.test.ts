@@ -14,7 +14,11 @@ describe("toApiError", () => {
 });
 
 describe("createRepository", () => {
-  const api = { list: vi.fn(async () => ["remote"]), get: vi.fn(async () => "remote") };
+  const api = {
+    name: "team" as const,
+    list: vi.fn(async () => ["remote"]),
+    get: vi.fn(async () => "remote"),
+  };
   const local = async () => ["local"];
 
   it("reads local content by default and the API when told to", async () => {

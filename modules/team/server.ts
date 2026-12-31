@@ -1,1 +1,1 @@
-export { getMember, getMembers } from "./services/team.service";
+export { getMembers } from "./services/team.service";

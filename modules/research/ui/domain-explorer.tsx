@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useAreaFilters } from "../hooks/use-area-filters";
 import { cn } from "@/shared/lib/cn";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { Icon } from "@/shared/ui/icon";
@@ -9,23 +9,13 @@ import { Input } from "@/shared/ui/input";
 import type { ResearchArea } from "../domain/research-area.schema";
 import { DomainCard } from "./domain-card";
 
-const ALL = "All";
-
 /** Lets the last card take up the rest of its row, so no row ends with a gap. */
 const closing = (count: number) => ["", "lg:col-span-3", "lg:col-span-2"][count % 3];
 const VARIANTS = ["cover", "poster", "brief"] as const;
 
 /** Filter by category or search; cards rearrange themselves. */
 export function DomainExplorer({ areas }: { areas: ResearchArea[] }) {
-  const [category, setCategory] = useState(ALL);
-  const [query, setQuery] = useState("");
-  const categories = [ALL, ...new Set(areas.map((a) => a.category))];
-  const needle = query.trim().toLowerCase();
-  const visible = areas.filter(
-    (a) =>
-      (category === ALL || a.category === category) &&
-      (!needle || [a.title, a.summary, ...a.methods, ...a.data].join(" ").toLowerCase().includes(needle)),
-  );
+  const { category, setCategory, query, setQuery, categories, visible } = useAreaFilters(areas);
 
   return (
     <div className="space-y-8">

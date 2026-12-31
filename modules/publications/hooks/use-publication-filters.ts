@@ -1,13 +1,17 @@
 "use client";
 
+import { useResourceList } from "@/shared/api/use-resource";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { filterPublications } from "../domain/filter-publications";
 import type { Publication } from "../domain/publication.schema";
-import { usePublications } from "./use-publications";
+import { publicationApi } from "../api/publication.api";
+
+const none: Publication[] = [];
 
 /** The publication list with its filters kept in the address bar. */
-export function usePublicationFilters(initialData: Publication[]) {
-  const { data = initialData } = usePublications(initialData);
+export function usePublicationFilters() {
+  // Filled by the server's prefetch; refreshed from the backend when there is one.
+  const { data = none } = useResourceList(publicationApi);
   const [filters, setFilters] = useQueryStates({
     q: parseAsString.withDefault(""),
     topic: parseAsString.withDefault(""),

@@ -3,15 +3,14 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { EmptyState } from "@/shared/ui/empty-state";
-import type { Publication } from "../domain/publication.schema";
 import { PublicationFilters } from "./publication-filters";
 import { PublicationItem } from "./publication-item";
 import { usePublicationFilters } from "../hooks/use-publication-filters";
 
 const YearChart = dynamic(() => import("./year-chart"), { ssr: false });
 
-export function PublicationExplorer({ initialData }: { initialData: Publication[] }) {
-  const state = usePublicationFilters(initialData);
+export function PublicationExplorer() {
+  const state = usePublicationFilters();
   if (state.all.length === 0) {
     return (
       <EmptyState title="No publications listed yet">

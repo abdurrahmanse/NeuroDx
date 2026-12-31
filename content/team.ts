@@ -14,6 +14,21 @@ const research = (title = "Researcher"): Entry => ({
   note: "Research and publication work with the team",
 });
 
+/**
+ * Placeholders that open each platform's front page, not anyone's profile.
+ * Replace them per person with `links: { ...demoLinks, github: "https://github.com/name" }`.
+ */
+export const demoLinks = {
+  scholar: "https://scholar.google.com/",
+  orcid: "https://orcid.org/",
+  researchgate: "https://www.researchgate.net/",
+  github: "https://github.com/",
+  linkedin: "https://www.linkedin.com/",
+  website: "https://example.com/",
+};
+
+export const isDemoLink = (url: string) => Object.values(demoLinks).includes(url);
+
 const member = (
   slug: string,
   name: string,
@@ -24,6 +39,7 @@ const member = (
     location?: string;
     role?: string;
     isLead?: boolean;
+    links?: Partial<typeof demoLinks>;
   },
 ) => ({
   slug,
@@ -33,9 +49,8 @@ const member = (
   photo: `/team/${slug}.jpg`,
   interests,
   location: "",
-  // Paste each person's own profile addresses here.
-  links: { scholar: "", orcid: "", researchgate: "", github: "", linkedin: "", website: "" },
   ...profile,
+  links: { ...demoLinks, ...profile.links },
 });
 
 export const teamMembers = [

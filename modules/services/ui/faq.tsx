@@ -1,5 +1,7 @@
 "use client";
 
+import { IconBadge } from "@/shared/ui/icon-badge";
+
 import { Accordion } from "radix-ui";
 import { faqs } from "@/content/services";
 import { Icon } from "@/shared/ui/icon";
@@ -15,9 +17,9 @@ export function Faq() {
           <Accordion.Header>
             <Accordion.Trigger className="group fx-bloom flex w-full items-center justify-between gap-4 p-5 text-left text-sm font-bold">
               <span className="flex items-center gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                <IconBadge tone="soft" className="size-9">
                   <Icon name={marks[index % marks.length]} className="size-4" />
-                </span>
+                </IconBadge>
                 {item.q}
               </span>
               <FaPlus className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-data-[state=open]:rotate-45" />

@@ -3,15 +3,14 @@
 import { FaBars as Menu, FaXmark as X } from "react-icons/fa6";
 import Link from "next/link";
 import { Dialog } from "radix-ui";
-import { useState } from "react";
 import { contactLink } from "@/content/navigation";
+import { useMenu } from "@/shared/store/menu.store";
 import { Button } from "@/shared/ui/button";
 import { Icon } from "@/shared/ui/icon";
 import { NavLinks } from "./nav-links";
 
 export function MobileNav() {
-  const [open, setOpen] = useState(false);
-  const close = () => setOpen(false);
+  const { open, setOpen, close } = useMenu();
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>

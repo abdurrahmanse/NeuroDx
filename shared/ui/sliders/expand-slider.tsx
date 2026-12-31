@@ -1,5 +1,7 @@
 "use client";
 
+import { IconBadge } from "@/shared/ui/icon-badge";
+
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/shared/lib/cn";
@@ -55,9 +57,9 @@ export function ExpandSlider({ items, tall }: { items: ExpandItem[]; tall?: bool
                 <span
                   className={cn("flex min-w-0 items-center gap-3 rounded-xl p-1.5", open && "w-full glass")}
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent-fill text-accent-foreground">
+                  <IconBadge className="size-11">
                     <Icon name={item.icon} className="size-5" />
-                  </span>
+                  </IconBadge>
                   <span className={cn("min-w-0", !open && "sr-only")}>
                     <span className="block truncate text-lg display">{item.title}</span>
                     <span className="line-clamp-2 text-sm text-muted-foreground">{item.text}</span>

@@ -1,3 +1,4 @@
+import { IconBadge } from "@/shared/ui/icon-badge";
 import Link from "next/link";
 import { formatDate } from "@/shared/lib/format";
 import { ArrowRight } from "@/shared/ui/arrows";
@@ -15,9 +16,9 @@ export function NoteList({ notes }: { notes: Note[] }) {
     <ol className="relative space-y-6 before:absolute before:inset-y-6 before:left-6 before:w-px before:bg-border">
       {notes.map((note, index) => (
         <li key={note.slug} className="relative pl-16">
-          <span className="absolute top-6 left-0 flex size-12 items-center justify-center rounded-full bg-card text-accent surface">
+          <IconBadge tone="card" className="absolute top-6 left-0 size-12 surface">
             <Icon name={marks[index % marks.length]} className="size-5" />
-          </span>
+          </IconBadge>
           <Reveal delay={index * 0.08}>
             <Link href={`/notes/${note.slug}`} className="group block">
               <Panel className="space-y-3 p-6">

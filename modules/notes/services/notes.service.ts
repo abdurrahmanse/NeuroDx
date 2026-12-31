@@ -7,7 +7,3 @@ export async function getNotes() {
   cacheLife("hours");
   return (await noteRepository.findAll()).sort((a, b) => b.date.localeCompare(a.date));
 }
-
-export async function getNote(slug: string) {
-  return (await getNotes()).find((note) => note.slug === slug);
-}

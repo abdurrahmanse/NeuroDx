@@ -1,3 +1,4 @@
+import { IconBadge } from "@/shared/ui/icon-badge";
 import { FaArrowRight as ArrowRight } from "react-icons/fa6";
 import Link from "next/link";
 import { contactLink } from "@/content/navigation";
@@ -18,9 +19,9 @@ export function CtaBand() {
           className="relative isolate flex flex-col items-start justify-between gap-8 overflow-hidden rounded-2xl bg-card p-8 surface-lift sm:p-12 md:flex-row md:items-center"
         >
           <Glow />
-          <span className="flex size-16 shrink-0 -rotate-6 items-center justify-center rounded-2xl bg-accent-fill text-accent-foreground">
+          <IconBadge className="size-16 -rotate-6 rounded-2xl">
             <Icon name="lightbulb" className="size-7" />
-          </span>
+          </IconBadge>
           <div className="max-w-xl flex-1 space-y-3">
             <h2 className="text-2xl display sm:text-3xl">{closingContent.title}</h2>
             <p className="text-muted-foreground">{closingContent.description}</p>

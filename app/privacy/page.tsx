@@ -29,7 +29,7 @@ const items: { icon: IconName; title: string; text: string }[] = [
   {
     icon: "lock",
     title: "In your browser",
-    text: "Your light or dark theme choice is stored in your browser. Do not send sensitive data through the form.",
+    text: "Your light or dark theme choice is stored in your browser. What you type in the contact form is kept in that browser tab until you send it or close the tab. Do not send sensitive data through the form.",
   },
 ];
 

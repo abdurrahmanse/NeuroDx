@@ -1,5 +1,7 @@
 "use client";
 
+import { Progress } from "@/shared/ui/sliders/progress";
+
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { purposeContent } from "@/content/home";
@@ -30,14 +32,7 @@ export function PurposeSlider() {
             <Icon name={entry.icon} className="size-6 shrink-0 text-accent" />
             <span className="text-xl display">{entry.title}</span>
             {index === active && (
-              <motion.span
-                key={`${active}-${playing}`}
-                aria-hidden
-                className="absolute inset-x-0 bottom-0 h-1 origin-left bg-accent"
-                initial={{ scaleX: playing ? 0 : 1 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: playing ? delay / 1000 : 0, ease: "linear" }}
-              />
+              <Progress key={`${active}-${playing}`} delay={delay} playing={playing} className="h-1" />
             )}
           </button>
         ))}

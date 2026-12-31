@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { createDetailRoute } from "@/shared/lib/detail-route";
 import { proposals, studies } from "@/content/proposals";
 import { studyVisuals } from "@/content/study-visuals";
 import {
@@ -10,36 +10,26 @@ import {
   StudySources,
 } from "@/modules/publications";
 import { getMedia } from "@/shared/lib/media";
-import { neighbours } from "@/shared/lib/neighbours";
-import { pageMetadata } from "@/shared/lib/seo";
 import { Pager } from "@/shared/ui/creative/pager";
 import { Icon } from "@/shared/ui/icon";
 import { Panel } from "@/shared/ui/panel";
 import { Section } from "@/shared/ui/sections/section";
 
-export function generateStaticParams() {
-  return proposals.map((p) => ({ slug: p.id }));
-}
+const route = createDetailRoute({
+  all: async () => proposals,
+  base: "/publications",
+  slug: (proposal) => proposal.id,
+  title: (proposal) => proposal.title,
+  description: (proposal) => proposal.summary,
+  icon: (proposal) => proposal.icon,
+});
 
-export async function generateMetadata({ params }: PageProps<"/publications/[slug]">) {
-  const { slug } = await params;
-  const proposal = proposals.find((p) => p.id === slug);
-  return proposal ? pageMetadata(proposal.title, proposal.summary, `/publications/${slug}`) : {};
-}
+export const { generateStaticParams, generateMetadata } = route;
 
-export default async function ProposalPage({ params }: PageProps<"/publications/[slug]">) {
-  const { slug } = await params;
-  const index = proposals.findIndex((p) => p.id === slug);
-  const proposal = proposals[index];
-  if (!proposal) notFound();
+export default async function ProposalPage(props: PageProps<"/publications/[slug]">) {
+  const { item: proposal, previous, next } = await route.load(props);
   const study = studies[proposal.id];
   const visual = studyVisuals[proposal.id];
-  const [previous, next] = neighbours(proposals, index).map((p) => ({
-    href: `/publications/${p.id}`,
-    title: p.title,
-    icon: p.icon,
-  }));
-
   return (
     <>
       <StudyHero

@@ -1,1 +1,1 @@
-export { getArea, getAreas } from "./services/research.service";
+export { getAreas } from "./services/research.service";

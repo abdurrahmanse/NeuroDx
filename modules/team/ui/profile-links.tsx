@@ -1,3 +1,5 @@
+import { isDemoLink } from "@/content/team";
+import { IconBadge } from "@/shared/ui/icon-badge";
 import type { IconType } from "react-icons";
 import { FaGithub, FaGlobe, FaGoogleScholar, FaLinkedin, FaOrcid, FaResearchgate } from "react-icons/fa6";
 import { ArrowUpRight } from "@/shared/ui/arrows";
@@ -20,12 +22,14 @@ export function ProfileLinks({ links }: { links: Member["links"] }) {
         const href = links[key];
         const body = (
           <>
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+            <IconBadge tone="soft" className="size-12 rounded-xl">
               <Icon aria-hidden className="size-6" />
-            </span>
+            </IconBadge>
             <span className="min-w-0 flex-1">
               <span className="block display">{label}</span>
-              <span className="block text-sm text-muted-foreground">{href ? about : "Not added yet"}</span>
+              <span className="block text-sm text-muted-foreground">
+                {href ? (isDemoLink(href) ? "Demo link · to be updated" : about) : "Not added yet"}
+              </span>
             </span>
           </>
         );

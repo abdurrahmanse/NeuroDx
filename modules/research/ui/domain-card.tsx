@@ -1,3 +1,4 @@
+import { IconBadge } from "@/shared/ui/icon-badge";
 import Image from "next/image";
 import Link from "next/link";
 import { getMedia } from "@/shared/lib/media";
@@ -22,9 +23,9 @@ export function DomainCard({ area, variant = "cover" }: Props) {
     />
   );
   const badge = (
-    <span className="flex size-11 items-center justify-center rounded-xl bg-accent-fill text-accent-foreground surface transition group-hover:rotate-6">
+    <IconBadge className="size-11 rounded-xl surface transition group-hover:rotate-6">
       <Icon name={area.slug} className="size-5" />
-    </span>
+    </IconBadge>
   );
 
   return (

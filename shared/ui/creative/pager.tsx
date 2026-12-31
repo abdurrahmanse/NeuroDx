@@ -1,3 +1,4 @@
+import { IconBadge } from "@/shared/ui/icon-badge";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "@/shared/ui/arrows";
 import { Icon } from "@/shared/ui/icon";
@@ -16,9 +17,9 @@ export function Pager({ previous, next }: { previous: Entry; next: Entry }) {
             href={entry.href}
             className="group fx-sheen relative flex items-center gap-4 overflow-hidden rounded-2xl bg-card p-6 surface transition hover:-translate-y-1"
           >
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+            <IconBadge tone="soft" className="size-12">
               <Icon name={entry.icon} className="size-5" />
-            </span>
+            </IconBadge>
             <span className="flex-1">
               <span className="flex items-center gap-2 text-xs text-muted-foreground">
                 {index === 0 ? <ArrowLeft /> : <ArrowRight />}

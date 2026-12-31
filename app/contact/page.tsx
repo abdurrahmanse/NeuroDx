@@ -1,3 +1,4 @@
+import { IconBadge } from "@/shared/ui/icon-badge";
 import { Suspense } from "react";
 import { pages } from "@/content/pages";
 import { siteConfig } from "@/content/site";
@@ -49,9 +50,9 @@ export default async function ContactPage() {
           <aside className="space-y-4">
             {tips.map(({ icon, title, text }) => (
               <Panel key={title} className="flex gap-4 p-5">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <IconBadge tone="soft" className="size-10 rounded-lg">
                   <Icon name={icon} className="size-5" />
-                </span>
+                </IconBadge>
                 <div>
                   <h3 className="text-sm font-bold">{title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{text}</p>

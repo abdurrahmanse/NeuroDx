@@ -1,5 +1,9 @@
 "use client";
 
+import { IconBadge } from "@/shared/ui/icon-badge";
+
+import { enter } from "@/shared/ui/motion/enter";
+
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,9 +35,9 @@ function Node({ member, lead }: { member: Member; lead?: boolean }) {
           }
           className="object-cover object-top transition duration-700 group-hover:scale-105"
         />
-        <span className="absolute top-3 left-3 flex size-10 items-center justify-center rounded-full bg-accent-fill text-accent-foreground">
+        <IconBadge className="absolute top-3 left-3 size-10">
           <Icon name={badge(member, lead)} className="size-4" />
-        </span>
+        </IconBadge>
         <span className="absolute inset-x-0 bottom-0 isolate flex flex-col items-center gap-1 px-4 pt-12 pb-4 text-center">
           {/* The blur fades out upwards, so the portrait melts into the details. */}
           <span
@@ -68,12 +72,7 @@ export function TeamTree({ members }: { members: Member[] }) {
 
   return (
     <div>
-      <motion.div
-        initial={{ opacity: 0, y: -24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mx-auto max-w-sm"
-      >
+      <motion.div {...enter({ y: -24 })} className="mx-auto max-w-sm">
         <Node member={lead} lead />
       </motion.div>
       <TreeLines count={others.length} active={active} />
@@ -82,10 +81,7 @@ export function TeamTree({ members }: { members: Member[] }) {
         {others.map((member, index) => (
           <motion.li
             key={member.slug}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 + index * 0.12 }}
+            {...enter({ y: 28 }, { delay: 0.5 + index * 0.12 })}
             onPointerEnter={() => setActive(index)}
             onPointerLeave={() => setActive(null)}
             onFocus={() => setActive(index)}

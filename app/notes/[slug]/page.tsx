@@ -1,30 +1,22 @@
-import { neighbours } from "@/shared/lib/neighbours";
+import { createDetailRoute } from "@/shared/lib/detail-route";
 import "katex/dist/katex.min.css";
-import { notFound } from "next/navigation";
 import { Pager } from "@/shared/ui/creative/pager";
 import { NoteHeader } from "@/modules/notes";
-import { getNote, getNotes } from "@/modules/notes/server";
-import { pageMetadata } from "@/shared/lib/seo";
+import { getNotes } from "@/modules/notes/server";
 
-export async function generateStaticParams() {
-  return (await getNotes()).map(({ slug }) => ({ slug }));
-}
+const route = createDetailRoute({
+  all: getNotes,
+  base: "/notes",
+  slug: (note) => note.slug,
+  title: (note) => note.title,
+  description: (note) => note.summary,
+  icon: () => "note",
+});
 
-export async function generateMetadata({ params }: PageProps<"/notes/[slug]">) {
-  const note = await getNote((await params).slug);
-  return note ? pageMetadata(note.title, note.summary, `/notes/${note.slug}`) : {};
-}
+export const { generateStaticParams, generateMetadata } = route;
 
-export default async function NotePage({ params }: PageProps<"/notes/[slug]">) {
-  const note = await getNote((await params).slug);
-  if (!note) notFound();
-  const notes = await getNotes();
-  const index = notes.findIndex((n) => n.slug === note.slug);
-  const [previous, next] = neighbours(notes, index).map((item) => ({
-    href: `/notes/${item.slug}`,
-    title: item.title,
-    icon: "note",
-  }));
+export default async function NotePage(props: PageProps<"/notes/[slug]">) {
+  const { item: note, previous, next } = await route.load(props);
   const { default: Content } = await import(`@/content/notes/${note.slug}.mdx`);
   return (
     <>

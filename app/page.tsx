@@ -20,6 +20,8 @@ const more = (href: string, label: string) => (
   </Button>
 );
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default async function HomePage() {
   const [areas, stages, services, members] = await Promise.all([
     getAreas(),

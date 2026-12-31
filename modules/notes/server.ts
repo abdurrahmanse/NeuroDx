@@ -1,1 +1,1 @@
-export { getNote, getNotes } from "./services/notes.service";
+export { getNotes } from "./services/notes.service";

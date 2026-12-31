@@ -1,3 +1,4 @@
+import { IconBadge } from "@/shared/ui/icon-badge";
 import { Icon } from "@/shared/ui/icon";
 
 /** Ideas circling the thing they belong to. Labels stay upright. */
@@ -9,9 +10,9 @@ export function Orbit({ icon, labels }: { icon: string; labels: readonly string[
         aria-hidden
         className="absolute inset-[30%] rounded-full bg-accent-soft motion-safe:animate-pulse"
       />
-      <span className="absolute inset-[37%] flex items-center justify-center rounded-full bg-accent-fill text-accent-foreground surface-lift">
+      <IconBadge className="absolute inset-[37%] surface-lift">
         <Icon name={icon} className="size-10" />
-      </span>
+      </IconBadge>
       <ul className="absolute inset-0 motion-safe:animate-[spin_40s_linear_infinite]">
         {labels.map((label, index) => {
           const angle = (index / labels.length) * Math.PI * 2 - Math.PI / 2;

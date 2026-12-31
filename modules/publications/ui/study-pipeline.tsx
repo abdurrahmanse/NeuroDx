@@ -1,5 +1,7 @@
 "use client";
 
+import { enter } from "@/shared/ui/motion/enter";
+
 import { motion } from "motion/react";
 import { Icon } from "@/shared/ui/icon";
 
@@ -30,10 +32,7 @@ function Stage({ title, children, delay }: { title: string; children: React.Reac
   return (
     <motion.div
       className="space-y-3 rounded-3xl bg-card p-5 text-center surface"
-      initial={{ opacity: 0, scale: 0.8 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay, type: "spring" }}
+      {...enter({ scale: 0.8 }, { delay, type: "spring" })}
     >
       <p className="label text-accent">{title}</p>
       {children}

@@ -1,3 +1,4 @@
+import { IconBadge } from "@/shared/ui/icon-badge";
 import { engagementSteps } from "@/content/services";
 import { Icon } from "@/shared/ui/icon";
 import { Panel } from "@/shared/ui/panel";
@@ -9,9 +10,9 @@ export function EngagementSteps() {
         <li key={step.title}>
           <Panel className="h-full space-y-4 p-6 transition-transform hover:-translate-y-1.5">
             <span className="flex items-center justify-between">
-              <span className="flex size-12 items-center justify-center rounded-full bg-accent-fill text-accent-foreground">
+              <IconBadge className="size-12">
                 <Icon name={step.icon} className="size-5" />
-              </span>
+              </IconBadge>
               <span aria-hidden className="text-5xl display text-accent/20">
                 {index + 1}
               </span>

@@ -1,5 +1,7 @@
 "use client";
 
+import { enter } from "@/shared/ui/motion/enter";
+
 import { motion } from "motion/react";
 import { useState } from "react";
 import { ArrowUpRight } from "@/shared/ui/arrows";
@@ -18,10 +20,7 @@ export function StudyLiterature({ papers, idea }: { papers: Paper[]; idea: strin
         {papers.map((paper, index) => (
           <motion.li
             key={paper.doi}
-            initial={{ opacity: 0, y: -40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.15 }}
+            {...enter({ y: -40 }, { delay: index * 0.15 })}
             onPointerEnter={() => setActive(index)}
             onPointerLeave={() => setActive(null)}
           >

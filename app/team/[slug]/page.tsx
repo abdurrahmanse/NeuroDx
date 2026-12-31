@@ -1,36 +1,27 @@
-import { neighbours } from "@/shared/lib/neighbours";
-import { notFound } from "next/navigation";
+import { createDetailRoute } from "@/shared/lib/detail-route";
 import { Pager } from "@/shared/ui/creative/pager";
 import { byAuthor, PublicationList } from "@/modules/publications";
 import { getPublications } from "@/modules/publications/server";
 import { MemberProfile } from "@/modules/team";
 import { siteConfig } from "@/content/site";
+import { isDemoLink } from "@/content/team";
 import { JsonLd } from "@/shared/lib/json-ld";
-import { getMember, getMembers } from "@/modules/team/server";
-import { pageMetadata } from "@/shared/lib/seo";
+import { getMembers } from "@/modules/team/server";
 
-export async function generateStaticParams() {
-  return (await getMembers()).map(({ slug }) => ({ slug }));
-}
+const route = createDetailRoute({
+  all: getMembers,
+  base: "/team",
+  slug: (member) => member.slug,
+  title: (member) => member.name,
+  description: (member) => `${member.name}, ${member.role}. ${member.headline}.`,
+  icon: () => "users",
+});
 
-export async function generateMetadata({ params }: PageProps<"/team/[slug]">) {
-  const member = await getMember((await params).slug);
-  return member
-    ? pageMetadata(member.name, `${member.name}, ${member.role}. ${member.headline}.`, `/team/${member.slug}`)
-    : {};
-}
+export const { generateStaticParams, generateMetadata } = route;
 
-export default async function MemberPage({ params }: PageProps<"/team/[slug]">) {
-  const member = await getMember((await params).slug);
-  if (!member) notFound();
-  const members = await getMembers();
+export default async function MemberPage(props: PageProps<"/team/[slug]">) {
+  const { item: member, previous, next } = await route.load(props);
   const papers = byAuthor(await getPublications(), member.name);
-  const index = members.findIndex((m) => m.slug === member.slug);
-  const [previous, next] = neighbours(members, index).map((item) => ({
-    href: `/team/${item.slug}`,
-    title: item.name,
-    icon: "users",
-  }));
   return (
     <>
       <JsonLd
@@ -41,7 +32,8 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
           jobTitle: member.role,
           description: member.headline,
           affiliation: { "@type": "ResearchOrganization", name: siteConfig.name },
-          sameAs: Object.values(member.links).filter(Boolean),
+          // Placeholders are not this person, so search engines are not told they are.
+          sameAs: Object.values(member.links).filter((url) => url && !isDemoLink(url)),
         }}
       />
       <MemberProfile

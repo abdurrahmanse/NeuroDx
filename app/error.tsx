@@ -1,5 +1,7 @@
 "use client";
 
+import { IconBadge } from "@/shared/ui/icon-badge";
+
 import Link from "next/link";
 import { Button } from "@/shared/ui/button";
 import { Container } from "@/shared/ui/container";
@@ -16,9 +18,9 @@ export default function ErrorPage({ error, retry }: Props) {
   ];
   return (
     <Container className="max-w-2xl space-y-8 py-16 text-center sm:py-24">
-      <span className="mx-auto flex size-24 -rotate-12 items-center justify-center rounded-3xl bg-accent-fill text-accent-foreground surface-lift motion-safe:animate-bounce">
+      <IconBadge className="mx-auto size-24 -rotate-12 rounded-3xl surface-lift motion-safe:animate-bounce">
         <Icon name="flask" className="size-11" />
-      </span>
+      </IconBadge>
       <h1 className="text-4xl display sm:text-6xl">
         This run <span className="gradient-text">failed</span>
       </h1>

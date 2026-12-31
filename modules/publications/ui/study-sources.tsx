@@ -1,5 +1,9 @@
 "use client";
 
+import { IconBadge } from "@/shared/ui/icon-badge";
+
+import { enter } from "@/shared/ui/motion/enter";
+
 import { motion } from "motion/react";
 import { TreeLines } from "@/shared/ui/creative/tree-lines";
 import { Icon } from "@/shared/ui/icon";
@@ -22,14 +26,11 @@ export function StudySources({ sources }: { sources: Source[] }) {
           <motion.li
             key={source.title}
             className="flex flex-col items-center gap-3 text-center"
-            initial={{ opacity: 0, y: -40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.15, type: "spring" }}
+            {...enter({ y: -40 }, { delay: index * 0.15, type: "spring" })}
           >
-            <span className="flex size-20 items-center justify-center rounded-full bg-card text-accent surface-lift sm:size-28">
+            <IconBadge tone="card" className="size-20 surface-lift sm:size-28">
               <Icon name={source.icon} className="size-9 sm:size-12" />
-            </span>
+            </IconBadge>
             <span className="display sm:text-lg">{source.title}</span>
           </motion.li>
         ))}
@@ -46,10 +47,7 @@ export function StudySources({ sources }: { sources: Source[] }) {
           <motion.p
             key={split.name}
             className={`${split.width} ${split.tone} min-w-0 origin-left rounded-2xl py-5 text-center`}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 + index * 0.2 }}
+            {...enter({ x: -30 }, { delay: 0.3 + index * 0.2 })}
           >
             <span className="block text-sm display sm:text-xl">{split.name}</span>
             <span className="hidden text-sm sm:block">{split.hint}</span>

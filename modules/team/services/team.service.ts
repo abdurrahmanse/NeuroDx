@@ -7,7 +7,3 @@ export async function getMembers() {
   cacheLife("hours");
   return memberRepository.findAll();
 }
-
-export async function getMember(slug: string) {
-  return (await getMembers()).find((member) => member.slug === slug);
-}

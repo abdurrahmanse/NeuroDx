@@ -1,3 +1,5 @@
+import { IconHeading } from "@/shared/ui/icon-heading";
+import { IconBadge } from "@/shared/ui/icon-badge";
 import { Icon } from "@/shared/ui/icon";
 import { Panel } from "@/shared/ui/panel";
 import type { Service } from "../domain/service.schema";
@@ -7,9 +9,9 @@ export function ServiceFit({ service }: { service: Service }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Panel className="space-y-4 p-7">
-        <h3 className="flex items-center gap-2.5 text-xl display">
-          <Icon name="target" className="size-5 shrink-0 text-accent" />A good fit when you have
-        </h3>
+        <IconHeading as="h3" icon="target" className="text-xl">
+          A good fit when you have
+        </IconHeading>
         <ul className="space-y-3">
           {service.goodFor.map((item) => (
             <li
@@ -23,16 +25,13 @@ export function ServiceFit({ service }: { service: Service }) {
         </ul>
       </Panel>
       <Panel className="space-y-4 p-7">
-        <h3 className="flex items-center gap-2.5 text-xl display">
-          <Icon name="gift" className="size-5 shrink-0 text-accent" />
+        <IconHeading as="h3" icon="gift" className="text-xl">
           What to bring
-        </h3>
+        </IconHeading>
         <ol className="space-y-3">
           {service.bring.map((item, index) => (
             <li key={item} className="flex items-center gap-4 p-2">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-fill text-accent-foreground">
-                {index + 1}
-              </span>
+              <IconBadge className="size-10">{index + 1}</IconBadge>
               {item}
             </li>
           ))}
