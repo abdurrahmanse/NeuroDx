@@ -12,6 +12,7 @@ type Step = { icon: string; title: string; text: string };
 export function StudyMethod({ steps }: { steps: Step[] }) {
   const { ref, active, setActive, hold } = useRotation(steps.length, 3500);
   const step = steps[active];
+  if (!step) return null;
 
   return (
     <div ref={ref} {...hold} className="space-y-6">

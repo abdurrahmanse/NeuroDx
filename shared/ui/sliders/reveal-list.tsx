@@ -13,6 +13,7 @@ import { useRotation } from "./use-rotation";
 export function RevealList({ items }: { items: ExpandItem[] }) {
   const { ref, active, setActive, hold } = useRotation(items.length, 4000);
   const current = items[active];
+  if (!current) return null;
   return (
     <div ref={ref} {...hold} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
       <ul>

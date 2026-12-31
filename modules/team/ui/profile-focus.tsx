@@ -16,7 +16,7 @@ export function ProfileFocus({ interests }: { interests: string[] }) {
             key={interest}
             className="flex flex-col gap-3 rounded-2xl bg-muted p-4 text-sm transition-transform hover:-translate-y-1"
           >
-            <Icon name={icons[index % icons.length]} className="size-6 text-accent" />
+            <Icon name={icons[index % icons.length]!} className="size-6 text-accent" />
             {interest}
           </li>
         ))}

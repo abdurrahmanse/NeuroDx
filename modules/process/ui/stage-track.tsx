@@ -12,6 +12,7 @@ export function StageTrack({ stages, index }: { stages: readonly Stage[]; index:
     <StepRail count={stages.length} active={index} label="Research stages">
       {(position) => {
         const stage = stages[position];
+        if (!stage) return null;
         return (
           <Link
             href={`/process/${stage.id}`}

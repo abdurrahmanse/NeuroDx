@@ -7,11 +7,15 @@ export function ProfileFacts({ member }: { member: Member }) {
   const [main] = member.background;
   const facts: { icon: IconName; label: string; value: string }[] = [
     { icon: "users", label: "Position", value: `${member.role}, NeuroDx` },
-    {
-      icon: backgroundIcons[main.kind],
-      label: main.kind === "venture" ? "Work" : "Study",
-      value: main.title,
-    },
+    ...(main
+      ? [
+          {
+            icon: backgroundIcons[main.kind],
+            label: main.kind === "venture" ? "Work" : "Study",
+            value: main.title,
+          },
+        ]
+      : []),
     { icon: "map", label: "Based in", value: member.location },
     { icon: "handshake", label: "Open to", value: "Research collaboration" },
   ];

@@ -13,6 +13,7 @@ type Slide = { id: string; label: string; content: ReactNode };
 export function TabSlider({ slides }: { slides: Slide[] }) {
   const { ref, active, setActive, playing, hold, delay } = useRotation(slides.length);
   const slide = slides[active];
+  if (!slide) return null;
   return (
     <div ref={ref} {...hold} className="space-y-5">
       <div className="grid gap-2 sm:grid-cols-3 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">

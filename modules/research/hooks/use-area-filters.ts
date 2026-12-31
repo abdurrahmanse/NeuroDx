@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { ResearchArea } from "../domain/research-area.schema";
 
-export const ALL = "All";
+const ALL = "All";
 
 /** Which fields are showing, by category and search text. */
 export function useAreaFilters(areas: ResearchArea[]) {

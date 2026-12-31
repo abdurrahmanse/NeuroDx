@@ -13,6 +13,7 @@ import type { Member } from "../domain/member.schema";
 export function PeopleStage({ members }: { members: Member[] }) {
   const { ref, active, setActive, hold } = useRotation(members.length, 3000);
   const member = members[active];
+  if (!member) return null;
   return (
     <div ref={ref} {...hold} className="flex flex-col items-center gap-8 text-center">
       <ul className="flex justify-center -space-x-4 sm:-space-x-6">

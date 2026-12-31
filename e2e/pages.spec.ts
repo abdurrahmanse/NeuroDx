@@ -38,7 +38,7 @@ for (const path of paths) {
 
 test("every address in the sitemap answers", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  const found = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).pathname);
+  const found = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]!).pathname);
   expect(found.length).toBeGreaterThan(30);
   for (const path of found) expect((await request.get(path)).status(), path).toBe(200);
 });

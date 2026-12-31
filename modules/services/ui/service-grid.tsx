@@ -23,7 +23,7 @@ export function ServiceGrid({ services }: { services: Service[] }) {
   return (
     <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
       {services.map((service, index) => {
-        const { span, row, visual, solid } = layouts[index % layouts.length];
+        const { span, row, visual, solid } = layouts[index % layouts.length]!;
         return (
           <li key={service.id} id={service.id} className={cn("scroll-mt-24", span)}>
             <Reveal delay={(index % 3) * 0.08} className="h-full">

@@ -21,13 +21,13 @@ describe("publications", () => {
       url: "https://doi.org/10.1000/test",
       topics: ["beta"],
     });
-    expect(second.authors).toEqual(["Jane Doe"]);
+    expect(second?.authors).toEqual(["Jane Doe"]);
   });
 
   it("filters by query, topic and year", () => {
     const items = parseBibtex(fixture);
     expect(filterPublications(items, { query: "older", topic: "", year: null })).toHaveLength(1);
-    expect(filterPublications(items, { query: "", topic: "beta", year: null })[0].title).toBe("Newer study");
+    expect(filterPublications(items, { query: "", topic: "beta", year: null })[0]?.title).toBe("Newer study");
     expect(filterPublications(items, { query: "", topic: "beta", year: 2025 })).toHaveLength(0);
   });
 });

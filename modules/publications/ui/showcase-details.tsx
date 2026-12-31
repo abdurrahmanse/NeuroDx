@@ -9,7 +9,12 @@ import type { Proposal } from "../domain/proposal.schema";
 /** The words side: question, model outline and stage, arriving one after another. */
 export function ShowcaseDetails({ study, stages }: { study: Proposal; stages: string[] }) {
   const { visual } = study;
-  const flow = [visual.inputs[0].title, visual.engine, visual.reasoner, visual.output];
+  const flow = [
+    { icon: "file", label: visual.inputs[0]?.title },
+    { icon: "vision", label: visual.engine },
+    { icon: "route", label: visual.reasoner },
+    { icon: "check", label: visual.output },
+  ];
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
@@ -35,8 +40,8 @@ export function ShowcaseDetails({ study, stages }: { study: Proposal; stages: st
             {study.summary}
           </p>,
           <ol key="flow" aria-label="Planned model" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {flow.map((part, index) => (
-              <li key={part} className="relative rounded-2xl bg-muted p-3 text-center text-sm">
+            {flow.map(({ icon, label }, index) => (
+              <li key={label} className="relative rounded-2xl bg-muted p-3 text-center text-sm">
                 <motion.span
                   aria-hidden
                   className="absolute inset-x-3 top-0 h-1 rounded-full bg-accent"
@@ -44,11 +49,8 @@ export function ShowcaseDetails({ study, stages }: { study: Proposal; stages: st
                   animate={{ scaleX: 1 }}
                   transition={{ delay: 0.5 + index * 0.35, duration: 0.35 }}
                 />
-                <Icon
-                  name={["file", "vision", "route", "check"][index]}
-                  className="mx-auto mb-2 size-6 text-accent"
-                />
-                {part}
+                <Icon name={icon} className="mx-auto mb-2 size-6 text-accent" />
+                {label}
               </li>
             ))}
           </ol>,

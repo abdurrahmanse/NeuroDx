@@ -10,6 +10,7 @@ import { ShowcaseSelector } from "./showcase-selector";
 export function StudyShowcase({ proposals, stages }: { proposals: Proposal[]; stages: string[] }) {
   const { ref, active, setActive, playing, hold, delay } = useRotation(proposals.length, 7000);
   const study = proposals[active];
+  if (!study) return null;
 
   return (
     <div ref={ref} {...hold} className="space-y-4">

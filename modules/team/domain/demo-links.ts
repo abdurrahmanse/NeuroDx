@@ -1,5 +1,5 @@
 /** Placeholders that open each platform's front page, not anyone's profile. */
-export const demoLinks = {
+const demoLinks = {
   scholar: "https://scholar.google.com/",
   orcid: "https://orcid.org/",
   researchgate: "https://www.researchgate.net/",

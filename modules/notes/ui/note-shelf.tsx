@@ -13,10 +13,10 @@ import { NoteMeta } from "./note-meta";
 /** The notes held like a hand of cards; the chosen one is drawn up and read out below. */
 export function NoteShelf({ notes }: { notes: Note[] }) {
   const count = notes.length;
-  const { ref, active, setActive, hold } = useRotation(count, 6000);
+  const { ref, active, setActive, step, hold } = useRotation(count, 6000);
   const note = notes[active];
-  const move = (step: number) => setActive((active + step + count) % count);
   const middle = (count - 1) / 2;
+  if (!note) return null;
 
   return (
     <div ref={ref} {...hold} className="space-y-8 overflow-x-clip text-center">
@@ -72,7 +72,7 @@ export function NoteShelf({ notes }: { notes: Note[] }) {
           </Link>
         </motion.article>
       </AnimatePresence>
-      <SliderControls index={active} count={count} previous={() => move(-1)} next={() => move(1)} />
+      <SliderControls index={active} count={count} previous={() => step(-1)} next={() => step(1)} />
     </div>
   );
 }

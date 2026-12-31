@@ -25,6 +25,6 @@ describe("local content", () => {
 describe("fillFacts", () => {
   it("fills known names and leaves the rest", () => {
     const facts = [{ icon: "map", label: "Areas", value: "{areas} of {total}" }];
-    expect(fillFacts(facts, { areas: 3 })[0].value).toBe("3 of {total}");
+    expect(fillFacts(facts, { areas: 3 })[0]?.value).toBe("3 of {total}");
   });
 });

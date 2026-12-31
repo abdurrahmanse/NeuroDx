@@ -53,13 +53,13 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-| Command          | Purpose                    |
-| ---------------- | -------------------------- |
-| `npm run dev`    | Development server         |
-| `npm run build`  | Production build           |
-| `npm start`      | Serve the production build |
-| `npm run check`  | Type check, lint and tests |
-| `npm run format` | Format with Prettier       |
+| Command          | Purpose                                  |
+| ---------------- | ---------------------------------------- |
+| `npm run dev`    | Development server                       |
+| `npm run build`  | Production build                         |
+| `npm start`      | Serve the production build               |
+| `npm run check`  | Type check, lint, format check and tests |
+| `npm run format` | Format with Prettier                     |
 
 ## Configuration
 

@@ -15,6 +15,7 @@ import { useRotation } from "@/shared/ui/sliders/use-rotation";
 export function PurposeSlider({ items }: { items: Content<"about">["purpose"] }) {
   const { ref, active, setActive, playing, hold, delay } = useRotation(items.length);
   const item = items[active];
+  if (!item) return null;
 
   return (
     <div ref={ref} {...hold} className="grid gap-4 lg:grid-cols-[1fr_2fr]">

@@ -24,5 +24,7 @@ export function useRotation(count: number, delay = 6000) {
     onFocus: () => setHeld(true),
     onBlur: () => setHeld(false),
   };
-  return { ref, active, setActive, playing, hold, delay };
+  /** Move by `by` places, wrapping around the ends. */
+  const step = (by: number) => setActive((i) => (i + by + count) % count);
+  return { ref, active, setActive, step, playing, hold, delay };
 }

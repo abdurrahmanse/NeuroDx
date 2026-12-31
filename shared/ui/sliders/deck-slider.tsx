@@ -10,9 +10,8 @@ type Card = { id: string; content: ReactNode };
 
 /** A stack of cards: the front one is swiped away and goes to the back. */
 export function DeckSlider({ cards }: { cards: Card[] }) {
-  const { ref, active, setActive, hold } = useRotation(cards.length, 5000);
+  const { ref, active, step, hold } = useRotation(cards.length, 5000);
   const count = cards.length;
-  const move = (step: number) => setActive((active + step + count) % count);
   return (
     <div ref={ref} {...hold} className="space-y-10 pr-14">
       <ul className="grid">
@@ -26,7 +25,7 @@ export function DeckSlider({ cards }: { cards: Card[] }) {
               drag={front ? "x" : false}
               whileDrag={{ rotate: -6, scale: 1.02 }}
               dragConstraints={{ left: 0, right: 0 }}
-              onDragEnd={(_, info) => Math.abs(info.offset.x) > 80 && move(1)}
+              onDragEnd={(_, info) => Math.abs(info.offset.x) > 80 && step(1)}
               animate={{
                 x: Math.min(depth, 3) * 18,
                 y: Math.min(depth, 3) * 10,
@@ -46,7 +45,7 @@ export function DeckSlider({ cards }: { cards: Card[] }) {
           );
         })}
       </ul>
-      <SliderControls index={active} count={count} previous={() => move(-1)} next={() => move(1)} />
+      <SliderControls index={active} count={count} previous={() => step(-1)} next={() => step(1)} />
     </div>
   );
 }

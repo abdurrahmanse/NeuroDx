@@ -16,7 +16,7 @@ const local: () => Promise<Note[]> = async () => {
     files.map(async (file) => {
       const { data, content } = matter(await readFile(path.join(directory(), file), "utf8"));
       const slug = file.replace(/\.mdx$/, "");
-      const outline = [...content.matchAll(/^## (.+)$/gm)].map((match) => match[1].trim());
+      const outline = [...content.matchAll(/^## (.+)$/gm)].map((match) => match[1]!.trim());
       return noteSchema.parse({ ...data, slug, outline, readingTime: readingTime(content).text });
     }),
   );

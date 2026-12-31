@@ -33,8 +33,8 @@ export function createDetailRoute<T>({ all, base, slug, title, description, icon
   const load = async (props: Props) => {
     const { item, items, index } = await find(props);
     if (!item) notFound();
-    const [previous, next] = neighbours(items, index).map(link);
-    return { item, items, index, previous, next };
+    const [before, after] = neighbours(items, index);
+    return { item, items, index, previous: link(before), next: link(after) };
   };
 
   return {

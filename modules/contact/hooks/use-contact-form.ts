@@ -18,7 +18,7 @@ export const contactSteps = [
 
 /** Step, validation and sending. `?service=` and `?domain=` preselect choices. */
 export function useContactForm(services: Choice[], domains: Choice[]) {
-  const step = useContactDraft((draft) => draft.step);
+  const savedStep = useContactDraft((draft) => draft.step);
   const setStep = useContactDraft((draft) => draft.setStep);
   const [serviceParam] = useQueryState("service");
   const [domainParam] = useQueryState("domain");
@@ -39,12 +39,14 @@ export function useContactForm(services: Choice[], domains: Choice[]) {
     form.reset();
     useContactDraft.getState().clear();
   });
+  // The step comes from browser storage, so it may be out of range.
+  const step = contactSteps[savedStep] ? savedStep : 0;
   const isLast = step === contactSteps.length - 1;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!isLast) {
-      if (await form.trigger([...contactSteps[step].fields])) setStep(step + 1);
+      if (await form.trigger([...contactSteps[step]!.fields])) setStep(step + 1);
       return;
     }
     await form.handleSubmit((values) => send.mutate(values))();

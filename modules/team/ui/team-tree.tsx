@@ -68,6 +68,7 @@ function badge(member: Member, lead?: boolean) {
 export function TeamTree({ members }: { members: Member[] }) {
   const [active, setActive] = useState<number | null>(null);
   const lead = members.find((member) => member.isLead) ?? members[0];
+  if (!lead) return null;
   const others = members.filter((member) => member.slug !== lead.slug);
 
   return (
