@@ -4,7 +4,7 @@ import { byAuthor, PublicationList } from "@/modules/publications";
 import { getPublications } from "@/modules/publications/server";
 import { MemberProfile } from "@/modules/team";
 import { siteConfig } from "@/content/site";
-import { isDemoLink } from "@/content/team";
+import { isDemoLink } from "@/modules/team";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { getMembers } from "@/modules/team/server";
 

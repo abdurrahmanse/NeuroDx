@@ -9,16 +9,18 @@ import { TreeLines } from "@/shared/ui/creative/tree-lines";
 import { Icon } from "@/shared/ui/icon";
 
 type Source = { icon: string; title: string };
+type Split = { name: string; hint: string; share: number };
 
-const splits = [
-  { name: "Train", hint: "learn", width: "flex-[5]", tone: "bg-accent-fill text-accent-foreground" },
-  { name: "Tune", hint: "choose", width: "flex-[2]", tone: "bg-highlight text-neutral-950" },
-  { name: "Test", hint: "judge", width: "flex-[2]", tone: "bg-primary text-primary-foreground" },
-  { name: "Unseen", hint: "challenge", width: "flex-[2]", tone: "bg-muted" },
+// Block colours, in the order the splits are given.
+const tones = [
+  "bg-accent-fill text-accent-foreground",
+  "bg-highlight text-neutral-950",
+  "bg-primary text-primary-foreground",
+  "bg-muted",
 ];
 
 /** Where information enters, and how it is then kept apart. */
-export function StudySources({ sources }: { sources: Source[] }) {
+export function StudySources({ sources, splits }: { sources: Source[]; splits: Split[] }) {
   return (
     <figure>
       <ul className="grid grid-cols-3 gap-3 sm:gap-6">
@@ -46,7 +48,8 @@ export function StudySources({ sources }: { sources: Source[] }) {
         {splits.map((split, index) => (
           <motion.p
             key={split.name}
-            className={`${split.width} ${split.tone} min-w-0 origin-left rounded-2xl py-5 text-center`}
+            style={{ flex: split.share }}
+            className={`${tones[index % tones.length]} min-w-0 origin-left rounded-2xl py-5 text-center`}
             {...enter({ x: -30 }, { delay: 0.3 + index * 0.2 })}
           >
             <span className="block text-sm display sm:text-xl">{split.name}</span>

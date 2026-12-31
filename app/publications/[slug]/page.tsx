@@ -1,6 +1,6 @@
 import { createDetailRoute } from "@/shared/lib/detail-route";
-import { proposals, studies } from "@/content/proposals";
-import { studyVisuals } from "@/content/study-visuals";
+import { getContent } from "@/modules/content/server";
+import { getProposals } from "@/modules/publications/server";
 import {
   StudyHero,
   StudyLiterature,
@@ -16,7 +16,7 @@ import { Panel } from "@/shared/ui/panel";
 import { Section } from "@/shared/ui/sections/section";
 
 const route = createDetailRoute({
-  all: async () => proposals,
+  all: getProposals,
   base: "/publications",
   slug: (proposal) => proposal.id,
   title: (proposal) => proposal.title,
@@ -28,8 +28,8 @@ export const { generateStaticParams, generateMetadata } = route;
 
 export default async function ProposalPage(props: PageProps<"/publications/[slug]">) {
   const { item: proposal, previous, next } = await route.load(props);
-  const study = studies[proposal.id];
-  const visual = studyVisuals[proposal.id];
+  const { study, visual } = proposal;
+  const { stages, splits } = await getContent("study");
   return (
     <>
       <StudyHero
@@ -38,6 +38,8 @@ export default async function ProposalPage(props: PageProps<"/publications/[slug
         summary={proposal.summary}
         tags={proposal.tags}
         image={getMedia(visual.image)}
+        stages={stages}
+        stage={proposal.stage}
       />
       <Section eyebrow="The question" title={study.question}>
         <ol className="grid gap-4 md:grid-cols-3">
@@ -65,7 +67,7 @@ export default async function ProposalPage(props: PageProps<"/publications/[slug
         </Section>
       </div>
       <Section eyebrow="Sources" title="Where the information comes from">
-        <StudySources sources={study.data} />
+        <StudySources sources={study.data} splits={splits} />
       </Section>
       <Section tone="blush" eyebrow="Results" title="What we will measure">
         <StudyResults results={study.results} metrics={study.metrics} comparisons={visual.comparisons} />

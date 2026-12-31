@@ -3,7 +3,7 @@
 import { enter } from "@/shared/ui/motion/enter";
 
 import { motion } from "motion/react";
-import type { Result } from "@/content/proposals";
+import type { Result } from "../domain/proposal.schema";
 import { StudyRadar } from "./study-radar";
 
 type Props = { results: Result[]; metrics: { name: string }[]; comparisons: string[] };

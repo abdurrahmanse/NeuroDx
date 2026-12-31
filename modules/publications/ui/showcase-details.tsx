@@ -1,16 +1,14 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { currentStage, proposalStages } from "@/content/proposals";
-import { studyVisuals } from "@/content/study-visuals";
 import { cn } from "@/shared/lib/cn";
 import { ArrowRight } from "@/shared/ui/arrows";
 import { Button } from "@/shared/ui/button";
 import { Icon } from "@/shared/ui/icon";
-import type { Proposal } from "./study-showcase";
+import type { Proposal } from "../domain/proposal.schema";
 
 /** The words side: question, model outline and stage, arriving one after another. */
-export function ShowcaseDetails({ study }: { study: Proposal }) {
-  const visual = studyVisuals[study.id];
+export function ShowcaseDetails({ study, stages }: { study: Proposal; stages: string[] }) {
+  const { visual } = study;
   const flow = [visual.inputs[0].title, visual.engine, visual.reasoner, visual.output];
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -56,14 +54,14 @@ export function ShowcaseDetails({ study }: { study: Proposal }) {
           </ol>,
           <div key="stage" className="mt-auto flex flex-wrap items-center justify-between gap-4">
             <p className="flex items-center gap-2 text-sm">
-              {proposalStages.map((stage, step) => (
+              {stages.map((stage, step) => (
                 <span
                   key={stage}
                   title={stage}
-                  className={cn("h-2 rounded-full", step <= currentStage ? "w-8 bg-accent" : "w-4 bg-muted")}
+                  className={cn("h-2 rounded-full", step <= study.stage ? "w-8 bg-accent" : "w-4 bg-muted")}
                 />
               ))}
-              Stage: {proposalStages[currentStage]}
+              Stage: {stages[study.stage]}
             </p>
             <Button asChild>
               <Link href={`/publications/${study.id}`}>

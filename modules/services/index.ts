@@ -7,3 +7,5 @@ export { ServiceDeliverables } from "./ui/service-deliverables";
 export { ServiceFit } from "./ui/service-fit";
 export { EngagementSteps } from "./ui/engagement-steps";
 export { serviceApi } from "./api/service.api";
+export type { Faq as FaqItem } from "./domain/faq.schema";
+export type { EngagementStep } from "./domain/engagement-step.schema";

@@ -3,7 +3,6 @@
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { currentStage, proposalStages } from "@/content/proposals";
 import { cn } from "@/shared/lib/cn";
 import { ArrowRight } from "@/shared/ui/arrows";
 import { Button } from "@/shared/ui/button";
@@ -16,10 +15,12 @@ type Props = {
   summary: string;
   tags: readonly string[];
   image: { src: string; alt: string };
+  stages: string[];
+  stage: number;
 };
 
 /** A wide picture that opens up, with the title on glass and the stage beneath. */
-export function StudyHero({ icon, title, summary, tags, image }: Props) {
+export function StudyHero({ icon, title, summary, tags, image, stages, stage: current }: Props) {
   return (
     <header className="pt-6 pb-4">
       <Container className="space-y-5">
@@ -72,15 +73,13 @@ export function StudyHero({ icon, title, summary, tags, image }: Props) {
           </motion.div>
         </motion.div>
         <ol aria-label="Progress" className="grid grid-cols-4 gap-2">
-          {proposalStages.map((stage, step) => (
+          {stages.map((stage, step) => (
             <motion.li
               key={stage}
-              aria-current={step === currentStage ? "step" : undefined}
+              aria-current={step === current ? "step" : undefined}
               className={cn(
                 "rounded-2xl p-3 text-center surface sm:p-5",
-                step <= currentStage
-                  ? "bg-accent-fill text-accent-foreground"
-                  : "bg-card text-muted-foreground",
+                step <= current ? "bg-accent-fill text-accent-foreground" : "bg-card text-muted-foreground",
               )}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}

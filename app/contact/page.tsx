@@ -1,42 +1,27 @@
-import { IconBadge } from "@/shared/ui/icon-badge";
 import { Suspense } from "react";
-import { pages } from "@/content/pages";
+import { contentMetadata, getContent } from "@/modules/content/server";
 import { siteConfig } from "@/content/site";
 import { ContactForm } from "@/modules/contact";
 import { getAreas } from "@/modules/research/server";
 import { getServices } from "@/modules/services/server";
-import { pageMetadata } from "@/shared/lib/seo";
-import { Icon } from "@/shared/ui/icon";
 import { Panel } from "@/shared/ui/panel";
 import { PageHero } from "@/shared/ui/sections/page-hero";
 import { Section } from "@/shared/ui/sections/section";
+import { TipList } from "@/shared/ui/tip-list";
 import { SocialLinks } from "@/shared/ui/social-links";
 
-export const metadata = pageMetadata("Contact", pages.contact.description, "/contact");
-
-const tips = [
-  {
-    icon: "file",
-    title: "What to include",
-    text: "The question, the data you have and what you will do with the result.",
-  },
-  {
-    icon: "shield",
-    title: "Keep data private",
-    text: "Do not send sensitive data in this form. We agree on handling first.",
-  },
-  {
-    icon: "clock",
-    title: "Timeline",
-    text: "Say when you need it, so we can tell you whether that is realistic.",
-  },
-];
+export const generateMetadata = contentMetadata("contact", "/contact");
 
 export default async function ContactPage() {
-  const [services, areas] = await Promise.all([getServices(), getAreas()]);
+  const [{ contact: page }, { tips }, services, areas] = await Promise.all([
+    getContent("pages"),
+    getContent("contact"),
+    getServices(),
+    getAreas(),
+  ]);
   return (
     <>
-      <PageHero {...pages.contact} />
+      <PageHero {...page} />
       <Section eyebrow="Enquiry" title="Start here">
         <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
           <Panel className="p-6 sm:p-8">
@@ -48,17 +33,7 @@ export default async function ContactPage() {
             </Suspense>
           </Panel>
           <aside className="space-y-4">
-            {tips.map(({ icon, title, text }) => (
-              <Panel key={title} className="flex gap-4 p-5">
-                <IconBadge tone="soft" className="size-10 rounded-lg">
-                  <Icon name={icon} className="size-5" />
-                </IconBadge>
-                <div>
-                  <h3 className="text-sm font-bold">{title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{text}</p>
-                </div>
-              </Panel>
-            ))}
+            <TipList tips={tips} />
             <SocialLinks links={siteConfig.links} />
           </aside>
         </div>

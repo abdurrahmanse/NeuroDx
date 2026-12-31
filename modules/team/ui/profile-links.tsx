@@ -1,4 +1,4 @@
-import { isDemoLink } from "@/content/team";
+import { isDemoLink } from "../domain/demo-links";
 import { IconBadge } from "@/shared/ui/icon-badge";
 import type { IconType } from "react-icons";
 import { FaGithub, FaGlobe, FaGoogleScholar, FaLinkedin, FaOrcid, FaResearchgate } from "react-icons/fa6";

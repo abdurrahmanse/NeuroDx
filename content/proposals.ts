@@ -1,10 +1,11 @@
 /** Ideas at proposal stage. Nothing here is a published result. */
-export const proposalStages = ["Idea", "Proposal", "Study", "Paper"] as const;
-export const currentStage = 1;
+/** Position in the stages of `content/study.ts`: 1 is "Proposal". */
+const stage = 1;
 
 export const proposals = [
   {
     id: "skin",
+    stage,
     icon: "medical-ai",
     title: "Trustworthy AI for skin cancer diagnosis",
     summary:
@@ -13,6 +14,7 @@ export const proposals = [
   },
   {
     id: "appendicitis",
+    stage,
     icon: "medical-imaging",
     title: "Decision support for appendicitis in children",
     summary:
@@ -21,6 +23,7 @@ export const proposals = [
   },
   {
     id: "osteoporosis",
+    stage,
     icon: "target",
     title: "Osteoporosis screening from spine X-rays",
     summary:

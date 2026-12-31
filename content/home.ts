@@ -35,6 +35,7 @@ export const purposeContent = [
 ] as const;
 
 export const aboutHero = {
+  icons: ["research", "lightbulb", "literature", "target"],
   lead: "We research so ideas can",
   words: ["be tested", "earn trust", "become papers", "solve problems"],
   text: "NeuroDx is a five-member technology research team. We work on our own ideas and take on research for people who have a question and need a team to answer it.",

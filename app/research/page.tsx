@@ -1,28 +1,28 @@
-import { pages } from "@/content/pages";
+import { contentMetadata, getContent } from "@/modules/content/server";
 import { DomainExplorer } from "@/modules/research";
 import { getAreas } from "@/modules/research/server";
-import { pageMetadata } from "@/shared/lib/seo";
+import { fillFacts } from "@/shared/lib/fill-facts";
 import { CtaBand } from "@/shared/ui/sections/cta-band";
 import { FactList } from "@/shared/ui/sections/fact-list";
 import { PageHero } from "@/shared/ui/sections/page-hero";
 import { Section } from "@/shared/ui/sections/section";
 
-export const metadata = pageMetadata("Research", pages.research.description, "/research");
+export const generateMetadata = contentMetadata("research", "/research");
 
 export default async function ResearchPage() {
-  const areas = await getAreas();
+  const [{ research: page }, areas] = await Promise.all([getContent("pages"), getAreas()]);
   const unique = (values: string[]) => String(new Set(values).size);
   return (
     <>
       <PageHero
-        {...pages.research}
+        {...page}
         aside={
           <FactList
-            facts={[
-              { icon: "map", label: "Research areas", value: String(areas.length) },
-              { icon: "layers", label: "Categories", value: unique(areas.map((a) => a.category)) },
-              { icon: "flask", label: "Methods listed", value: unique(areas.flatMap((a) => [...a.methods])) },
-            ]}
+            facts={fillFacts(page.facts, {
+              areas: areas.length,
+              categories: unique(areas.map((a) => a.category)),
+              methods: unique(areas.flatMap((a) => [...a.methods])),
+            })}
           />
         }
       />

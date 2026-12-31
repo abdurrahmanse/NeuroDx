@@ -3,22 +3,20 @@
 import { IconBadge } from "@/shared/ui/icon-badge";
 
 import { Accordion } from "radix-ui";
-import { faqs } from "@/content/services";
+import type { Faq as FaqItem } from "../domain/faq.schema";
 import { Icon } from "@/shared/ui/icon";
 import { FaPlus } from "react-icons/fa6";
 
-const marks = ["users", "file", "lock", "handshake", "education", "clock"];
-
-export function Faq() {
+export function Faq({ items }: { items: FaqItem[] }) {
   return (
     <Accordion.Root type="single" collapsible className="grid items-start gap-3 md:grid-cols-2">
-      {faqs.map((item, index) => (
+      {items.map((item) => (
         <Accordion.Item key={item.q} value={item.q} className="rounded-xl bg-card surface-sm">
           <Accordion.Header>
             <Accordion.Trigger className="group fx-bloom flex w-full items-center justify-between gap-4 p-5 text-left text-sm font-bold">
               <span className="flex items-center gap-3">
                 <IconBadge tone="soft" className="size-9">
-                  <Icon name={marks[index % marks.length]} className="size-4" />
+                  <Icon name={item.icon} className="size-4" />
                 </IconBadge>
                 {item.q}
               </span>

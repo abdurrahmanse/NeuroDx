@@ -6,7 +6,11 @@ export const endpoints = {
   stages: "stages",
   notes: "notes",
   publications: "publications",
+  proposals: "proposals",
+  faqs: "faqs",
+  engagement: "engagement-steps",
+  content: "content",
   contact: "contact",
 } as const;
 
-export type ResourceName = Exclude<keyof typeof endpoints, "contact">;
+export type ResourceName = Exclude<keyof typeof endpoints, "contact" | "content">;

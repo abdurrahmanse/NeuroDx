@@ -1,14 +1,13 @@
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { studyVisuals } from "@/content/study-visuals";
 import { getMedia } from "@/shared/lib/media";
-import type { Proposal } from "./study-showcase";
+import type { Proposal } from "../domain/proposal.schema";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /** The picture side: each new study wipes across the last. */
 export function ShowcaseArt({ study, number }: { study: Proposal; number: number }) {
-  const image = getMedia(studyVisuals[study.id].image);
+  const image = getMedia(study.visual.image);
   return (
     <div className="relative min-h-72 overflow-hidden bg-muted lg:min-h-[36rem]">
       <AnimatePresence initial={false}>

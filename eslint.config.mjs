@@ -4,24 +4,28 @@ import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 
 /** Modular monolith boundaries. */
-const restrict = (regex, message) => ({
-  "no-restricted-imports": ["error", { patterns: [{ regex, message }] }],
+const restrict = (...rules) => ({
+  "no-restricted-imports": ["error", { patterns: rules.map(([regex, message]) => ({ regex, message })) }],
 });
+const boundary = [
+  "^@/modules/[^/]+/(?!server$)",
+  "Use another module only through its index or server entry.",
+];
+// Data reaches pages through a service, so a backend can replace the files.
+const content = [
+  "^@/content/(?!(site|navigation)$)",
+  "Read content through a module's service, not from content/.",
+];
 
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
   prettier,
-  {
-    files: ["app/**/*.{ts,tsx}", "modules/**/*.{ts,tsx}"],
-    rules: restrict(
-      "^@/modules/[^/]+/(?!server$)",
-      "Use another module only through its index or server entry.",
-    ),
-  },
+  { files: ["app/**/*.{ts,tsx}", "modules/**/*.{ts,tsx}"], rules: restrict(boundary) },
+  { files: ["app/**/*.{ts,tsx}", "modules/*/ui/**/*.{ts,tsx}"], rules: restrict(boundary, content) },
   {
     files: ["shared/**/*.{ts,tsx}"],
-    rules: restrict("^@/modules", "shared/ must not depend on feature modules."),
+    rules: restrict(["^@/modules", "shared/ must not depend on feature modules."]),
   },
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);

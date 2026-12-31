@@ -5,13 +5,13 @@ import { IconBadge } from "@/shared/ui/icon-badge";
 import { enter } from "@/shared/ui/motion/enter";
 
 import { motion } from "motion/react";
-import { goals } from "@/content/home";
+import type { Content } from "@/modules/content";
 import { cn } from "@/shared/lib/cn";
 import { Icon } from "@/shared/ui/icon";
 import { Panel } from "@/shared/ui/panel";
 
 /** Three horizons on a line that draws itself; each step sits higher than the last. */
-export function GoalRoad() {
+export function GoalRoad({ goals }: { goals: Content<"about">["goals"] }) {
   return (
     <div className="relative">
       <motion.span

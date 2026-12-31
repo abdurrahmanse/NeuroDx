@@ -1,3 +1,4 @@
+export { isDemoLink } from "./domain/demo-links";
 export type { Member } from "./domain/member.schema";
 export { TeamTree } from "./ui/team-tree";
 export { MemberProfile } from "./ui/member-profile";

@@ -1,12 +1,12 @@
 import { IconBadge } from "@/shared/ui/icon-badge";
-import { engagementSteps } from "@/content/services";
+import type { EngagementStep } from "../domain/engagement-step.schema";
 import { Icon } from "@/shared/ui/icon";
 import { Panel } from "@/shared/ui/panel";
 
-export function EngagementSteps() {
+export function EngagementSteps({ steps }: { steps: EngagementStep[] }) {
   return (
     <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {engagementSteps.map((step, index) => (
+      {steps.map((step, index) => (
         <li key={step.title}>
           <Panel className="h-full space-y-4 p-6 transition-transform hover:-translate-y-1.5">
             <span className="flex items-center justify-between">

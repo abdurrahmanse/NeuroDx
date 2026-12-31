@@ -1,14 +1,19 @@
+import type { Proposal } from "../domain/proposal.schema";
 import Image from "next/image";
-import { proposals } from "@/content/proposals";
-import { studyVisuals } from "@/content/study-visuals";
 import { cn } from "@/shared/lib/cn";
 import { getMedia } from "@/shared/lib/media";
 import { Progress } from "@/shared/ui/sliders/progress";
 
-type Props = { active: number; playing: boolean; delay: number; onSelect: (index: number) => void };
+type Props = {
+  proposals: Proposal[];
+  active: number;
+  playing: boolean;
+  delay: number;
+  onSelect: (index: number) => void;
+};
 
 /** One button per study, with the time left on the current one. */
-export function ShowcaseSelector({ active, playing, delay, onSelect }: Props) {
+export function ShowcaseSelector({ proposals, active, playing, delay, onSelect }: Props) {
   return (
     <div className="grid gap-3 sm:grid-cols-3">
       {proposals.map((item, index) => (
@@ -23,13 +28,7 @@ export function ShowcaseSelector({ active, playing, delay, onSelect }: Props) {
           )}
         >
           <span className="relative size-14 shrink-0 overflow-hidden rounded-xl">
-            <Image
-              src={getMedia(studyVisuals[item.id].image).src}
-              alt=""
-              fill
-              sizes="56px"
-              className="object-cover"
-            />
+            <Image src={getMedia(item.visual.image).src} alt="" fill sizes="56px" className="object-cover" />
           </span>
           <span className="display">{item.title}</span>
           {index === active && (

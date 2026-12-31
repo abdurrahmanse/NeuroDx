@@ -1,38 +1,32 @@
 import { FaArrowRight as ArrowRight } from "react-icons/fa6";
 import Link from "next/link";
-import { pages } from "@/content/pages";
+import { contentMetadata, getContent } from "@/modules/content/server";
 import { EngagementSteps, Faq, ServiceGrid } from "@/modules/services";
-import { getServices } from "@/modules/services/server";
-import { pageMetadata } from "@/shared/lib/seo";
+import { getEngagementSteps, getFaqs, getServices } from "@/modules/services/server";
+import { fillFacts } from "@/shared/lib/fill-facts";
 import { Button } from "@/shared/ui/button";
 import { CtaBand } from "@/shared/ui/sections/cta-band";
 import { FactList } from "@/shared/ui/sections/fact-list";
 import { PageHero } from "@/shared/ui/sections/page-hero";
 import { Section } from "@/shared/ui/sections/section";
 
-export const metadata = pageMetadata("Services", pages.services.description, "/services");
+export const generateMetadata = contentMetadata("services", "/services");
 
 export default async function ServicesPage() {
-  const services = await getServices();
+  const [{ services: page }, services, steps, faqs] = await Promise.all([
+    getContent("pages"),
+    getServices(),
+    getEngagementSteps(),
+    getFaqs(),
+  ]);
   return (
     <>
-      <PageHero
-        {...pages.services}
-        aside={
-          <FactList
-            facts={[
-              { icon: "handshake", label: "Ways to work together", value: String(services.length) },
-              { icon: "file", label: "Before work starts", value: "Written scope" },
-              { icon: "code", label: "At handover", value: "Code and report" },
-            ]}
-          />
-        }
-      />
+      <PageHero {...page} aside={<FactList facts={fillFacts(page.facts, { services: services.length })} />} />
       <Section eyebrow="What we offer" title="Pick what you need">
         <ServiceGrid services={services} />
       </Section>
       <Section tone="sand" eyebrow="Working with us" title="From your idea to our report">
-        <EngagementSteps />
+        <EngagementSteps steps={steps} />
       </Section>
       <Section
         tone="blush"
@@ -46,7 +40,7 @@ export default async function ServicesPage() {
           </Button>
         }
       >
-        <Faq />
+        <Faq items={faqs} />
       </Section>
       <CtaBand />
     </>

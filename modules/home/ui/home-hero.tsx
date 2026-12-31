@@ -2,14 +2,14 @@ import { Icon } from "@/shared/ui/icon";
 import { FaArrowRight as ArrowRight, FaCheck as Check } from "react-icons/fa6";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { homeContent } from "@/content/home";
+import type { Content } from "@/modules/content";
 import { Button } from "@/shared/ui/button";
 import { Container } from "@/shared/ui/container";
 import { Reveal } from "@/shared/ui/motion/reveal";
 import { Glow } from "@/shared/ui/sections/glow";
 
-export function HomeHero({ aside }: { aside: ReactNode }) {
-  const { badge, title, highlight, intro, primaryCta, secondaryCta, assurances } = homeContent;
+export function HomeHero({ content, aside }: { content: Content<"home">; aside: ReactNode }) {
+  const { badge, title, highlight, intro, primaryCta, secondaryCta, assurances } = content;
   return (
     <header className="relative isolate overflow-hidden">
       <Glow />

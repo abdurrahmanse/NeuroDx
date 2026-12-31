@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import type { services } from "@/content/services";
+import type { Service } from "@/modules/services";
 import { ArrowPill } from "@/shared/ui/arrow-pill";
 
-type Props = { service: (typeof services)[number]; number: number };
+type Props = { service: Service; number: number };
 
 export function CapabilityDetail({ service, number }: Props) {
   return (

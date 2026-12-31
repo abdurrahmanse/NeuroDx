@@ -10,3 +10,4 @@ export { StudyPipeline } from "./ui/study-pipeline";
 export { StudySources } from "./ui/study-sources";
 export { StudyShowcase } from "./ui/study-showcase";
 export { publicationApi } from "./api/publication.api";
+export type { Proposal } from "./domain/proposal.schema";

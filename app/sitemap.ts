@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { contactLink, navigation } from "@/content/navigation";
-import { proposals } from "@/content/proposals";
+import { getProposals } from "@/modules/publications/server";
 import { getNotes } from "@/modules/notes/server";
 import { getAreas } from "@/modules/research/server";
 import { getMembers } from "@/modules/team/server";
@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...navigation.map((n) => n.href),
     contactLink.href,
     "/privacy",
-    ...proposals.map((p) => `/publications/${p.id}`),
+    ...(await getProposals()).map((p) => `/publications/${p.id}`),
     ...(await getServices()).map((s) => `/services/${s.id}`),
     ...(await getStages()).map((s) => `/process/${s.id}`),
     ...(await getAreas()).map((a) => `/research/${a.slug}`),

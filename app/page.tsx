@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HomeHero, ResearchConsole } from "@/modules/home";
 import { PeopleStage } from "@/modules/team";
 import { getMembers } from "@/modules/team/server";
+import { getContent } from "@/modules/content/server";
 import { getStages } from "@/modules/process/server";
 import { DomainSlider } from "@/modules/research";
 import { getAreas } from "@/modules/research/server";
@@ -23,7 +24,8 @@ const more = (href: string, label: string) => (
 export const metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
-  const [areas, stages, services, members] = await Promise.all([
+  const [home, areas, stages, services, members] = await Promise.all([
+    getContent("home"),
     getAreas(),
     getStages(),
     getServices(),
@@ -31,7 +33,7 @@ export default async function HomePage() {
   ]);
   return (
     <>
-      <HomeHero aside={<ResearchConsole stages={stages} />} />
+      <HomeHero content={home} aside={<ResearchConsole stages={stages} />} />
       <Section
         eyebrow="Research areas"
         title={`${areas.length} fields where data can answer questions`}

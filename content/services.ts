@@ -163,26 +163,32 @@ export const engagementSteps = [
 
 export const faqs = [
   {
+    icon: "users",
     q: "Who can work with you?",
     a: "Researchers, students, lecturers, organisations and companies with a question that data or a literature review can help answer.",
   },
   {
+    icon: "file",
     q: "What do we need to bring?",
     a: "A problem and, if you have it, data. If there is no data yet, we can help plan how to collect it.",
   },
   {
+    icon: "lock",
     q: "How is our data handled?",
     a: "Agreed in writing first. We ask for de-identified data, use it only for the agreed purpose and delete it on request.",
   },
   {
+    icon: "handshake",
     q: "Who owns the results and authorship?",
     a: "We agree this before work starts. Authorship follows actual contribution.",
   },
   {
+    icon: "education",
     q: "Do you write theses or assignments for students?",
     a: "No. We can review, advise and teach methods, but work submitted for assessment must be the student's own.",
   },
   {
+    icon: "clock",
     q: "How long does a project take?",
     a: "It depends on the question and the data. You get an estimate with the proposal.",
   },

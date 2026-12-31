@@ -1,8 +1,8 @@
 import { IconBadge } from "@/shared/ui/icon-badge";
-import { Icon, type IconName } from "@/shared/ui/icon";
+import { Icon } from "@/shared/ui/icon";
 import { Panel } from "@/shared/ui/panel";
 
-export type Fact = { value: string; label: string; icon: IconName };
+export type Fact = { value: string; label: string; icon: string };
 
 /** Key facts beside a page hero, as icon tiles. */
 export function FactList({ facts }: { facts: Fact[] }) {

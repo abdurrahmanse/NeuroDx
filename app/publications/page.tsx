@@ -1,34 +1,35 @@
 import { HydrationBoundary } from "@tanstack/react-query";
 import { Suspense } from "react";
-import { pages } from "@/content/pages";
-import { proposals } from "@/content/proposals";
+import { contentMetadata, getContent } from "@/modules/content/server";
 import { StudyShowcase, PublicationExplorer } from "@/modules/publications";
-import { getPublications, getPublicationsState } from "@/modules/publications/server";
-import { pageMetadata } from "@/shared/lib/seo";
+import { getProposals, getPublications, getPublicationsState } from "@/modules/publications/server";
+import { fillFacts } from "@/shared/lib/fill-facts";
 import { FactList } from "@/shared/ui/sections/fact-list";
 import { PageHero } from "@/shared/ui/sections/page-hero";
 import { Section } from "@/shared/ui/sections/section";
 
-export const metadata = pageMetadata("Publications", pages.publications.description, "/publications");
+export const generateMetadata = contentMetadata("publications", "/publications");
 
 export default async function PublicationsPage() {
-  const [publications, state] = await Promise.all([getPublications(), getPublicationsState()]);
+  const [{ publications: page }, publications, state, proposals, { stages }] = await Promise.all([
+    getContent("pages"),
+    getPublications(),
+    getPublicationsState(),
+    getProposals(),
+    getContent("study"),
+  ]);
   return (
     <>
       <PageHero
-        {...pages.publications}
+        {...page}
         aside={
           <FactList
-            facts={[
-              { icon: "lightbulb", label: "Research proposals", value: String(proposals.length) },
-              { icon: "literature", label: "Listed publications", value: String(publications.length) },
-              { icon: "export", label: "Export format", value: "BibTeX" },
-            ]}
+            facts={fillFacts(page.facts, { proposals: proposals.length, publications: publications.length })}
           />
         }
       />
       <Section eyebrow="In progress" title="Research proposals">
-        <StudyShowcase />
+        <StudyShowcase proposals={proposals} stages={stages} />
       </Section>
       <Section tone="sand" eyebrow="Library" title="Published work">
         {/* Filters live in the URL, so this subtree reads search params. */}

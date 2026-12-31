@@ -4,21 +4,21 @@ import { Progress } from "@/shared/ui/sliders/progress";
 
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { purposeContent } from "@/content/home";
+import type { Content } from "@/modules/content";
 import { cn } from "@/shared/lib/cn";
 import { ArrowPill } from "@/shared/ui/arrow-pill";
 import { Icon } from "@/shared/ui/icon";
 import { useRotation } from "@/shared/ui/sliders/use-rotation";
 
 /** What, why and how to ask: one large stage that slides between the three. */
-export function PurposeSlider() {
-  const { ref, active, setActive, playing, hold, delay } = useRotation(purposeContent.length);
-  const item = purposeContent[active];
+export function PurposeSlider({ items }: { items: Content<"about">["purpose"] }) {
+  const { ref, active, setActive, playing, hold, delay } = useRotation(items.length);
+  const item = items[active];
 
   return (
     <div ref={ref} {...hold} className="grid gap-4 lg:grid-cols-[1fr_2fr]">
       <div className="grid gap-3">
-        {purposeContent.map((entry, index) => (
+        {items.map((entry, index) => (
           <button
             key={entry.title}
             type="button"
