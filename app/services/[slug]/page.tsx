@@ -1,7 +1,7 @@
 import { Breadcrumbs } from "@/shared/ui/breadcrumbs";
 import { createDetailRoute } from "@/shared/lib/detail-route";
 import Link from "next/link";
-import { toSteps } from "@/modules/process";
+import { StageStack, toSteps } from "@/modules/process";
 import { getStages } from "@/modules/process/server";
 import { RelatedServices, ServiceDeliverables, ServiceFit } from "@/modules/services";
 import { getServices } from "@/modules/services/server";
@@ -10,7 +10,6 @@ import { Button } from "@/shared/ui/button";
 import { Orbit } from "@/shared/ui/creative/orbit";
 import { PageHero } from "@/shared/ui/sections/page-hero";
 import { Section } from "@/shared/ui/sections/section";
-import { Stepper } from "@/shared/ui/stepper";
 
 const route = createDetailRoute({
   all: getServices,
@@ -49,7 +48,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         <ServiceDeliverables items={service.deliverables} />
       </Section>
       <Section tone="sand" eyebrow="Stages involved" title="How we get there">
-        <Stepper steps={toSteps(stages.filter((stage) => service.stages.includes(stage.id)))} />
+        <StageStack steps={toSteps(stages.filter((stage) => service.stages.includes(stage.id)))} />
       </Section>
       <Section eyebrow="Also available" title="Other services">
         <RelatedServices services={services.filter((s) => s.id !== service.id)} />

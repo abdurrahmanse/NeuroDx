@@ -13,10 +13,12 @@ type Props = {
   aside?: ReactNode;
   /** Where the page sits, for detail pages. */
   trail?: ReactNode;
+  /** What the page is for, along the foot of the heading. */
+  guide?: ReactNode;
 };
 
 /** The single hero used by every inner page. */
-export function PageHero({ eyebrow, title, description, actions, aside, trail }: Props) {
+export function PageHero({ eyebrow, title, description, actions, aside, trail, guide }: Props) {
   return (
     <header className="relative isolate overflow-hidden">
       <Glow />
@@ -33,6 +35,7 @@ export function PageHero({ eyebrow, title, description, actions, aside, trail }:
         </Reveal>
         {aside && <Reveal delay={0.15}>{aside}</Reveal>}
       </Container>
+      {guide && <Container className="pb-10">{guide}</Container>}
     </header>
   );
 }

@@ -2,61 +2,77 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { cn } from "@/shared/lib/cn";
 import { ArrowPill } from "@/shared/ui/arrow-pill";
-import { TagList } from "@/shared/ui/tag-list";
+import { SliderControls } from "@/shared/ui/media/slider-controls";
 import { useRotation } from "@/shared/ui/sliders/use-rotation";
+import { TagList } from "@/shared/ui/tag-list";
 import type { Note } from "../domain/note.schema";
 import { NoteCover } from "./note-cover";
 import { NoteMeta } from "./note-meta";
-import { NoteSpine } from "./note-spine";
 
-/** One note opened wide, the others standing beside it as spines. */
+/** The notes held like a hand of cards; the chosen one is drawn up and read out below. */
 export function NoteShelf({ notes }: { notes: Note[] }) {
-  const { ref, active, setActive, playing, hold, delay } = useRotation(notes.length, 7000);
+  const count = notes.length;
+  const { ref, active, setActive, hold } = useRotation(count, 6000);
   const note = notes[active];
+  const move = (step: number) => setActive((active + step + count) % count);
+  const middle = (count - 1) / 2;
 
   return (
-    <div ref={ref} {...hold} className="space-y-6">
-      <div className="overflow-hidden rounded-3xl bg-card surface">
-        <AnimatePresence mode="wait">
-          <motion.article
-            key={note.slug}
-            initial={{ opacity: 0, x: 80 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -80 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 items-center gap-10 p-8 sm:p-12 md:grid-cols-[1fr_minmax(0,18rem)]"
-          >
-            <div className="space-y-5">
-              <span aria-hidden className="block text-7xl display text-accent/25 sm:text-8xl">
-                0{active + 1}
-              </span>
-              <h3 className="text-3xl display sm:text-5xl">{note.title}</h3>
-              <p className="max-w-xl text-lg text-muted-foreground">{note.summary}</p>
-              <NoteMeta note={note} />
-              <TagList tags={note.tags} />
-              <Link href={`/notes/${note.slug}`} className="group inline-block rounded-full">
-                <ArrowPill>Read this note</ArrowPill>
-              </Link>
-            </div>
-            <NoteCover note={note} />
-          </motion.article>
-        </AnimatePresence>
-      </div>
-      <ul className={cn("grid gap-3", notes.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2")}>
-        {notes.map((item, index) => (
-          <li key={item.slug}>
-            <NoteSpine
-              note={item}
-              active={index === active}
-              playing={playing}
-              delay={delay}
-              onSelect={() => setActive(index)}
-            />
-          </li>
-        ))}
+    <div ref={ref} {...hold} className="space-y-8 overflow-x-clip text-center">
+      {/* The room underneath keeps the tilted cards clear of the words. */}
+      <ul className="flex justify-center pt-12 pb-24 max-sm:[zoom:0.48] max-sm:pb-16">
+        {notes.map((item, index) => {
+          const fan = index - middle;
+          const drawn = index === active;
+          return (
+            <motion.li
+              key={item.slug}
+              className="-mx-6 w-60"
+              initial={{ rotate: 0, y: 60 }}
+              animate={{
+                rotate: drawn ? 0 : fan * 11,
+                y: drawn ? -36 : Math.abs(fan) * 24,
+                scale: drawn ? 1.06 : 0.92,
+              }}
+              transition={{ type: "spring", stiffness: 170, damping: 18 }}
+              style={{
+                zIndex: drawn ? count : count - Math.abs(index - active),
+                transformOrigin: "50% 130%",
+              }}
+            >
+              <button
+                type="button"
+                aria-label={item.title}
+                aria-pressed={drawn}
+                onClick={() => setActive(index)}
+                className="block w-full text-left"
+              >
+                <NoteCover note={item} />
+              </button>
+            </motion.li>
+          );
+        })}
       </ul>
+      <AnimatePresence mode="wait">
+        <motion.article
+          key={note.slug}
+          initial={{ opacity: 0, filter: "blur(10px)" }}
+          animate={{ opacity: 1, filter: "blur(0px)" }}
+          exit={{ opacity: 0, filter: "blur(10px)" }}
+          transition={{ duration: 0.25 }}
+          className="mx-auto flex min-h-64 max-w-2xl flex-col items-center gap-4"
+        >
+          <h3 className="text-3xl display sm:text-4xl">{note.title}</h3>
+          <p className="text-lg text-muted-foreground">{note.summary}</p>
+          <NoteMeta note={note} className="justify-center" />
+          <TagList tags={note.tags} className="justify-center" />
+          <Link href={`/notes/${note.slug}`} className="group inline-block rounded-full">
+            <ArrowPill>Read this note</ArrowPill>
+          </Link>
+        </motion.article>
+      </AnimatePresence>
+      <SliderControls index={active} count={count} previous={() => move(-1)} next={() => move(1)} />
     </div>
   );
 }

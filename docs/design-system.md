@@ -13,7 +13,7 @@ One system built from four styles, used everywhere. Do not add a second way to s
 - **Colours:** white, ink black, signal red, a little amber (`shared/styles/tokens.css`). `data-tone` = `blush`, `ink` or `red` makes a colour block. No outlines: depth comes from soft shadows.
 - **Utilities:** `surface`, `surface-lift`, `surface-sm`, `glass`, `display`, `label`, `gradient-text`.
 - **Sections:** `PageHero`, `Section`, `FactList`, `CtaBand`.
-- **Sliders:** coverflow, tab, deck, expand (`shared/ui/sliders`) and `Stepper`.
+- **Sliders:** each place has its own design: coverflow, tabs, deck, expanding panels and reveal list (`shared/ui/sliders`); scroll journey, stage stack, activity drum and note fan (in their modules).
 - **Creative:** `Orbit`, `Tilt`, `StepRail`, `Pager`.
 - **Icons:** Font Awesome via `shared/ui/icon.tsx`.
 - **Motion** respects reduced-motion.

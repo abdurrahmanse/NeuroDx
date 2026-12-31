@@ -1,3 +1,4 @@
+import { PageGuide } from "@/shared/ui/page-guide";
 import { contentMetadata, getContent } from "@/modules/content/server";
 import { DomainExplorer } from "@/modules/research";
 import { getAreas } from "@/modules/research/server";
@@ -10,12 +11,17 @@ import { Section } from "@/shared/ui/sections/section";
 export const generateMetadata = contentMetadata("research", "/research");
 
 export default async function ResearchPage() {
-  const [{ research: page }, areas] = await Promise.all([getContent("pages"), getAreas()]);
+  const [{ research: page }, areas, guides] = await Promise.all([
+    getContent("pages"),
+    getAreas(),
+    getContent("guides"),
+  ]);
   const unique = (values: string[]) => String(new Set(values).size);
   return (
     <>
       <PageHero
         {...page}
+        guide={<PageGuide {...guides.research} />}
         aside={
           <FactList
             facts={fillFacts(page.facts, {

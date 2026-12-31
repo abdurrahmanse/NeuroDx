@@ -1,7 +1,10 @@
 export type { Stage } from "./domain/stage.schema";
 export { toSteps } from "./domain/to-steps";
 export { stageApi } from "./api/stage.api";
-export { ActivitySlider } from "./ui/activity-slider";
+export { ActivityDrum } from "./ui/activity-drum";
+export { ProcessJourney } from "./ui/process-journey";
+export { StageStack } from "./ui/stage-stack";
 export { OutputFlow } from "./ui/output-flow";
 export { StageServices } from "./ui/stage-services";
 export { StageTrack } from "./ui/stage-track";
+export { WorkSplit } from "./ui/work-split";

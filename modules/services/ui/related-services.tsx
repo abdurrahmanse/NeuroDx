@@ -1,10 +1,10 @@
 import { getMedia } from "@/shared/lib/media";
-import { ExpandSlider } from "@/shared/ui/sliders/expand-slider";
+import { RevealList } from "@/shared/ui/sliders/reveal-list";
 import type { Service } from "../domain/service.schema";
 
 export function RelatedServices({ services }: { services: Service[] }) {
   return (
-    <ExpandSlider
+    <RevealList
       items={services.map((service) => ({
         id: service.id,
         icon: service.id,

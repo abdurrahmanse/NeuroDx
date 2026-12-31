@@ -1,4 +1,4 @@
-import { ActivitySlider, OutputFlow, StageServices, StageTrack } from "@/modules/process";
+import { ActivityDrum, OutputFlow, StageServices, StageTrack } from "@/modules/process";
 import { getStages } from "@/modules/process/server";
 import { getServices } from "@/modules/services/server";
 import { createDetailRoute } from "@/shared/lib/detail-route";
@@ -36,7 +36,7 @@ export default async function StagePage(props: PageProps<"/process/[slug]">) {
         <StageTrack stages={stages} index={index} />
       </Container>
       <Section eyebrow="Activities" title="What happens here">
-        <ActivitySlider key={stage.id} activities={stage.activities} icon={stage.id} />
+        <ActivityDrum key={stage.id} activities={stage.activities} icon={stage.id} />
       </Section>
       <Section tone="blush" eyebrow="Result" title="What this stage produces">
         <OutputFlow icon={stage.id} inputs={stage.keywords} output={stage.output} />

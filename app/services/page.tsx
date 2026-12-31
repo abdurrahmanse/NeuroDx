@@ -1,3 +1,4 @@
+import { PageGuide } from "@/shared/ui/page-guide";
 import { FaArrowRight as ArrowRight } from "react-icons/fa6";
 import Link from "next/link";
 import { contentMetadata, getContent } from "@/modules/content/server";
@@ -13,15 +14,20 @@ import { Section } from "@/shared/ui/sections/section";
 export const generateMetadata = contentMetadata("services", "/services");
 
 export default async function ServicesPage() {
-  const [{ services: page }, services, steps, faqs] = await Promise.all([
+  const [{ services: page }, services, steps, faqs, guides] = await Promise.all([
     getContent("pages"),
     getServices(),
     getEngagementSteps(),
     getFaqs(),
+    getContent("guides"),
   ]);
   return (
     <>
-      <PageHero {...page} aside={<FactList facts={fillFacts(page.facts, { services: services.length })} />} />
+      <PageHero
+        {...page}
+        guide={<PageGuide {...guides.services} />}
+        aside={<FactList facts={fillFacts(page.facts, { services: services.length })} />}
+      />
       <Section eyebrow="What we offer" title="Pick what you need">
         <ServiceGrid services={services} />
       </Section>

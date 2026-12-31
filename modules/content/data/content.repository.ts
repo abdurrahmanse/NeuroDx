@@ -1,6 +1,7 @@
 import "server-only";
 import { contactTips } from "@/content/contact";
 import { aboutHero, goals, homeContent, purposeContent } from "@/content/home";
+import { pageGuides, workSplit } from "@/content/guides";
 import { pages } from "@/content/pages";
 import { privacyItems } from "@/content/privacy";
 import { studyContent } from "@/content/study";
@@ -12,6 +13,8 @@ import { contentSchemas, type Content, type ContentKey } from "../domain/content
 
 const local: Record<ContentKey, unknown> = {
   pages,
+  guides: pageGuides,
+  work: workSplit,
   home: homeContent,
   about: { hero: aboutHero, purpose: purposeContent, goals },
   contact: { tips: contactTips },

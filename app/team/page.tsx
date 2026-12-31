@@ -1,3 +1,4 @@
+import { PageGuide } from "@/shared/ui/page-guide";
 import { contentMetadata, getContent } from "@/modules/content/server";
 import { TeamTree } from "@/modules/team";
 import { getMembers } from "@/modules/team/server";
@@ -10,11 +11,16 @@ import { Section } from "@/shared/ui/sections/section";
 export const generateMetadata = contentMetadata("team", "/team");
 
 export default async function TeamPage() {
-  const [{ team: page }, members] = await Promise.all([getContent("pages"), getMembers()]);
+  const [{ team: page }, members, guides] = await Promise.all([
+    getContent("pages"),
+    getMembers(),
+    getContent("guides"),
+  ]);
   return (
     <>
       <PageHero
         {...page}
+        guide={<PageGuide {...guides.team} />}
         aside={
           <FactList
             facts={fillFacts(page.facts, {

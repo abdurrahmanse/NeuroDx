@@ -12,7 +12,18 @@ const page = z.object({
   facts: z.array(fact).default([]),
 });
 
+const guide = z.object({ find: z.string(), use: z.string(), next: link });
+
 export const contentSchemas = {
+  guides: z.object({
+    services: guide,
+    research: guide,
+    process: guide,
+    publications: guide,
+    team: guide,
+    notes: guide,
+  }),
+  work: z.array(z.object({ stage: z.string(), you: z.string(), we: z.string(), rule: z.string() })),
   pages: z.object({
     about: page,
     contact: page,
