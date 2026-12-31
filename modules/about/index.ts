@@ -1,3 +1,4 @@
-export { PrincipleStack } from "./ui/principle-stack";
+export { AboutHero } from "./ui/about-hero";
+export { GoalRoad } from "./ui/goal-road";
 export { PurposeSlider } from "./ui/purpose-slider";
-export { TeamGlance } from "./ui/team-glance";
+export { CapabilityMap } from "./ui/capability-map";

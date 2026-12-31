@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { pages } from "@/content/pages";
-import { PublicationExplorer } from "@/modules/publications";
+import { proposals } from "@/content/proposals";
+import { StudyShowcase, PublicationExplorer } from "@/modules/publications";
 import { getPublications } from "@/modules/publications/server";
 import { pageMetadata } from "@/shared/lib/seo";
 import { FactList } from "@/shared/ui/sections/fact-list";
@@ -18,13 +19,17 @@ export default async function PublicationsPage() {
         aside={
           <FactList
             facts={[
+              { icon: "lightbulb", label: "Research proposals", value: String(proposals.length) },
               { icon: "literature", label: "Listed publications", value: String(publications.length) },
               { icon: "export", label: "Export format", value: "BibTeX" },
             ]}
           />
         }
       />
-      <Section eyebrow="Library" title="Browse the work">
+      <Section eyebrow="In progress" title="Research proposals">
+        <StudyShowcase />
+      </Section>
+      <Section tone="sand" eyebrow="Library" title="Published work">
         {/* Filters live in the URL, so this subtree reads search params. */}
         <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted" />}>
           <PublicationExplorer initialData={publications} />

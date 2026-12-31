@@ -8,7 +8,7 @@ import { cn } from "@/shared/lib/cn";
 import { ArrowPill } from "@/shared/ui/arrow-pill";
 import { Icon } from "@/shared/ui/icon";
 import type { Member } from "../domain/member.schema";
-import { TreeLines } from "./tree-lines";
+import { TreeLines } from "@/shared/ui/creative/tree-lines";
 
 /** A full-bleed portrait with the details on frosted glass along the bottom. */
 function Node({ member, lead }: { member: Member; lead?: boolean }) {

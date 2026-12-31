@@ -17,8 +17,8 @@ export const pages = {
   },
   publications: {
     eyebrow: "Publications",
-    title: "Papers and preprints",
-    description: "Search and filter the team's published work.",
+    title: "Proposals and papers",
+    description: "The ideas we are preparing now, and our papers as they are published.",
   },
   team: {
     eyebrow: "Team",
