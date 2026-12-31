@@ -16,10 +16,10 @@ so a broken link cannot be published by accident.
 The form sends email through [Resend](https://resend.com). Without these three
 values it tells the visitor that sending is not set up yet.
 
-| Name | Value |
-| --- | --- |
-| `RESEND_API_KEY` | An API key from your Resend account |
-| `CONTACT_TO_EMAIL` | The inbox that should receive enquiries |
+| Name                 | Value                                       |
+| -------------------- | ------------------------------------------- |
+| `RESEND_API_KEY`     | An API key from your Resend account         |
+| `CONTACT_TO_EMAIL`   | The inbox that should receive enquiries     |
 | `CONTACT_FROM_EMAIL` | A sender on a domain you verified in Resend |
 
 For local testing, copy `.env.example` to `.env.local` and fill them in.
@@ -45,3 +45,14 @@ After the first deployment:
 - Ask every member to check their own page.
 - Read [`content/guides.ts`](../content/guides.ts): it states promises about how
   the team handles work and data.
+
+## 5. Browser tests
+
+They run in Chrome, Firefox, Safari's engine and a phone size, and CI runs them on
+every push. To run them yourself:
+
+```bash
+npx playwright install   # once
+npm run build
+npm run test:e2e
+```

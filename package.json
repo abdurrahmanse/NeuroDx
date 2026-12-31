@@ -11,7 +11,8 @@
     "test": "vitest run",
     "format": "prettier --write .",
     "check": "npm run typecheck && npm run lint && npm run test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@citation-js/core": "^0.9.0",
@@ -62,6 +63,7 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@tailwindcss/typography": "^0.5.20",
     "@tanstack/react-query-devtools": "^5.109.0",
