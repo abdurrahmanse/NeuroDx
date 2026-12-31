@@ -8,8 +8,8 @@ export function CursorTrail() {
   const reduced = useReducedMotion();
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const left = useSpring(x, { stiffness: 260, damping: 24, mass: 0.5 });
-  const top = useSpring(y, { stiffness: 260, damping: 24, mass: 0.5 });
+  const left = useSpring(x, { stiffness: 1200, damping: 60, mass: 0.2 });
+  const top = useSpring(y, { stiffness: 1200, damping: 60, mass: 0.2 });
   const [over, setOver] = useState(false);
   const [seen, setSeen] = useState(false);
 

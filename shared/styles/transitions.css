@@ -1,9 +1,9 @@
 /* Page changes: the old page slides away, the new one wipes in on a slant. */
 ::view-transition-old(.page) {
-  animation: page-out 0.3s cubic-bezier(0.4, 0, 1, 1) both;
+  animation: page-out 0.1s cubic-bezier(0.4, 0, 1, 1) both;
 }
 ::view-transition-new(.page) {
-  animation: page-in 0.65s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-in 0.22s 0.04s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 ::view-transition-group(.page) {
   animation-duration: 0s;
@@ -12,13 +12,12 @@
 @keyframes page-out {
   to {
     opacity: 0;
-    transform: translateX(-14%) scale(0.96);
-    filter: blur(6px);
+    transform: translateX(-6%);
   }
 }
 @keyframes page-in {
   from {
-    transform: translateX(16%);
+    transform: translateX(6%);
     clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
   }
   to {
@@ -47,7 +46,7 @@ html.theme-switch::view-transition-old(root) {
   animation: none;
 }
 html.theme-switch::view-transition-new(root) {
-  animation: theme-reveal 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: theme-reveal 0.4s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @keyframes theme-reveal {
   from {

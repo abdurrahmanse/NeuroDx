@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import type { Content } from "@/modules/content";
 import { Button } from "@/shared/ui/button";
 import { Container } from "@/shared/ui/container";
-import { Reveal } from "@/shared/ui/motion/reveal";
 import { Glow } from "@/shared/ui/sections/glow";
 
 export function HomeHero({ content, aside }: { content: Content<"home">; aside: ReactNode }) {
@@ -14,7 +13,7 @@ export function HomeHero({ content, aside }: { content: Content<"home">; aside: 
     <header className="relative isolate overflow-hidden">
       <Glow />
       <Container className="grid items-center gap-14 py-20 lg:grid-cols-[1.15fr_1fr] lg:py-28">
-        <Reveal className="space-y-7">
+        <div className="space-y-7">
           <p className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-sm font-medium surface-sm">
             <Icon name="flask" className="size-3.5 text-accent" />
             {badge}
@@ -45,8 +44,8 @@ export function HomeHero({ content, aside }: { content: Content<"home">; aside: 
               </li>
             ))}
           </ul>
-        </Reveal>
-        <Reveal delay={0.15}>{aside}</Reveal>
+        </div>
+        <div>{aside}</div>
       </Container>
     </header>
   );
