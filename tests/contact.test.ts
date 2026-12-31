@@ -15,4 +15,13 @@ describe("contact", () => {
     expect(isRateLimited("a", 6)).toBe(true);
     expect(isRateLimited("a", 11 * 60_000)).toBe(false);
   });
+
+  it("keeps an active sender limited through a flood of new addresses", () => {
+    for (let i = 0; i < 6; i++) isRateLimited("busy", i);
+    for (let i = 0; i < 6000; i++) {
+      isRateLimited(`flood-${i}`, 10);
+      if (i % 1000 === 0) isRateLimited("busy", 10);
+    }
+    expect(isRateLimited("busy", 11)).toBe(true);
+  });
 });

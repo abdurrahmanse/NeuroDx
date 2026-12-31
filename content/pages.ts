@@ -39,12 +39,17 @@ export const pages = {
       { icon: "literature", label: "Listed publications", value: "{publications}" },
       { icon: "export", label: "Export format", value: "BibTeX" },
     ],
+    // Shown until the first paper is listed, so the page does not lead with a zero.
+    emptyFacts: [
+      { icon: "lightbulb", label: "Research proposals", value: "{proposals}" },
+      { icon: "route", label: "Current stage", value: "Proposal" },
+    ],
   },
   team: {
     eyebrow: "Team",
     title: "The people behind the work",
     description:
-      "Five computer science students who research technology together, for our own ideas and for others.",
+      "Five people with a computer science background who research technology together, for our own ideas and for others.",
     facts: [
       { icon: "users", label: "Researchers", value: "{members}" },
       { icon: "lead", label: "Team lead", value: "{lead}" },

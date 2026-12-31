@@ -7,14 +7,14 @@ export type Fact = { value: string; label: string; icon: string };
 /** Key facts beside a page hero, as icon tiles. */
 export function FactList({ facts }: { facts: Fact[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="grid grid-cols-2 gap-3">
       {facts.map((fact, index) => (
-        <li key={fact.label} className={index === 0 && facts.length % 2 ? "sm:col-span-2" : undefined}>
-          <Panel className="h-full p-6">
+        <li key={fact.label} className={index === 0 && facts.length % 2 ? "col-span-2" : undefined}>
+          <Panel className="h-full p-4 sm:p-6">
             <IconBadge tone="soft" className="size-11">
               <Icon name={fact.icon} className="size-5" />
             </IconBadge>
-            <p className="mt-4 text-2xl display">{fact.value}</p>
+            <p className="mt-4 text-xl display sm:text-2xl">{fact.value}</p>
             <p className="text-sm text-muted-foreground">{fact.label}</p>
           </Panel>
         </li>

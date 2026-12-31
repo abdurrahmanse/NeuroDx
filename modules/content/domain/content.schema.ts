@@ -10,6 +10,7 @@ const page = z.object({
   title: z.string(),
   description: z.string(),
   facts: z.array(fact).default([]),
+  emptyFacts: z.array(fact).optional(),
 });
 
 const guide = z.object({ find: z.string(), use: z.string(), next: link });

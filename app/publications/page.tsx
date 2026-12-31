@@ -27,7 +27,10 @@ export default async function PublicationsPage() {
         guide={<PageGuide {...guides.publications} />}
         aside={
           <FactList
-            facts={fillFacts(page.facts, { proposals: proposals.length, publications: publications.length })}
+            facts={fillFacts((!publications.length && page.emptyFacts) || page.facts, {
+              proposals: proposals.length,
+              publications: publications.length,
+            })}
           />
         }
       />

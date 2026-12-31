@@ -26,7 +26,7 @@ data science, artificial intelligence, machine learning and deep learning.
 | Section          | What a visitor gets                                                               |
 | ---------------- | --------------------------------------------------------------------------------- |
 | **Research**     | Sixteen application fields, filterable, each with its questions, methods and data |
-| **Services**     | Six ways to work with the team, each with its own detail page                     |
+| **Services**     | Seven ways to work with the team, each with its own detail page                   |
 | **Process**      | Six research stages with detail pages, plus interactive research models           |
 | **Publications** | Search, filters and BibTeX export, driven by one `.bib` file                      |
 | **Team**         | Member showcase and individual profiles                                           |

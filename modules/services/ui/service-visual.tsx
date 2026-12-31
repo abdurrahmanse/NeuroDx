@@ -6,12 +6,22 @@ const still = "motion-reduce:animate-none";
 /** A small living picture for each service. Decorative. */
 const visuals: Record<Service["visual"], ReactNode> = {
   compass: (
-    <div className="relative size-28 rounded-full bg-accent-soft">
-      <span className={`absolute inset-3 rounded-full bg-background/80 ${still}`} />
+    <div className="relative size-28 rounded-full bg-accent/25">
+      <span className="absolute inset-3 rounded-full bg-card" />
+      <span className="absolute inset-7 rounded-full bg-accent-soft" />
+      {/* The four points of the compass. */}
+      {[
+        "top-0.5 left-1/2 -translate-x-1/2",
+        "bottom-0.5 left-1/2 -translate-x-1/2",
+        "top-1/2 left-0.5 -translate-y-1/2",
+        "top-1/2 right-0.5 -translate-y-1/2",
+      ].map((place) => (
+        <span key={place} className={`absolute size-2 rounded-full bg-accent ${place}`} />
+      ))}
       <span
-        className={`absolute top-1/2 left-1/2 h-px w-12 origin-left animate-orbit bg-accent [animation-duration:5s] ${still}`}
+        className={`absolute top-1/2 left-1/2 h-1 w-12 origin-left animate-orbit rounded-full bg-accent [animation-duration:5s] ${still}`}
       />
-      <span className="absolute inset-0 m-auto size-2 rounded-full bg-accent" />
+      <span className="absolute inset-0 m-auto size-3 rounded-full bg-accent" />
     </div>
   ),
   papers: (
