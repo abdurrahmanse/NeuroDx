@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("the main navigation reaches the notes", async ({ page, isMobile }) => {
   await page.goto("/");
+  // A click before the page has come alive is lost on a slow machine.
+  await page.waitForLoadState("networkidle");
   if (isMobile) await page.getByRole("button", { name: "Open menu" }).click();
   const nav = isMobile ? page.getByRole("dialog") : page.getByRole("navigation", { name: "Main" });
   await nav.getByRole("link", { name: "Notes" }).click();

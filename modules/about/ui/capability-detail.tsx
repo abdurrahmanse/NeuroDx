@@ -7,7 +7,7 @@ type Props = { service: Service; number: number };
 
 export function CapabilityDetail({ service, number }: Props) {
   return (
-    <div className="min-h-64">
+    <div className="min-h-64 overflow-x-clip">
       <AnimatePresence mode="wait">
         <motion.div
           key={service.id}
