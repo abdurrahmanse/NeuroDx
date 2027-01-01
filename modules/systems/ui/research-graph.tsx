@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { cn } from "@/shared/lib/cn";
 import {
   buildResearchGraph,
@@ -18,6 +18,10 @@ type Props = { teamName: string; branches: Branch[]; members: GraphMember[] };
 /** Interactive map of who and what is connected. Hover or focus a node to trace it. */
 export function ResearchGraph({ teamName, branches, members }: Props) {
   const [active, setActive] = useState<string | null>(null);
+  // On a narrow screen the map scrolls, so it opens on the team at its centre.
+  const centre = useCallback((frame: HTMLDivElement | null) => {
+    if (frame) frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+  }, []);
   const { nodes, edges } = buildResearchGraph(teamName, branches, members);
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const lit = active && active !== "team" ? neighbourhood(active, edges) : null;
@@ -33,7 +37,7 @@ export function ResearchGraph({ teamName, branches, members }: Props) {
 
   return (
     <figure className="overflow-hidden rounded-2xl bg-card surface">
-      <div className="overflow-x-auto" data-lenis-prevent-horizontal>
+      <div ref={centre} className="overflow-x-auto" data-lenis-prevent-horizontal>
         <svg
           viewBox={`0 0 ${GRAPH_SIZE.width} ${GRAPH_SIZE.height}`}
           className="w-full min-w-[48rem]"
@@ -89,6 +93,7 @@ export function ResearchGraph({ teamName, branches, members }: Props) {
       </div>
       <figcaption className="px-5 py-3 label text-muted-foreground">
         Team · members · stages · practices. Hover to trace a connection.
+        <span className="md:hidden"> Swipe to see it all.</span>
       </figcaption>
     </figure>
   );

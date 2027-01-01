@@ -26,7 +26,7 @@ export function PeopleStage({ members }: { members: Member[] }) {
               onClick={() => setActive(index)}
               onPointerEnter={() => setActive(index)}
               className={cn(
-                "relative block size-20 overflow-hidden rounded-full bg-muted ring-4 ring-background transition duration-500 sm:size-36",
+                "relative block size-[min(18vw,9rem)] overflow-hidden rounded-full bg-muted ring-4 ring-background transition duration-500",
                 index === active ? "-translate-y-3 scale-110 ring-accent" : "opacity-70 grayscale",
               )}
             >

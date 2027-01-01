@@ -13,7 +13,11 @@ export function AppProviders({ children }: { children: ReactNode }) {
           <MotionProvider>{children}</MotionProvider>
         </NuqsAdapter>
       </QueryProvider>
-      <Toaster position="bottom-right" />
+      <Toaster
+        position="bottom-right"
+        offset={{ bottom: "calc(var(--dock-space) + 1.5rem)" }}
+        mobileOffset={{ bottom: "calc(var(--dock-space) + 1rem)" }}
+      />
     </ThemeProvider>
   );
 }

@@ -7,9 +7,9 @@ import { navigation } from "@/content/navigation";
 import { cn } from "@/shared/lib/cn";
 import { Icon } from "@/shared/ui/icon";
 
-type Props = { className?: string; onNavigate?: () => void };
+type Props = { className?: string };
 
-function Links({ className, onNavigate, pathname }: Props & { pathname: string }) {
+function Links({ className, pathname }: Props & { pathname: string }) {
   return (
     <ul className={className}>
       {navigation.map(({ href, label, icon }) => {
@@ -18,7 +18,6 @@ function Links({ className, onNavigate, pathname }: Props & { pathname: string }
           <li key={href}>
             <Link
               href={href}
-              onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "block rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:max-xl:px-2",

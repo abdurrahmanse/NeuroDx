@@ -6,6 +6,7 @@ import { siteConfig } from "@/content/site";
 import { env } from "@/shared/config/env";
 import { Footer } from "@/shared/layout/footer";
 import { Header } from "@/shared/layout/header";
+import { MobileNav } from "@/shared/layout/mobile-nav";
 import { CursorTrail } from "@/shared/ui/creative/cursor-trail";
 import { JsonLd } from "@/shared/lib/json-ld";
 import { AppProviders } from "@/shared/providers/app-providers";
@@ -27,6 +28,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Lets the bottom bar reach the edge and clear the phone's home indicator.
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fdfbf9" },
     { media: "(prefers-color-scheme: dark)", color: "#0b0d13" },
@@ -63,6 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             </ViewTransition>
           </main>
           <Footer />
+          <MobileNav />
           <CursorTrail />
         </AppProviders>
         {process.env.VERCEL && (

@@ -41,6 +41,21 @@ html:not(.theme-switch) .site-header {
   animation: none;
 }
 
+/* So does the bottom bar. */
+html:not(.theme-switch) .site-dock {
+  view-transition-name: site-dock;
+}
+::view-transition-group(site-dock) {
+  z-index: 10;
+  animation: none;
+}
+::view-transition-old(site-dock) {
+  display: none;
+}
+::view-transition-new(site-dock) {
+  animation: none;
+}
+
 /* Theme change: the new colours open as a circle from the button. */
 html.theme-switch::view-transition-old(root) {
   animation: none;

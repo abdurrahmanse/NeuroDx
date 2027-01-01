@@ -32,6 +32,11 @@ for (const path of paths) {
     await page.waitForTimeout(400);
     const spill = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(spill).toBeLessThanOrEqual(0);
+    // The narrowest phones still in use.
+    await page.setViewportSize({ width: 320, height: 640 });
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth))
+      .toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
   });
 }

@@ -1,14 +1,24 @@
 @layer base {
+  /* Room kept for the bottom bar on small screens. */
+  :root {
+    --dock-space: calc(4.5rem + env(safe-area-inset-bottom));
+    @media (width >= 64rem) {
+      --dock-space: 0px;
+    }
+  }
   * {
     border-color: var(--border);
   }
   html {
     font-size: 106.25%;
+    scroll-padding-bottom: var(--dock-space);
   }
   body {
     background: var(--background);
     color: var(--foreground);
     font-weight: 600;
+    /* Keeps clear of the notch and the home indicator. */
+    padding: 0 env(safe-area-inset-right) var(--dock-space) env(safe-area-inset-left);
   }
   /* A faint wash of colour for the glass surfaces to blur. */
   body::before {

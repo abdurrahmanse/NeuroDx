@@ -5,7 +5,6 @@ import { Icon } from "@/shared/ui/icon";
 import { Container } from "@/shared/ui/container";
 import { ScrollProgress } from "@/shared/ui/motion/scroll-progress";
 import { Logo } from "./logo";
-import { MobileNav } from "./mobile-nav";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -24,7 +23,6 @@ export function Header() {
               <Icon name={contactLink.icon} /> {contactLink.label}
             </Link>
           </Button>
-          <MobileNav />
         </div>
       </Container>
       <ScrollProgress />
