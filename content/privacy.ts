@@ -3,7 +3,7 @@ export const privacyItems = [
   {
     icon: "mail",
     title: "Contact form",
-    text: "Your name, email, message and any optional details are sent to the team by email through the Resend service. This site keeps no database of messages.",
+    text: "Your name, email, message and any optional details are sent to the team by email through the Brevo service. This site keeps no database of messages.",
   },
   {
     icon: "shield",

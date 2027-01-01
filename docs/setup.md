@@ -13,17 +13,20 @@ so a broken link cannot be published by accident.
 
 ## 2. Turn on the contact form
 
-The form sends email through [Resend](https://resend.com). Without these three
+The form sends email through [Brevo](https://www.brevo.com). Without these three
 values it tells the visitor that sending is not set up yet.
 
-| Name                 | Value                                       |
-| -------------------- | ------------------------------------------- |
-| `RESEND_API_KEY`     | An API key from your Resend account         |
-| `CONTACT_TO_EMAIL`   | The inbox that should receive enquiries     |
-| `CONTACT_FROM_EMAIL` | A sender on a domain you verified in Resend |
+| Name                 | Value                                   |
+| -------------------- | --------------------------------------- |
+| `BREVO_API_KEY`      | An API key (not an SMTP key) from Brevo |
+| `CONTACT_TO_EMAIL`   | The inbox that should receive enquiries |
+| `CONTACT_FROM_EMAIL` | A sender address you verified in Brevo  |
 
 For local testing, copy `.env.example` to `.env.local` and fill them in.
 `.env.local` is ignored by git. Never commit a key.
+
+If Brevo rejects messages from the deployed site, look at the server log. Brevo can
+limit a key to authorised IP addresses, and hosts such as Vercel have no fixed one.
 
 ## 3. Deploy on Vercel
 

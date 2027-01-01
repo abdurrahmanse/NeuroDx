@@ -70,7 +70,7 @@ Copy `.env.example` to `.env.local`.
 | `NEXT_PUBLIC_SITE_URL`    | Public address, for metadata and the sitemap |
 | `NEXT_PUBLIC_API_URL`     | API base address; defaults to `/api/v1`      |
 | `NEXT_PUBLIC_DATA_SOURCE` | `local` (default) or `api`                   |
-| `RESEND_API_KEY`          | Sending contact messages through Resend      |
+| `BREVO_API_KEY`           | Sending contact messages through Brevo       |
 | `CONTACT_TO_EMAIL`        | Where messages arrive                        |
 | `CONTACT_FROM_EMAIL`      | The sender address                           |
 

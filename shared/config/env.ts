@@ -3,9 +3,9 @@ import { z } from "zod";
 
 export const env = createEnv({
   server: {
-    RESEND_API_KEY: z.string().min(1).optional(),
+    BREVO_API_KEY: z.string().min(1).optional(),
     CONTACT_TO_EMAIL: z.email().optional(),
-    CONTACT_FROM_EMAIL: z.string().min(1).optional(),
+    CONTACT_FROM_EMAIL: z.email().optional(),
   },
   client: {
     NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
